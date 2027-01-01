@@ -1,5 +1,9 @@
 """Universal Authority Ledger SQLite store, v0.3 seed catalog, Gate A validator, Harvester, and Seeders."""
 
+from fincrime_research.ledger.fatf_bootstrap import (
+    bootstrap_authorities_from_fatf_vault,
+    extract_domestic_urls_from_text,
+)
 from fincrime_research.ledger.harvester import (
     DomainHarvestReport,
     FetchResult,
@@ -46,7 +50,9 @@ __all__ = [
     "OCINDEX_VINTAGES",
     "RosterSeedSummary",
     "SitemapHarvester",
+    "bootstrap_authorities_from_fatf_vault",
     "build_ocindex_catalog_entries",
+    "extract_domestic_urls_from_text",
     "extract_jurisdictions_from_url",
     "extract_vintage_year",
     "infer_content_type",

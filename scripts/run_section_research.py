@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""
+End-to-End Section Research Runner CLI (`UD-001`..`UD-006`, `UD-013`, `UD-014`, Milestone M5).
+
+Usage:
+    python3 scripts/run_section_research.py <country_iso> <report_section> <oldest_acceptable_pub_date>
+
+Example:
+    python3 scripts/run_section_research.py PA beneficial_ownership_and_transparency 2023-01-01
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from fincrime_research.config import Settings
+from fincrime_research.ingestion import LiveEvidenceStore
+from fincrime_research.ledger import (
+    AuthorityLedgerStore,
+    bootstrap_authorities_from_fatf_vault,
+    register_ocindex_inventory_in_store,
+    seed_bis_central_bank_snapshot,
+    seed_egmont_fiu_snapshot,
+    seed_v03_ledger,
+)
+from fincrime_research.orchestrator import SectionResearchOrchestrator
+from fincrime_research.specs import load_subject_map_yaml
+from fincrime_research.validation import FourGateValidator
+from fincrime_research.vault import (
+    FatfVaultClient,
+    IncsrVintageStore,
+    IndicesVaultStore,
+    PreflightTruthResolver,
+)
+
+
+def _resolve_spec_path(section_arg: str) -> Path:
+    direct = Path(section_arg)
+    if direct.is_file():
+        return direct
+    candidate = REPO_ROOT / "config" / "specs" / f"{section_arg}.yaml"
+    if candidate.is_file():
+        return candidate
+    raise FileNotFoundError(
+        f"Section spec '{section_arg}' not found directly or under config/specs/*.yaml"
+    )
+
+
+def main() -> None:
+    settings = Settings.from_env(dotenv_path=REPO_ROOT / ".env")
+    parser = argparse.ArgumentParser(
+        description="Run validation-first FinCrime section research (<country_iso> <section> <min_pub_date>)"
+    )
+    parser.add_argument("jurisdiction", help="ISO-2 ('PA'), ISO-3 ('PAN'), subdivision ('AE-DU'), or country name")
+    parser.add_argument(
+        "report_section",
+        help="Section spec ID (e.g., 'beneficial_ownership_and_transparency') or path to YAML file",
+    )
+    parser.add_argument(
+        "min_pub_date",
+        nargs="?",
+        default="",
+        help="Oldest acceptable publication date YYYY-MM-DD (optional)",
+    )
+    parser.add_argument(
+        "--fatf-db",
+        default=str(settings.fatf_rag_db_path) if settings.fatf_rag_db_path else "",
+        help="Read-only path to fatf_rag.db (default: FATF_RAG_DB_PATH)",
+    )
+    parser.add_argument(
+        "--indices-db",
+        default=(
+            str(settings.indices_vault_db_path)
+            if settings.indices_vault_db_path.is_file()
+            else ""
+        ),
+        help="Optional path to indices_vault.db",
+    )
+    parser.add_argument(
+        "--live-db",
+        default=(
+            str(settings.live_evidence_db_path)
+            if settings.live_evidence_db_path.is_file()
+            else ""
+        ),
+        help="Optional path to live_evidence.db",
+    )
+    parser.add_argument(
+        "--incsr-db",
+        default=(
+            str(settings.incsr_vault_db_path)
+            if settings.incsr_vault_db_path.is_file()
+            else ""
+        ),
+        help="Optional path to incsr_vault.db",
+    )
+    parser.add_argument("--out", default="", help="Optional output Markdown file path")
+    args = parser.parse_args()
+
+    spec = load_subject_map_yaml(_resolve_spec_path(args.report_section))
+    seed_dir = REPO_ROOT / "data" / "seeders"
+
+    with AuthorityLedgerStore(":memory:") as ledger:
+        seed_v03_ledger(ledger)
+        oci_data = json.loads((seed_dir / "ocindex_countries.json").read_text(encoding="utf-8"))
+        register_ocindex_inventory_in_store(ledger, oci_data["countries"])
+        seed_egmont_fiu_snapshot(ledger, seed_dir / "egmont_fiu_roster.json")
+        seed_bis_central_bank_snapshot(ledger, seed_dir / "bis_central_banks.json")
+
+        fatf_vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
+        idx_vault = IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None
+        live_store = LiveEvidenceStore(args.live_db) if args.live_db else None
+        incsr_store = IncsrVintageStore(args.incsr_db, read_only=True) if args.incsr_db else None
+
+        try:
+            if fatf_vault is not None:
+                bootstrap_authorities_from_fatf_vault(ledger, fatf_vault)
+
+            resolver = PreflightTruthResolver(
+                ledger_store=ledger,
+                fatf_vault=fatf_vault,
+                indices_vault=idx_vault,
+            )
+            validator = FourGateValidator(ledger_store=ledger)
+            orchestrator = SectionResearchOrchestrator(
+                preflight_resolver=resolver,
+                validator=validator,
+                live_store=live_store,
+                incsr_store=incsr_store,
+            )
+            deliverable = orchestrator.run_section(
+                args.jurisdiction,
+                spec=spec,
+                min_pub_date=args.min_pub_date or None,
+            )
+            md = deliverable.to_markdown()
+            if args.out:
+                out_p = Path(args.out)
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_text(md, encoding="utf-8")
+            print(md)
+        finally:
+            if fatf_vault is not None:
+                fatf_vault.close()
+            if idx_vault is not None:
+                idx_vault.close()
+            if live_store is not None:
+                live_store.close()
+            if incsr_store is not None:
+                incsr_store.close()
+
+
+if __name__ == "__main__":
+    main()

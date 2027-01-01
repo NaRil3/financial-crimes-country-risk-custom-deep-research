@@ -33,18 +33,27 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── architecture.md                 # End-to-end pipeline, data primitives & 4-gate validator spec
 │   ├── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
 │   └── inventory_escalation_queue.md   # Non-machine-readable sites queued for Chromium/human inventory
+├── config/
+│   └── specs/                          # Multi-source Subject Map YAML section specs (must_cover / must_not_cover)
 ├── data/
 │   └── seeders/                        # Provenance-stamped OC Index (193), Egmont FIU (186) & BIS (63) JSONs
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
+│   ├── orchestrator.py                 # End-to-end section state machine with K=3 validation retries
+│   ├── ingestion/                      # Crawlberg/Kreuzberg snapshotter, Markdown FSMs & live_evidence.db
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
-│   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVaultStore & PreflightTruthResolver
-├── tests/                              # Deterministic pytest unit suite (25 tests)
+│   ├── specs/                          # Subject Map YAML DAG loader & cycle validator
+│   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
+│   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVaultStore & IncsrVintageStore
+├── tests/                              # Deterministic pytest unit suite (35 tests)
 ├── scripts/
-│   ├── ingest_indices_vault.py         # Multi-vintage risk indices SQLite vault ingester (UD-014)
+│   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section> <min_pub_date>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
-│   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger
+│   ├── ingest_indices_vault.py         # Multi-vintage risk indices SQLite vault ingester (UD-014)
+│   ├── ingest_incsr_vintage.py         # Multi-vintage US State Dept INCSR chapter ingester (UD-003)
+│   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger (UD-012)
+│   ├── recon_domestic_authorities.py   # Single-pass robots.txt & sitemap recon across domestic regulators
 │   ├── seed_country_authorities.py     # Seeds Ledger v0.3, OC Index (193), Egmont FIUs & BIS Central Banks
 │   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance
 └── README.md
@@ -58,12 +67,19 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ---
 
-## Quick Start: Tests & Sitemap Reconnaissance
+## Quick Start: Tests & End-to-End Section Research
 
-Run the unit test suite (`pytest`):
+Run the portable unit test suite (`35 tests`):
 
 ```bash
 python3 -m pytest
+```
+
+Run an end-to-end validation-first Country Risk Report section (`<country_iso> <report_section> <oldest_acceptable_pub_date>`):
+
+```bash
+python3 scripts/run_section_research.py PA beneficial_ownership_and_transparency 2023-01-01
+python3 scripts/run_section_research.py USA fiu_and_aml_supervision 2024-01-01
 ```
 
 Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across all 24 Universal Authority Ledger v0.3 domains:

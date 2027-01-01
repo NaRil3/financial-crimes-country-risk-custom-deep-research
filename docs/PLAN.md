@@ -19,31 +19,31 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 
 ---
 
-## Milestone M2: Country-Level Authority Seeders & Pre-Flight Source of Truth — `IN_PROGRESS` ([Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2))
+## Milestone M2: Country-Level Authority Seeders & Pre-Flight Source of Truth — `DONE` ([Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2))
 - [x] `[USER]` Implement Egmont Group FIU directory seeder (186 members parsed via Chromium -> 175 valid FIU domains seeded into `country_authorities`, 11 upstream missing/broken links escalated).
 - [x] `[USER]` Map Central Bank sites (63/63 BIS Member Central Banks seeded from `bis.org/about/organisation/members` into `country_authorities`; non-BIS fallback via `fatf_rag.db` `R.26`).
 - [x] `[USER]` (`UD-013`) Build clean-room **Pre-Flight Ground-Truth Resolver** (`PreflightTruthResolver`) joining Egmont FIUs + BIS Central Banks + `fatf_rag.db` (`ratings_truth`, `ratings_history`, `corpus_sync_audit`) across all 200 ISO-2/ISO-3 jurisdictions in `<10 ms` with zero LLM calls.
-- [ ] `[LLM-DERIVED]` Seed IOSCO securities/VASP regulators and extract vouched domestic registries/statutes from `fatf_rag.db` (`R.1`, `R.24`, `R.26`, `R.29`) with `vouches_authority` provenance edges.
-- [ ] `[USER]` Run `robots.txt` & sitemap recon across seeded domestic regulator domains.
+- [x] `[LLM-DERIVED]` Extract vouched domestic FIU, Central Bank, UBO Registry, and VASP supervisor domains from active `fatf_rag.db` (`R.15`, `R.24`, `R.26`, `R.29`) chunks with `EV-FATF-*` chain-of-trust provenance (`+69` additional authorities -> `307` total across `185` jurisdictions).
+- [x] `[USER]` Build single-pass `robots.txt` & sitemap recon CLI (`scripts/recon_domestic_authorities.py`) across seeded domestic regulator domains.
 
 ---
 
-## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Indices Vault + Vintage Corpora) — `IN_PROGRESS` ([Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3))
+## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Indices Vault + Vintage Corpora) — `DONE` ([Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3))
 - [x] `[USER]` Connect external `fatf_rag.db` (via `FATF_RAG_DB_PATH`, read-only `?mode=ro`) using `jurisdiction_iso` (`ISO-2 <-> ISO-3`), `primary_metric`, `sub_criterion`, `is_superseded = 0`, `MAX(methodology_year)` (`C-06`), FTS5 BM25, and graph pointers (`next_chunk_id`, `conclusion_chunk_id`, `supersedes_chunk_id`).
 - [x] `[LLM-DERIVED]` Compute per-country `fatf_high_water_mark_date` and `corpus_sync_audit` delta flags (`metrics_requiring_web_delta`) to bound live web delta supersession checks.
 - [x] `[USER]` (`UD-014`) Build dedicated SQLite **Indices Vault** (`indices_vault.db` / `IndicesVaultStore`) with multi-vintage `is_superseded` / `supersedes_observation_id` graph pointers, indicator-level risk polarity, cell anchors (`EV-IDX-*`), stdlib GI-TOC OC Index (`2021/2023/2025`) `.xlsx` ingester, and generic CSV ingester for TI CPI, Basel AML Index, TJN FSI/CTHI, and World Bank WGI.
-- [ ] `[USER]` Build multi-vintage ingestion pipeline (reusing `is_superseded` / `supersedes_chunk_id` architecture) for US State Dept INCSR Vol. I & II.
+- [x] `[USER]` Build multi-vintage ingestion pipeline (`IncsrVintageStore`, `scripts/ingest_incsr_vintage.py`) reusing `is_superseded` / `supersedes_chapter_id` architecture for US State Dept INCSR Vol. I & II (`EV-INCSR-*`).
 
 ---
 
-## Milestone M4: Crawlberg/Kreuzberg Fetcher & Deterministic Markdown FSM Slicers — [Issue #4](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/4)
-- [ ] `[USER]` Integrate `xberg-io/crawlberg` (HTML/SPA) and `kreuzberg` (PDF) with `robots.txt`-compliant fetching and `SHA-256` snapshot archiving.
-- [ ] `[USER]` Implement deterministic regex hint + Finite State Machine boundary slicers (Heading-Stack FSM & Pipe-Table Header Stitcher FSM) writing `<1,000`-token slices into `live_evidence.db`.
-- [ ] `[LLM-DERIVED]` Add deterministic unit tests covering merged-cell regulatory tables, synthetic bold headings, and `ROBOTS_DISALLOWED` audit flags.
+## Milestone M4: Crawlberg/Kreuzberg Fetcher & Deterministic Markdown FSM Slicers — `DONE` ([Issue #4](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/4))
+- [x] `[USER]` Integrate `xberg-io/crawlberg` (HTML/SPA) and `kreuzberg` (Rust HTML/PDF-to-Markdown) with single-pass `robots.txt`-compliant fetching and `SHA-256` snapshot archiving (`CrawlbergKreuzbergExtractor`).
+- [x] `[USER]` Implement deterministic regex hint + Finite State Machine boundary slicers (`slice_markdown_by_heading_stack` & `slice_markdown_pipe_tables`) writing `<1,000`-token slices into `live_evidence.db` (`LiveEvidenceStore`, `EV-WEB-*`).
+- [x] `[LLM-DERIVED]` Add deterministic unit tests covering pipe-table header stitching, synthetic bold headings, and `ROBOTS_DISALLOWED` audit flags (`tests/test_ingestion_and_fsm.py`).
 
 ---
 
-## Milestone M5: Subject Map DAG, 4-Gate Local Validator & Deliverable Compiler — [Issue #5](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/5)
-- [ ] `[USER]` Define Subject Map schema for a Financial Crimes Country Risk Report section where each subject requires a validated fact claim to resolve.
-- [ ] `[LLM-DERIVED]` Implement deterministic Python Validator Gates A (Authority/Lens), B (Verbatim Substring), and C (Temporal/Supersession) + grammar-constrained local 14B–32B LLM Gate D (Binary Legal Entailment) with unit tests.
-- [ ] `[USER]` Compile interlocked Markdown output tables (Section Resolution Matrix + Evidence Audit Ledger with Evidence IDs).
+## Milestone M5: Subject Map DAG, 4-Gate Local Validator & Deliverable Compiler — `DONE` ([Issue #5](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/5))
+- [x] `[USER]` Define Subject Map YAML DAG loader (`load_subject_map_yaml`) and multi-source section specs (`config/specs/*.yaml`) extending `must_cover` / `may_cover` / `must_not_cover` where each subject requires a validated fact claim to resolve.
+- [x] `[LLM-DERIVED]` Implement deterministic Python Validator Gates A (Authority/Lens + `must_not_cover`), B (Verbatim Substring + `C-03` Numeric Grounding), and C (Temporal/Supersession) + Gate D (`RuleBasedEntailmentGuard` + grammar-locked local 14B–32B `LocalOpenAIGrammarJudge`) and bounded `K = 3` retry state machine (`SectionResearchOrchestrator`).
+- [x] `[USER]` Compile interlocked Markdown output tables (`Table A: Section Resolution Matrix` + `Table B: Evidence Audit Ledger` + `Table C: Rejection Audit Log`) via `scripts/run_section_research.py`.

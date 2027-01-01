@@ -1,0 +1,64 @@
+section_id: fiu_and_aml_supervision
+version: "0.1"
+title: Financial Intelligence Unit & AML/CFT Supervisory Posture
+purpose: >
+  Resolve FIU technical compliance (R.29), financial-intelligence effectiveness (IO.6),
+  prudential/DNFBP supervision ratings (R.26 / IO.3), GI-TOC AML resilience, and
+  supervisory examination findings without prose synthesis.
+
+must_cover:
+  - id: r29_fiu_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.29 (Financial Intelligence Units)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.29
+
+  - id: io6_financial_intelligence_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.6 (use of financial intelligence & STRs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.6
+
+  - id: r26_supervision_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.26 (regulation and supervision of FIs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.26
+
+  - id: ocindex_aml_resilience_score
+    description: GI-TOC Global Organized Crime Index resilience score for Anti-Money Laundering framework
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: anti_money_laundering
+
+  - id: io6_str_and_intelligence_findings
+    description: Key assessor findings on STR reporting quality, operational independence, and FIU dissemination under IO.6
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.6
+    trigger_patterns:
+      - "suspicious transaction"
+      - "STR"
+      - "SAR"
+      - "financial intelligence"
+      - "Conclusions on IO.6"
+
+must_not_cover:
+  - id: terrorist_financing_prosecutions
+    belongs_to: tf_investigation_prosecution
+    forbidden_patterns:
+      - "\\bRecommendation 5\\b"
+      - "\\bR\\.5\\b"
+      - "\\bImmediate Outcome 9\\b"
+      - "\\bIO\\.9\\b"

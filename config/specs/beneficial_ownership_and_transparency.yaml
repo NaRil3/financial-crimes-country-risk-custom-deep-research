@@ -1,0 +1,87 @@
+section_id: beneficial_ownership_and_transparency
+version: "0.1"
+title: Beneficial Ownership Transparency & Corporate Misuse Risk
+purpose: >
+  Resolve statutory compliance (R.24), practical effectiveness (IO.5), structured
+  financial-crime exposure (GI-TOC OC Index), and domestic beneficial-ownership
+  registry supervision without prose synthesis.
+
+must_cover:
+  - id: r24_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.24 (legal persons)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.24
+
+  - id: io5_effectiveness_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.5 (legal persons & arrangements)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.5
+
+  - id: ocindex_financial_crimes_score
+    description: GI-TOC Global Organized Crime Index score for Financial Crimes market exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: financial_crimes
+
+  - id: r24_principal_deficiencies
+    description: Principal technical deficiencies and beneficial-ownership verification gaps under R.24
+    slot_class: statutory
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: R.24
+    trigger_patterns:
+      - "beneficial owner"
+      - "Criterion 24"
+      - "Weighting and Conclusion"
+
+  - id: domestic_bo_supervision_posture
+    description: Domestic FIU or company-registry beneficial-ownership supervision and penalty posture
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    trigger_patterns:
+      - "beneficial owner"
+      - "UBO"
+      - "administrative penalty"
+      - "register of companies"
+
+may_cover:
+  - id: bo_public_access_tier
+    depends_on: r24_principal_deficiencies
+    activate_on_verdicts: [RESOLVED]
+    description: Central UBO registry access tier (competent authorities/obliged entities vs. general public)
+    slot_class: statutory
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    trigger_patterns:
+      - "public access"
+      - "legitimate interest"
+      - "competent authorities"
+      - "obliged entities"
+
+must_not_cover:
+  - id: legal_arrangements_trusts
+    belongs_to: beneficial_ownership_legal_arrangements
+    forbidden_patterns:
+      - "\\bRecommendation 25\\b"
+      - "\\bR\\.25\\b"
+      - "\\bexpress trusts\\b"
+
+  - id: customer_due_diligence_onboarding
+    belongs_to: cdd_technical_compliance
+    forbidden_patterns:
+      - "\\bRecommendation 10\\b"
+      - "\\bR\\.10\\b"
+      - "\\bcorrespondent banking\\b"

@@ -1,0 +1,400 @@
+"""
+End-to-End Validation-First Section Research Orchestrator (`UD-001`..`UD-006`, `UD-013`, Milestone M5).
+
+Executes the deterministic state machine for `<country_iso> <report_section> <min_pub_date>`:
+  1. Compiles Step-0 `CountryPreflightDossier` (`AuthorityLedgerStore` + `FatfVaultClient` + `IndicesVaultStore`).
+  2. Resolves `deterministic_fatf_truth` and `deterministic_index_vault` slots directly (`ZERO_LLM`).
+  3. Gathers Tier-0 stitched `EV-FATF-*` chunks, `EV-INCSR-*` chapters, and Tier-1 `EV-WEB-*` FSM slices
+     for `validated_claim` slots.
+  4. Runs a bounded `K = 3` typed-rejection retry loop pairing an injectable `ClaimExtractor`
+     (`DeterministicVerbatimClaimExtractor` offline default or `LocalOpenAIGrammarExtractor` for
+     14B–32B local models) with `FourGateValidator`.
+  5. Compiles interlocked Markdown tables (`Table A`, `Table B`, `Table C`).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.request
+from dataclasses import dataclass
+from typing import Protocol, Sequence
+
+from fincrime_research.ingestion.live_store import LiveEvidenceStore
+from fincrime_research.models import AuthorityTier, JurisdictionLens
+from fincrime_research.specs.subject_map import (
+    MustNotCoverFence,
+    ResolutionMechanism,
+    SubjectMapSpec,
+    SubjectSlotSpec,
+)
+from fincrime_research.validation.compiler import (
+    ResolvedSectionDeliverable,
+    SectionDeliverableCompiler,
+)
+from fincrime_research.validation.gates import (
+    CandidateClaim,
+    FourGateValidator,
+)
+from fincrime_research.vault import (
+    CountryPreflightDossier,
+    FatfVaultClient,
+    IncsrVintageStore,
+    IndicesVaultStore,
+    PreflightTruthResolver,
+)
+
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+@dataclass(frozen=True)
+class EvidenceWindow:
+    """Normalized candidate text window handed to a `ClaimExtractor`."""
+
+    evidence_id: str
+    source_label: str
+    location_anchor: str
+    doc_date: str | None
+    effective_as_of: str
+    raw_body: str
+    source_url: str | None = None
+    pre_verified_tier: AuthorityTier | None = None
+    pre_verified_lens: JurisdictionLens | None = None
+    is_superseded_doc: bool = False
+    post_cutoff_verified: bool = False
+
+
+class ClaimExtractor(Protocol):
+    """Protocol for extracting a `CandidateClaim` from one `<1,000`-token `EvidenceWindow`."""
+
+    def extract(
+        self,
+        slot: SubjectSlotSpec,
+        window: EvidenceWindow,
+        must_not_cover: Sequence[MustNotCoverFence] = (),
+        prior_feedback: str | None = None,
+    ) -> CandidateClaim | None: ...
+
+
+class DeterministicVerbatimClaimExtractor:
+    """
+    Zero-LLM deterministic extractor (`UD-001`, `UD-013`):
+    Selects the highest-scoring verbatim sentence or pipe-table row inside `window.raw_body`
+    matching `slot.trigger_patterns` while respecting `must_not_cover` fences, and emits
+    `fact_claim == verbatim_span` (zero paraphrasing, zero hallucination surface).
+    """
+
+    def extract(
+        self,
+        slot: SubjectSlotSpec,
+        window: EvidenceWindow,
+        must_not_cover: Sequence[MustNotCoverFence] = (),
+        prior_feedback: str | None = None,
+    ) -> CandidateClaim | None:
+        text = window.raw_body.strip()
+        if not text:
+            return None
+
+        forbidden_res = [
+            re.compile(p, re.IGNORECASE)
+            for f in must_not_cover
+            for p in f.forbidden_patterns
+        ]
+        trigger_res = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+
+        segments = [seg.strip() for seg in _SENTENCE_SPLIT_RE.split(text) if len(seg.strip()) >= 35]
+        if not segments:
+            segments = [text]
+
+        scored: list[tuple[int, int, str]] = []
+        for idx, seg in enumerate(segments):
+            if seg.startswith("#") or re.fullmatch(r"\|[\s:-]+\|", seg):
+                continue
+            if any(fr.search(seg) for fr in forbidden_res):
+                continue
+            hits = sum(1 for tr in trigger_res if tr.search(seg))
+            scored.append((hits, -idx, seg))
+
+        if not scored:
+            return None
+
+        scored.sort(reverse=True)
+        best_span = scored[0][2]
+
+        return CandidateClaim(
+            slot_id=slot.slot_id,
+            fact_claim=best_span,
+            verbatim_span=best_span,
+            raw_source_body=window.raw_body,
+            evidence_id=window.evidence_id,
+            source_label=window.source_label,
+            location_anchor=window.location_anchor,
+            doc_date=window.doc_date,
+            effective_as_of=window.effective_as_of,
+            source_url=window.source_url,
+            pre_verified_tier=window.pre_verified_tier,
+            pre_verified_lens=window.pre_verified_lens,
+            is_superseded_doc=window.is_superseded_doc,
+            post_cutoff_verified=window.post_cutoff_verified,
+            claim_polarity="AFFIRMATIVE",
+        )
+
+
+class LocalOpenAIGrammarExtractor:
+    """
+    Grammar-constrained OpenAI-compatible JSON extractor for local 14B–32B models
+    (`llama.cpp`, `vLLM`, `Ollama`), passing typed validator rejection feedback on retries.
+    """
+
+    _JSON_SCHEMA = {
+        "name": "slot_claim_extraction",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "has_answer": {"type": "boolean"},
+                "fact_claim": {"type": "string"},
+                "verbatim_span": {"type": "string"},
+                "claim_polarity": {"type": "string", "enum": ["AFFIRMATIVE", "PROVEN_ABSENCE"]},
+            },
+            "required": ["has_answer", "fact_claim", "verbatim_span", "claim_polarity"],
+            "additionalProperties": False,
+        },
+    }
+
+    def __init__(self, base_url: str, model: str, timeout_sec: int = 30) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.timeout_sec = timeout_sec
+
+    def extract(
+        self,
+        slot: SubjectSlotSpec,
+        window: EvidenceWindow,
+        must_not_cover: Sequence[MustNotCoverFence] = (),
+        prior_feedback: str | None = None,
+    ) -> CandidateClaim | None:
+        fences_txt = ", ".join(f.belongs_to for f in must_not_cover) or "none"
+        retry_note = f"\nPrevious Rejected Attempt Feedback: {prior_feedback}\n" if prior_feedback else ""
+        prompt = (
+            f"Required Subject ({slot.slot_id}): {slot.description}\n"
+            f"Excluded Topics (must_not_cover): {fences_txt}\n"
+            f"{retry_note}"
+            f"Source Text ({window.evidence_id}):\n{window.raw_body}\n\n"
+            "Extract one atomic falsifiable fact_claim and an EXACT character-for-character "
+            "verbatim_span substring copied directly from Source Text. Every number in fact_claim "
+            "must appear in verbatim_span. If Source Text does not resolve the subject, set has_answer=false."
+        )
+        payload = json.dumps(
+            {
+                "model": self.model,
+                "temperature": 0.0,
+                "max_tokens": 260,
+                "response_format": {"type": "json_schema", "json_schema": self._JSON_SCHEMA},
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Extract strictly grounded regulatory claims as JSON. Never paraphrase verbatim_span.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+            }
+        ).encode("utf-8")
+
+        req = urllib.request.Request(
+            f"{self.base_url}/chat/completions",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        parsed = json.loads(body["choices"][0]["message"]["content"])
+        if not parsed.get("has_answer"):
+            return None
+
+        return CandidateClaim(
+            slot_id=slot.slot_id,
+            fact_claim=parsed["fact_claim"].strip(),
+            verbatim_span=parsed["verbatim_span"].strip(),
+            raw_source_body=window.raw_body,
+            evidence_id=window.evidence_id,
+            source_label=window.source_label,
+            location_anchor=window.location_anchor,
+            doc_date=window.doc_date,
+            effective_as_of=window.effective_as_of,
+            source_url=window.source_url,
+            pre_verified_tier=window.pre_verified_tier,
+            pre_verified_lens=window.pre_verified_lens,
+            is_superseded_doc=window.is_superseded_doc,
+            post_cutoff_verified=window.post_cutoff_verified,
+            claim_polarity=parsed["claim_polarity"],
+        )
+
+
+class SectionResearchOrchestrator:
+    """
+    Deterministic Python state-machine orchestrator with bounded `K` validation retries (`LD-003`).
+    """
+
+    def __init__(
+        self,
+        preflight_resolver: PreflightTruthResolver,
+        validator: FourGateValidator,
+        extractor: ClaimExtractor | None = None,
+        live_store: LiveEvidenceStore | None = None,
+        incsr_store: IncsrVintageStore | None = None,
+        max_retries_per_slot: int = 3,
+    ) -> None:
+        self.preflight_resolver = preflight_resolver
+        self.validator = validator
+        self.extractor = extractor or DeterministicVerbatimClaimExtractor()
+        self.live_store = live_store
+        self.incsr_store = incsr_store
+        self.max_retries_per_slot = max_retries_per_slot
+        self.compiler = SectionDeliverableCompiler(
+            validator=validator,
+            fatf_vault=preflight_resolver.fatf_vault,
+            indices_vault=preflight_resolver.indices_vault,
+        )
+
+    def _gather_windows_for_slot(
+        self,
+        slot: SubjectSlotSpec,
+        dossier: CountryPreflightDossier,
+    ) -> list[EvidenceWindow]:
+        windows: list[EvidenceWindow] = []
+
+        # 1. Tier-1 Live Evidence slices (most recent domestic/web captures checked first for STRICT_RECENCY)
+        if self.live_store is not None:
+            slices = self.live_store.query_slices(
+                jurisdiction_iso=dossier.canonical_iso2,
+                slot_hint=slot.slot_id,
+                limit=4,
+            )
+            if not slices:
+                slices = self.live_store.query_slices(
+                    jurisdiction_iso=dossier.canonical_iso2,
+                    limit=4,
+                )
+            for sl in slices:
+                windows.append(
+                    EvidenceWindow(
+                        evidence_id=sl.evidence_id,
+                        source_label=f"{sl.source_id} (`live_evidence.db`)",
+                        location_anchor=f"{sl.micro_header} (L{sl.md_line_start}–{sl.md_line_end})",
+                        doc_date=sl.pub_date,
+                        effective_as_of=(sl.pub_date or "N/A")[:7],
+                        raw_body=sl.raw_body,
+                        source_url=sl.source_url,
+                    )
+                )
+
+        # 2. Tier-0 Stitched FATF MER/FUR chunks (`fatf_rag.db`)
+        fatf_vault = self.preflight_resolver.fatf_vault
+        if fatf_vault is not None and dossier.iso3 is not None and slot.fatf_metric is not None:
+            pkt = fatf_vault.fetch_stitched_evidence_packet(
+                dossier.iso3,
+                slot.fatf_metric,
+                sub_criterion_filter=slot.sub_criterion,
+                max_primary_chunks=3,
+            )
+            in_sync = pkt.truth is not None and pkt.truth.sync_status == "IN_SYNC"
+            eff_date = pkt.truth.last_updated_date if pkt.truth else None
+            # Prioritize conclusion chunk first for concise assessor deficiency summaries
+            ordered_chunks = sorted(
+                pkt.chunks,
+                key=lambda c: (0 if c.is_conclusion_anchor else 1),
+            )
+            for ch in ordered_chunks:
+                windows.append(
+                    EvidenceWindow(
+                        evidence_id=ch.evidence_id,
+                        source_label=f"{ch.assessing_body} {ch.report_type} (`fatf_rag.db`)",
+                        location_anchor=f"{ch.micro_header} (p. {ch.page_start}–{ch.page_end})",
+                        doc_date=ch.publication_date,
+                        effective_as_of=eff_date or ch.publication_date,
+                        raw_body=ch.raw_body,
+                        source_url=None,
+                        pre_verified_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
+                        pre_verified_lens=JurisdictionLens.GLOBAL_MULTILATERAL,
+                        is_superseded_doc=False,
+                        post_cutoff_verified=in_sync,
+                    )
+                )
+
+        # 3. Tier-0 Multi-Vintage INCSR chapters (`incsr_vault.db`) when T2+ allowed
+        if self.incsr_store is not None and int(slot.minimum_tier) >= 2:
+            for ch in self.incsr_store.query_active_chapters(dossier.parent_iso2):
+                windows.append(
+                    EvidenceWindow(
+                        evidence_id=ch.evidence_id,
+                        source_label=f"US-INCSR {ch.vintage_year}",
+                        location_anchor=ch.micro_header,
+                        doc_date=f"{ch.vintage_year}-03-01",
+                        effective_as_of=str(ch.vintage_year),
+                        raw_body=ch.raw_body,
+                        source_url=ch.source_url,
+                    )
+                )
+
+        return windows
+
+    def run_section(
+        self,
+        jurisdiction_code: str,
+        spec: SubjectMapSpec,
+        min_pub_date: str | None = None,
+    ) -> ResolvedSectionDeliverable:
+        """
+        Execute `<country_iso> <report_section> <oldest_acceptable_pub_date>` end-to-end.
+        """
+        dossier = self.preflight_resolver.build_country_dossier(
+            jurisdiction_code,
+            min_pub_date=min_pub_date,
+        )
+
+        candidates_by_slot: dict[str, list[CandidateClaim]] = {}
+
+        for slot in spec.topological_slots():
+            if slot.resolution != ResolutionMechanism.VALIDATED_CLAIM:
+                continue
+
+            windows = self._gather_windows_for_slot(slot, dossier)
+            attempted_candidates: list[CandidateClaim] = []
+            feedback: str | None = None
+            attempts = 0
+
+            for win in windows:
+                if attempts >= self.max_retries_per_slot:
+                    break
+                attempts += 1
+                cand = self.extractor.extract(
+                    slot=slot,
+                    window=win,
+                    must_not_cover=spec.must_not_cover,
+                    prior_feedback=feedback,
+                )
+                if cand is None:
+                    continue
+
+                attempted_candidates.append(cand)
+                val_res = self.validator.validate(
+                    slot=slot,
+                    candidate=cand,
+                    jurisdiction_iso=dossier.canonical_iso2,
+                    min_pub_date=min_pub_date,
+                    must_not_cover=spec.must_not_cover,
+                )
+                if val_res.passed:
+                    break  # Resolved cleanly—stop retry loop early
+                feedback = f"{val_res.failure_code.value if val_res.failure_code else 'REJECTED'}: {val_res.failure_detail}"
+
+            candidates_by_slot[slot.slot_id] = attempted_candidates
+
+        return self.compiler.compile_section(
+            spec=spec,
+            dossier=dossier,
+            candidates_by_slot=candidates_by_slot,
+            min_pub_date=min_pub_date,
+        )
