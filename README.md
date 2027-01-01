@@ -38,9 +38,11 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
-│   └── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
-├── tests/                              # Deterministic pytest unit suite (19 tests)
+│   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
+│   └── vault/                          # Read-only fatf_rag.db bridge & Step-0 PreflightTruthResolver
+├── tests/                              # Deterministic pytest unit suite (23 tests)
 ├── scripts/
+│   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
 │   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger
 │   ├── seed_country_authorities.py     # Seeds Ledger v0.3, OC Index (193), Egmont FIUs & BIS Central Banks
 │   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance

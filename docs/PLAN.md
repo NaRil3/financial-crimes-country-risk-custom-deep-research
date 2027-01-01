@@ -22,17 +22,17 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 ## Milestone M2: Country-Level Authority Seeders & Pre-Flight Source of Truth — `IN_PROGRESS` ([Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2))
 - [x] `[USER]` Implement Egmont Group FIU directory seeder (186 members parsed via Chromium -> 175 valid FIU domains seeded into `country_authorities`, 11 upstream missing/broken links escalated).
 - [x] `[USER]` Map Central Bank sites (63/63 BIS Member Central Banks seeded from `bis.org/about/organisation/members` into `country_authorities`; non-BIS fallback via `fatf_rag.db` `R.26`).
-- [ ] `[USER]` (`UD-013`) Build clean-room **Pre-Flight Ground-Truth Parser** joining the Egmont FIU roster + public **FATF Consolidated Assessment Ratings Table** (`R.1–R.40`, `IO.1–IO.11`, assessing FSRB, latest report date) so all 51 ratings and FSRB assignments resolve deterministically without LLM calls.
+- [x] `[USER]` (`UD-013`) Build clean-room **Pre-Flight Ground-Truth Resolver** (`PreflightTruthResolver`) joining Egmont FIUs + BIS Central Banks + `fatf_rag.db` (`ratings_truth`, `ratings_history`, `corpus_sync_audit`) across all 200 ISO-2/ISO-3 jurisdictions in `<10 ms` with zero LLM calls.
 - [ ] `[LLM-DERIVED]` Seed IOSCO securities/VASP regulators and extract vouched domestic registries/statutes from `fatf_rag.db` (`R.1`, `R.24`, `R.26`, `R.29`) with `vouches_authority` provenance edges.
 - [ ] `[USER]` Run `robots.txt` & sitemap recon across seeded domestic regulator domains.
 
 ---
 
-## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Vintage Corpora) — [Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3)
-- [ ] `[USER]` Connect external `fatf_rag.db` (via `FATF_RAG_DB_PATH`) using `jurisdiction_iso`, `primary_metric`, `sub_criterion`, `is_superseded = 0`, FTS5 BM25, and graph pointers (`prev/next/conclusion_chunk_id`, `supersedes_chunk_id`).
-- [ ] `[LLM-DERIVED]` Compute per-country `high_water_mark` date to bound live web delta supersession checks.
+## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Vintage Corpora) — `IN_PROGRESS` ([Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3))
+- [x] `[USER]` Connect external `fatf_rag.db` (via `FATF_RAG_DB_PATH`, read-only `?mode=ro`) using `jurisdiction_iso` (`ISO-2 <-> ISO-3`), `primary_metric`, `sub_criterion`, `is_superseded = 0`, `MAX(methodology_year)` (`C-06`), FTS5 BM25, and graph pointers (`next_chunk_id`, `conclusion_chunk_id`, `supersedes_chunk_id`).
+- [x] `[LLM-DERIVED]` Compute per-country `fatf_high_water_mark_date` and `corpus_sync_audit` delta flags (`metrics_requiring_web_delta`) to bound live web delta supersession checks.
 - [ ] `[USER]` Build multi-vintage ingestion pipeline (reusing `is_superseded` / `supersedes_chunk_id` architecture) for US State Dept INCSR Vol. I & II.
-- [ ] `[LLM-DERIVED]` Add structured dataset loaders for GI-TOC Organized Crime Index (`ocindex.net`), TJN Financial Secrecy Index, and World Bank WGI.
+- [ ] `[LLM-DERIVED]` Add structured dataset loaders for GI-TOC Organized Crime Index (`global_oc_index.xlsx` scores), TJN Financial Secrecy Index, and World Bank WGI.
 
 ---
 

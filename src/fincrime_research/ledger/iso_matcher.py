@@ -19,16 +19,16 @@ _YEAR_RE = re.compile(r"(?<!\d)(199\d|20[0-3]\d)(?!\d)")
 
 # ISO 3166-1 alpha-3 -> ISO 3166-1 alpha-2 lookup for explicit ISO-3 URL templates.
 ISO3_TO_ISO2: dict[str, str] = {
-    "AFG": "AF", "ALB": "AL", "DZA": "DZ", "AND": "AD", "AGO": "AO", "ATG": "AG", "ARG": "AR",
+    "AFG": "AF", "AIA": "AI", "ALB": "AL", "DZA": "DZ", "AND": "AD", "AGO": "AO", "ATG": "AG", "ARG": "AR",
     "ARM": "AM", "ABW": "AW", "AUS": "AU", "AUT": "AT", "AZE": "AZ", "BHS": "BS", "BHR": "BH",
     "BGD": "BD", "BRB": "BB", "BLR": "BY", "BEL": "BE", "BLZ": "BZ", "BEN": "BJ", "BMU": "BM",
     "BTN": "BT", "BOL": "BO", "BIH": "BA", "BWA": "BW", "BRA": "BR", "VGB": "VG", "BRN": "BN",
     "BGR": "BG", "BFA": "BF", "BDI": "BI", "CPV": "CV", "KHM": "KH", "CMR": "CM", "CAN": "CA",
-    "CYM": "KY", "CAF": "CF", "TCD": "TD", "CHL": "CL", "CHN": "CN", "COL": "CO", "COM": "KM",
+    "COK": "CK", "CYM": "KY", "CAF": "CF", "TCD": "TD", "CHL": "CL", "CHN": "CN", "COL": "CO", "COM": "KM",
     "COG": "CG", "COD": "CD", "CRI": "CR", "CIV": "CI", "HRV": "HR", "CUB": "CU", "CUW": "CW",
     "CYP": "CY", "CZE": "CZ", "DNK": "DK", "DJI": "DJ", "DMA": "DM", "DOM": "DO", "ECU": "EC",
     "EGY": "EG", "SLV": "SV", "GNQ": "GQ", "ERI": "ER", "EST": "EE", "SWZ": "SZ", "ETH": "ET",
-    "FJI": "FJ", "FIN": "FI", "FRA": "FR", "GAB": "GA", "GMB": "GM", "GEO": "GE", "DEU": "DE",
+    "FJI": "FJ", "FIN": "FI", "FRA": "FR", "FRO": "FO", "GAB": "GA", "GMB": "GM", "GEO": "GE", "DEU": "DE",
     "GHA": "GH", "GIB": "GI", "GRC": "GR", "GRD": "GD", "GTM": "GT", "GGY": "GG", "GIN": "GN",
     "GNB": "GW", "GUY": "GY", "HTI": "HT", "HND": "HN", "HKG": "HK", "HUN": "HU", "ISL": "IS",
     "IND": "IN", "IDN": "ID", "IRN": "IR", "IRQ": "IQ", "IRL": "IE", "IMN": "IM", "ISR": "IL",
@@ -36,9 +36,9 @@ ISO3_TO_ISO2: dict[str, str] = {
     "KIR": "KI", "PRK": "KP", "KOR": "KR", "XKX": "XK", "KWT": "KW", "KGZ": "KG", "LAO": "LA",
     "LVA": "LV", "LBN": "LB", "LSO": "LS", "LBR": "LR", "LBY": "LY", "LIE": "LI", "LTU": "LT",
     "LUX": "LU", "MAC": "MO", "MDG": "MG", "MWI": "MW", "MYS": "MY", "MDV": "MV", "MLI": "ML",
-    "MLT": "MT", "MHL": "MH", "MRT": "MR", "MUS": "MU", "MEX": "MX", "FSM": "FM", "MDA": "MD",
+    "MLT": "MT", "MHL": "MH", "MRT": "MR", "MSR": "MS", "MUS": "MU", "MEX": "MX", "FSM": "FM", "MDA": "MD",
     "MCO": "MC", "MNG": "MN", "MNE": "ME", "MAR": "MA", "MOZ": "MZ", "MMR": "MM", "NAM": "NA",
-    "NRU": "NR", "NPL": "NP", "NLD": "NL", "NZL": "NZ", "NIC": "NI", "NER": "NE", "NGA": "NG",
+    "NIU": "NU", "NRU": "NR", "NPL": "NP", "NLD": "NL", "NZL": "NZ", "NIC": "NI", "NER": "NE", "NGA": "NG",
     "MKD": "MK", "NOR": "NO", "OMN": "OM", "PAK": "PK", "PLW": "PW", "PSE": "PS", "PAN": "PA",
     "PNG": "PG", "PRY": "PY", "PER": "PE", "PHL": "PH", "POL": "PL", "PRT": "PT", "QAT": "QA",
     "ROU": "RO", "RUS": "RU", "RWA": "RW", "KNA": "KN", "LCA": "LC", "VCT": "VC", "WSM": "WS",
@@ -50,6 +50,8 @@ ISO3_TO_ISO2: dict[str, str] = {
     "UGA": "UG", "UKR": "UA", "ARE": "AE", "GBR": "GB", "USA": "US", "URY": "UY", "UZB": "UZ",
     "VUT": "VU", "VAT": "VA", "VEN": "VE", "VNM": "VN", "YEM": "YE", "ZMB": "ZM", "ZWE": "ZW",
 }
+
+ISO2_TO_ISO3: dict[str, str] = {v: k for k, v in ISO3_TO_ISO2.items()}
 
 # Hyphen-normalized country, territory, offshore center & FinCrime demonym/program slugs -> ISO code.
 # Longer slugs are matched first so 'democratic-republic-of-the-congo' wins over 'congo',
@@ -136,6 +138,7 @@ SLUG_TO_ISO: dict[str, str] = {
     "eswatini": "SZ",
     "swaziland": "SZ",
     "ethiopia": "ET",
+    "faroe-islands": "FO",
     "fiji": "FJ",
     "finland": "FI",
     "france": "FR",
@@ -213,6 +216,7 @@ SLUG_TO_ISO: dict[str, str] = {
     "monaco": "MC",
     "mongolia": "MN",
     "montenegro": "ME",
+    "montserrat": "MS",
     "morocco": "MA",
     "mozambique": "MZ",
     "myanmar": "MM",
@@ -419,3 +423,43 @@ def resolve_country_label_to_iso(label: str) -> str | None:
             return SLUG_TO_ISO[m.group(1).lower()]
 
     return None
+
+
+def resolve_jurisdiction_codes(code_or_label: str) -> tuple[str, str, str | None]:
+    """
+    Resolve any ISO-2 (`'MT'`), ISO 3166-2 subdivision (`'AE-DU'`, `'US-DE'`),
+    ISO-3 (`'MLT'`, `'PAN'`), or human country name (`'Malta'`, `'British Virgin Islands'`)
+    into `(canonical_code, parent_iso2, iso3_or_none)`.
+
+    Example:
+      - `'MLT'` -> `('MT', 'MT', 'MLT')`
+      - `'Malta'` -> `('MT', 'MT', 'MLT')`
+      - `'AE-DU'` -> `('AE-DU', 'AE', 'ARE')` (subdivision retains `AE-DU` while binding to parent `ARE` FATF truth)
+      - `'EU'` -> `('EU', 'EU', None)`
+    """
+    token = code_or_label.strip()
+    if not token:
+        raise ValueError("Empty jurisdiction identifier.")
+
+    upper = token.upper()
+    # 1. Explicit ISO 3166-2 subdivision code (e.g., 'AE-DU', 'US-DE')
+    if re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{1,3}", upper):
+        parent_iso2 = upper.split("-", 1)[0]
+        return upper, parent_iso2, ISO2_TO_ISO3.get(parent_iso2)
+
+    # 2. Exact ISO-2 code
+    if re.fullmatch(r"[A-Z]{2}", upper) and (upper in ISO2_TO_ISO3 or upper == "EU"):
+        return upper, upper, ISO2_TO_ISO3.get(upper)
+
+    # 3. Exact ISO-3 code
+    if re.fullmatch(r"[A-Z]{3}", upper) and upper in ISO3_TO_ISO2:
+        iso2 = ISO3_TO_ISO2[upper]
+        return iso2, iso2, upper
+
+    # 4. Human country name / FinCrime alias label (e.g., 'Dubai', 'Panama', 'BVI')
+    resolved = resolve_country_label_to_iso(token)
+    if resolved is not None:
+        parent_iso2 = resolved.split("-", 1)[0]
+        return resolved, parent_iso2, ISO2_TO_ISO3.get(parent_iso2)
+
+    raise ValueError(f"Unrecognized jurisdiction code or label: '{code_or_label}'")
