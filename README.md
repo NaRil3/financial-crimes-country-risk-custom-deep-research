@@ -1,5 +1,7 @@
 # Financial Crimes Country Risk — Validation-First Deep Research
 
+[![CI & Security Verification](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/actions/workflows/ci-security.yml/badge.svg)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/actions/workflows/ci-security.yml)
+
 An auditable, **prose-free** deep research platform for **Financial Crimes Country Risk Reports** (AML/CFT, sanctions, organized crime predicates, beneficial ownership transparency, and supervisory effectiveness).
 
 Instead of spending compute drafting long-form essays that smooth over contradictions and obscure weak citations, this platform **replaces the prose-writing phase with a multi-gate adversarial validation phase**. Its final output is a set of **interlocked Markdown tables** backed by deterministic Evidence IDs, verbatim source spans, and provenance chains.
@@ -21,6 +23,8 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 
 ```text
 .
+├── .github/workflows/
+│   └── ci-security.yml                 # Pytest (3.11/3.12), Bandit SAST, pip-audit & Gitleaks CI
 ├── AGENTS.md                           # AI agent clean-room & decision-segregation rules
 ├── LICENSE                             # Apache License 2.0
 ├── NOTICE                              # Attribution notice
@@ -40,13 +44,14 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
+│   ├── security.py                     # HTTP/HTTPS SSRF, XML DTD, gzip-bomb & XLSX archive guards
 │   ├── orchestrator.py                 # End-to-end section state machine with K=3 validation retries
 │   ├── ingestion/                      # Crawlberg/Kreuzberg snapshotter, Markdown FSMs & live_evidence.db
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
 │   ├── specs/                          # Subject Map YAML DAG loader & cycle validator
 │   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVaultStore & IncsrVintageStore
-├── tests/                              # Deterministic pytest unit suite (35 tests)
+├── tests/                              # Deterministic pytest unit & security suite (40 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section> <min_pub_date>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
@@ -69,7 +74,7 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit test suite (`35 tests`):
+Run the portable unit and security hardening test suite (`40 tests`):
 
 ```bash
 python3 -m pytest
