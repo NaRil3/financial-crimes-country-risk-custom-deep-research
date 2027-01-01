@@ -1,0 +1,42 @@
+# Financial Crimes Country Risk — Validation-First Deep Research
+
+An auditable, **prose-free** deep research platform for **Financial Crimes Country Risk Reports** (AML/CFT, sanctions, organized crime predicates, beneficial ownership transparency, and supervisory effectiveness).
+
+Instead of spending compute drafting long-form essays that smooth over contradictions and obscure weak citations, this platform **replaces the prose-writing phase with a multi-gate adversarial validation phase**. Its final output is a set of **interlocked Markdown tables** backed by deterministic Evidence IDs, verbatim source spans, and provenance chains.
+
+---
+
+## Core Design Principles
+
+1. **Zero Prose Synthesis, 100% Traceable Claims**: Every row in a report section resolves a node in a **Subject Map** (DAG of required financial-crime subjects) with an atomic fact claim bound to exact character/line/page anchors in an immutable source snapshot.
+2. **Human-Ranked Universal Authority Ledger**: Agents cannot cite arbitrary SEO blogs or secondary commentary. Sources are gated by a curated ledger of supranational standard-setters, multilateral assessors, sovereign advisories, vetted investigative indices, and deterministic country-level directory seeders (Egmont Group FIUs, BIS Central Banks, IOSCO regulators).
+3. **Two-Tier "Local Vault + Live Delta" Retrieval**:
+   * **Tier-0 Static Vault (`fatf_rag.db`)**: Queries 119,728 pre-indexed FATF/FSRB Mutual Evaluation (MER) and Follow-Up Report (FUR) chunks with precomputed supersession pointers (`is_superseded`, `supersedes_chunk_id`, `conclusion_chunk_id`) in `<50 ms`.
+   * **Tier-1 Sitemap-Delta & Scoped Web Slicing**: Combines pre-indexed XML sitemaps (`<lastmod>` filtering), deterministic country URL templates, and **Crawlberg / Kreuzberg** (`xberg-io`) Markdown conversion sliced by deterministic Heading-Stack and Pipe-Table Finite State Machines (FSMs).
+4. **Local Small-Model Friendly (14B–32B Quantized)**: Python state machines own query routing, HTML/Markdown boundary slicing, verbatim substring verification, domain tier gating, and date math—leaving the local LLM only short-context (`<= 4k` tokens), grammar-constrained JSON extraction and binary legal entailment checks.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── docs/
+│   ├── architecture.md                 # End-to-end pipeline, data primitives & 4-gate validator spec
+│   └── universal_authority_ledger.md   # Living Master Authority Ledger (v0.2) + sitemap recon results
+├── scripts/
+│   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance
+└── README.md
+```
+
+---
+
+## Quick Start: Sitemap & `robots.txt` Reconnaissance
+
+Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across Universal Authority Ledger domains:
+
+```bash
+python3 scripts/recon_sitemaps.py --out data/recon/recon_results.json
+```
+
+See [docs/architecture.md](docs/architecture.md) and [docs/universal_authority_ledger.md](docs/universal_authority_ledger.md) for the full specification.
