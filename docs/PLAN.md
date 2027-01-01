@@ -19,9 +19,10 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 
 ---
 
-## Milestone M2: Country-Level Authority Seeders — [Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2)
-- [ ] `[USER]` Implement Egmont Group FIU directory seeder (`country_authorities` leads for NRAs & FIU Annual Reports).
-- [ ] `[USER]` Map Central Bank sites (using BIS Central Bank Directory + `fatf_rag.db` supervisory chunks).
+## Milestone M2: Country-Level Authority Seeders & Pre-Flight Source of Truth — `IN_PROGRESS` ([Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2))
+- [x] `[USER]` Implement Egmont Group FIU directory seeder (186 members parsed via Chromium -> 175 valid FIU domains seeded into `country_authorities`, 11 upstream missing/broken links escalated).
+- [x] `[USER]` Map Central Bank sites (63/63 BIS Member Central Banks seeded from `bis.org/about/organisation/members` into `country_authorities`; non-BIS fallback via `fatf_rag.db` `R.26`).
+- [ ] `[USER]` (`UD-013`) Build clean-room **Pre-Flight Ground-Truth Parser** joining the Egmont FIU roster + public **FATF Consolidated Assessment Ratings Table** (`R.1–R.40`, `IO.1–IO.11`, assessing FSRB, latest report date) so all 51 ratings and FSRB assignments resolve deterministically without LLM calls.
 - [ ] `[LLM-DERIVED]` Seed IOSCO securities/VASP regulators and extract vouched domestic registries/statutes from `fatf_rag.db` (`R.1`, `R.24`, `R.26`, `R.29`) with `vouches_authority` provenance edges.
 - [ ] `[USER]` Run `robots.txt` & sitemap recon across seeded domestic regulator domains.
 

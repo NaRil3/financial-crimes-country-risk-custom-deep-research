@@ -83,6 +83,16 @@ class NonReadableReason(str, Enum):
     NO_MACHINE_SITEMAP = "NO_MACHINE_SITEMAP"
     XML_PARSE_ERROR = "XML_PARSE_ERROR"
     TRANSPORT_OR_TLS_ERROR = "TRANSPORT_OR_TLS_ERROR"
+    MISSING_OR_INVALID_ROSTER_URL = "MISSING_OR_INVALID_ROSTER_URL"
+
+
+class CountryAuthorityRole(str, Enum):
+    """Domestic regulatory roles seeded into `country_authorities` (Milestone M2)."""
+
+    NATIONAL_FIU = "NATIONAL_FIU"
+    CENTRAL_BANK = "CENTRAL_BANK"
+    SECURITIES_VASP_REGULATOR = "SECURITIES_VASP_REGULATOR"
+    UBO_COMPANY_REGISTRY = "UBO_COMPANY_REGISTRY"
 
 
 class EscalationRoute(str, Enum):
@@ -147,3 +157,19 @@ class ManualInventoryItem:
     logged_at: str
     http_status: int | None = None
     resolved: bool = False
+
+
+@dataclass(frozen=True)
+class CountryAuthorityRecord:
+    """Seeded domestic regulator or FIU keyed by `jurisdiction_iso` (Milestone M2)."""
+
+    authority_id: str
+    jurisdiction_iso: str
+    role: CountryAuthorityRole
+    agency_name: str
+    domain: str
+    homepage_url: str
+    tier: AuthorityTier = AuthorityTier.T1_STATUTORY_SUPRANATIONAL
+    vouched_by_source_id: str | None = None
+    vouched_evidence_ref: str | None = None
+    status_note: str | None = None

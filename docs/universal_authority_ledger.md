@@ -78,8 +78,8 @@ flowchart LR
 
 | Country Role | Deterministic Seeder Source | Target Artifacts to Hunt on Seeded Domain |
 | :--- | :--- | :--- |
-| **National FIU** | **Egmont Group Roster** (`egmontgroup.org/members-by-region/eg-member-fiu-information/`) + non-Egmont fallback from `fatf_rag.db` (`R.29`) | **National Risk Assessments (NRAs)**, Sectoral Risk Assessments, **FIU Annual Reports** (STR/SAR volume, disseminations, freezes), Typology Bulletins |
-| **Central Bank / Prudential Supervisor** | **BIS Central Bank Directory** (`bis.org/cbanks.htm`) + `fatf_rag.db` (`R.26`) | Banking AML/CFT examination stats, administrative fines/penalties, correspondent banking circulars, FX/capital control rules |
+| **National FIU** | **Egmont Group Roster** (`https://egmontgroup.org/members-by-region/`, 186 members; 175 valid agency URLs + 11 `fatf_rag.db` `R.29` fallbacks) | **National Risk Assessments (NRAs)**, Sectoral Risk Assessments, **FIU Annual Reports** (STR/SAR volume, disseminations, freezes), Typology Bulletins |
+| **Central Bank / Prudential Supervisor** | **BIS Member Central Banks Directory** (`https://www.bis.org/about/organisation/members`, 63 central banks; replaces retired `/cbanks.htm`) + `fatf_rag.db` (`R.26`) for non-BIS jurisdictions | Banking AML/CFT examination stats, administrative fines/penalties, correspondent banking circulars, FX/capital control rules |
 | **Securities, Capital Markets & VASP Regulator** | **IOSCO Member Directory** (`iosco.org`) + `fatf_rag.db` (`R.15` / `R.26`) | VASP/crypto licensing register, unlicensed entity warning lists, capital-market enforcement |
 | **Company / UBO Registry & Official Gazette** | Extracted from `fatf_rag.db` (`R.24` / `R.25` chunks) + **WorldLII / NATLEX** | Primary AML/CFT statute text, beneficial ownership filing portal rules, corporate registry access tier |
 | **Customs / Trade / Anti-Corruption Agencies** *(TBD per country)* | Extracted from `fatf_rag.db` (`R.30` / `R.32` law-enforcement & cross-border cash chunks) | Cross-border currency seizure stats, TBML enforcement, Anti-Corruption Commission annual reports |

@@ -33,13 +33,16 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── architecture.md                 # End-to-end pipeline, data primitives & 4-gate validator spec
 │   ├── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
 │   └── inventory_escalation_queue.md   # Non-machine-readable sites queued for Chromium/human inventory
+├── data/
+│   └── seeders/                        # Provenance-stamped OC Index (193), Egmont FIU (186) & BIS (63) JSONs
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
-│   └── ledger/                         # SQLite Ledger v0.3, Gate A validator, ISO matcher & Harvester
-├── tests/                              # Deterministic pytest unit suite (15 tests)
+│   └── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
+├── tests/                              # Deterministic pytest unit suite (19 tests)
 ├── scripts/
 │   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger
+│   ├── seed_country_authorities.py     # Seeds Ledger v0.3, OC Index (193), Egmont FIUs & BIS Central Banks
 │   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance
 └── README.md
 ```

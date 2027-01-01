@@ -284,6 +284,29 @@ LEDGER_SOURCES_V03: tuple[LedgerSource, ...] = (
         allowed_slot_classes=frozenset({SlotClass.TYPOLOGY, SlotClass.INCIDENT_ENFORCEMENT}),
         country_keyed="THEMATIC_CROSS_COUNTRY",
     ),
+    # --- D. Multilateral Country-Authority Directory Vouchers (Milestone M2) ---
+    LedgerSource(
+        source_id="EGMONT-ROSTER",
+        name="Egmont Group of Financial Intelligence Units — Member FIU Roster",
+        tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
+        domains=("egmontgroup.org",),
+        ingestion_mode=IngestionMode.SITEMAP_DELTA,
+        supersession_rule=SupersessionRule.SNAPSHOT_REPLACE,
+        lens=JurisdictionLens.GLOBAL_MULTILATERAL,
+        allowed_slot_classes=frozenset({SlotClass.SUPERVISORY_EFFECTIVENESS, SlotClass.TYPOLOGY}),
+        country_keyed="DIRECTORY_LOOKUP",
+    ),
+    LedgerSource(
+        source_id="BIS-DIRECTORY",
+        name="Bank for International Settlements — Member Central Banks Directory",
+        tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
+        domains=("bis.org",),
+        ingestion_mode=IngestionMode.SITEMAP_DELTA,
+        supersession_rule=SupersessionRule.SNAPSHOT_REPLACE,
+        lens=JurisdictionLens.GLOBAL_MULTILATERAL,
+        allowed_slot_classes=frozenset({SlotClass.MACRO_CONTEXT, SlotClass.SUPERVISORY_EFFECTIVENESS}),
+        country_keyed="DIRECTORY_LOOKUP",
+    ),
 )
 
 

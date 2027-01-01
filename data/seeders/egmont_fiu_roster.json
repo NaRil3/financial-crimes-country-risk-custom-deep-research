@@ -1,0 +1,1126 @@
+{
+  "provenance": {
+    "source_id": "EGMONT-ROSTER",
+    "source_url": "https://egmontgroup.org/members-by-region/",
+    "captured_at": "2027-01-01",
+    "capture_method": "chromium_dom_carousel_extract"
+  },
+  "entries": [
+    {
+      "country": "Anguilla",
+      "agency_name": "Money Laundering Reporting Authority (MLRA)",
+      "website_url": "http://fsc.org.ai/amlcft.php",
+      "region": "Americas"
+    },
+    {
+      "country": "Antigua and Barbuda",
+      "agency_name": "Office of National Drug and Money Laundering Control Policy (ONDCP)",
+      "website_url": "http://ondcp.gov.ag/",
+      "region": "Americas"
+    },
+    {
+      "country": "Argentina",
+      "agency_name": "Financial Information Unit Argentina (UIF)",
+      "website_url": "https://www.argentina.gob.ar/uif",
+      "region": "Americas"
+    },
+    {
+      "country": "Aruba",
+      "agency_name": "Financial Intelligence Unit of Aruba (FIU-Aruba)",
+      "website_url": "https://www.fiu-aruba.com/",
+      "region": "Americas"
+    },
+    {
+      "country": "Bahamas",
+      "agency_name": "Financial Intelligence Unit Bahamas (FIU-Bahamas)",
+      "website_url": "https://www.fiubahamas.org.bs/",
+      "region": "Americas"
+    },
+    {
+      "country": "Barbados",
+      "agency_name": "Barbados Financial Intelligence Unit (FIU-Barbados)",
+      "website_url": "http://www.barbadosfiu.gov.bb/",
+      "region": "Americas"
+    },
+    {
+      "country": "Belize",
+      "agency_name": "Financial Intelligence Unit Belize (FIU-Belize)",
+      "website_url": "http://www.fiubelize.org/",
+      "region": "Americas"
+    },
+    {
+      "country": "Bermuda",
+      "agency_name": "Financial Intelligence Agency Bermuda (FIA)",
+      "website_url": "https://www.fia.bm/",
+      "region": "Americas"
+    },
+    {
+      "country": "Bolivia",
+      "agency_name": "Unidad de Investigaciones Financieras (UIF)",
+      "website_url": "http://www.uif.gob.bo/",
+      "region": "Americas"
+    },
+    {
+      "country": "Brazil",
+      "agency_name": "Council for Financial Activities Control (COAF)",
+      "website_url": "https://www.coaf.fazenda.gov.br/",
+      "region": "Americas"
+    },
+    {
+      "country": "Canada",
+      "agency_name": "Financial Transactions and Reports Analysis Centre of Canada (FINTRAC-CANAFE)",
+      "website_url": "https://fintrac-canafe.canada.ca/intro-eng",
+      "region": "Americas"
+    },
+    {
+      "country": "Cayman Islands",
+      "agency_name": "Financial Reporting Authority (FRA)",
+      "website_url": "http://www.fra.gov.ky/",
+      "region": "Americas"
+    },
+    {
+      "country": "Chile",
+      "agency_name": "Unidad de Analisis Financiero (UAF)",
+      "website_url": "http://www.uaf.cl/",
+      "region": "Americas"
+    },
+    {
+      "country": "Colombia",
+      "agency_name": "Unidad de Informacion y Analysis Financiero",
+      "website_url": "https://www.uiaf.gov.co/",
+      "region": "Americas"
+    },
+    {
+      "country": "Costa Rica",
+      "agency_name": "La Unidad de Inteligencia Financiera del Instituto Costarricense sobre Drogas (FIU-CDI)",
+      "website_url": "https://icd.go.cr/portalicd/index.php/inicio-uif",
+      "region": "Americas"
+    },
+    {
+      "country": "Cuba",
+      "agency_name": "Direccion General de Investigacion de Operaciones Financieras (DGIOF)",
+      "website_url": "http://www.dgiof.bc.gob.cu:8081/",
+      "region": "Americas"
+    },
+    {
+      "country": "Curaçao",
+      "agency_name": "Intelligence Unit – Curaçao (FIU -  Curaçao)",
+      "website_url": "http://mot.cw/web/motweb/motweb.nsf/web/home?opendocument",
+      "region": "Americas"
+    },
+    {
+      "country": "Dominica",
+      "agency_name": "Financial Intelligence Unit Dominica (FIU-Dominica)",
+      "website_url": "http://fiu.gov.dm/",
+      "region": "Americas"
+    },
+    {
+      "country": "Dominican Republic",
+      "agency_name": "Unidad de Analisis Financiero (UAF)",
+      "website_url": "https://www.uaf.gob.do/",
+      "region": "Americas"
+    },
+    {
+      "country": "Ecuador",
+      "agency_name": "Unidad de Analisis Financiero y Economico del Ecuador (UAFE)",
+      "website_url": "http://www.uafe.gob.ec/",
+      "region": "Americas"
+    },
+    {
+      "country": "El Salvador",
+      "agency_name": "Financial Investigation Unit El Salvador (UIF – El Salvador)",
+      "website_url": "http://www.uif.gob.sv/",
+      "region": "Americas"
+    },
+    {
+      "country": "Grenada",
+      "agency_name": "Financial Intelligence Unit Grenada (FIU-Grenada)",
+      "website_url": "http://www.grenadafiu.com/index.php/en/",
+      "region": "Americas"
+    },
+    {
+      "country": "Guatemala",
+      "agency_name": "Special Verification Intendancy (IVE)",
+      "website_url": "https://www.sib.gob.gt/web/sib/lavado_activos/funciones-IVE",
+      "region": "Americas"
+    },
+    {
+      "country": "Guyana",
+      "agency_name": "Financial Intelligence Unit, Guyana",
+      "website_url": "FIUGuyana",
+      "region": "Americas"
+    },
+    {
+      "country": "Honduras",
+      "agency_name": "Unidad de Inteligencia Financiera (UIF-Honduras)",
+      "website_url": "http://pplaft.cnbs.gob.hn/",
+      "region": "Americas"
+    },
+    {
+      "country": "Jamaica",
+      "agency_name": "Financial Investigations Division (FID)",
+      "website_url": "http://fid.gov.jm/",
+      "region": "Americas"
+    },
+    {
+      "country": "Mexico",
+      "agency_name": "Financial Intelligence Unit Mexico (FIU-Mexico)",
+      "website_url": "",
+      "region": "Americas"
+    },
+    {
+      "country": "Panama",
+      "agency_name": "Financial Analysis Unit Panama (UAF-Panama)",
+      "website_url": "http://www.uaf.gob.pa/",
+      "region": "Americas"
+    },
+    {
+      "country": "Paraguay",
+      "agency_name": "Financial Intelligence Unit Paraguay (UAF-Seprelad)",
+      "website_url": "https://www.seprelad.gov.py/",
+      "region": "Americas"
+    },
+    {
+      "country": "Peru",
+      "agency_name": "Financial Intelligence Unit of Peru (FIU-Peru)",
+      "website_url": "https://www.sbs.gob.pe/prevencion-de-lavado-activos",
+      "region": "Americas"
+    },
+    {
+      "country": "Saint Kitts and Nevis",
+      "agency_name": "Financial Intelligence Unit Saint Kitts and Nevis (FIU-SKN)",
+      "website_url": "https://www.fiu.kn/",
+      "region": "Americas"
+    },
+    {
+      "country": "Saint Lucia",
+      "agency_name": "Financial Intelligence Authority (FIA-Saint Lucia)",
+      "website_url": "https://www.slufia.com/",
+      "region": "Americas"
+    },
+    {
+      "country": "Saint Vincent and the Grenadines",
+      "agency_name": "Financial Intelligence Unit Saint Vincent and the Grenadines (FIU-SVG)",
+      "website_url": "http://www.svgfiu.com/",
+      "region": "Americas"
+    },
+    {
+      "country": "Sint Maarten",
+      "agency_name": "Reporting Center for Unusual Transactions (MOT Sint Maarten)",
+      "website_url": "http://www.fiu-sxm.net/",
+      "region": "Americas"
+    },
+    {
+      "country": "Suriname",
+      "agency_name": "Financial Intelligence Unit Suriname (FIU-Suriname)",
+      "website_url": "https://www.fiusuriname.org/",
+      "region": "Americas"
+    },
+    {
+      "country": "Trinidad and Tobago",
+      "agency_name": "Financial Intelligence Unit of Trinidad and Tobago (FIUTT)",
+      "website_url": "http://www.fiu.gov.tt/",
+      "region": "Americas"
+    },
+    {
+      "country": "Turks and Caicos Islands",
+      "agency_name": "Financial Intelligence Agency of the Turks and Caicos Islands (FIA-TCI)",
+      "website_url": "http://www.tcipolice.tc/index.php/financial-intelligence-unit/200-fiu-overview",
+      "region": "Americas"
+    },
+    {
+      "country": "United States",
+      "agency_name": "Financial Crimes Enforcement Network (FinCEN)",
+      "website_url": "https://www.fincen.gov/",
+      "region": "Americas"
+    },
+    {
+      "country": "Uruguay",
+      "agency_name": "Information and Financial Analysis Unit (UIAF)",
+      "website_url": "https://www.bcu.gub.uy/Servicios-Financieros-SSF/Paginas/Lavado-de-Activos.aspx",
+      "region": "Americas"
+    },
+    {
+      "country": "British Virgin Islands",
+      "agency_name": "Financial Investigation Agency British Virgin Islands (FIA)",
+      "website_url": "http://fiabvi.vg/",
+      "region": "Americas"
+    },
+    {
+      "country": "Venezuela",
+      "agency_name": "National Financial Intelligence Unit (UNIF)",
+      "website_url": "http://sudeban.gob.ve/",
+      "region": "Americas"
+    },
+    {
+      "country": "Australia",
+      "agency_name": "The Australian Transaction Reports and Analysis Centre (AUSTRAC)",
+      "website_url": "http://www.austrac.gov.au/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Bangladesh",
+      "agency_name": "Bangladesh Financial Intelligence Unit (BFIU)",
+      "website_url": "https://www.bb.org.bd/bfiu/index.php",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Bhutan",
+      "agency_name": "Financial Intelligence Department (FID)",
+      "website_url": "https://www.rma.org.bt/fid/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Brunei Darussalam",
+      "agency_name": "Financial Intelligence Unit Brunei Darussalam (FIE, AMBD)",
+      "website_url": "https://www.bdcb.gov.bn/financial-intelligence-unit",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Cambodia",
+      "agency_name": "Cambodia Financial Intelligence Unit (CAFIU)",
+      "website_url": "http://www.nbc.org.kh/cafiu/index.html",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Cook Islands",
+      "agency_name": "Cook Islands Financial Intelligence Unity (CIFUI)",
+      "website_url": "https://www.fsc.gov.ck/cookIslandsFscApp/content/fiu",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Fiji",
+      "agency_name": "Fiji  Financial Intelligence Unit (Fiji-FIU)",
+      "website_url": "http://www.fijifiu.gov.fj/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Hong Kong",
+      "agency_name": "Joint  Financial Intelligence Unit (JFIU)",
+      "website_url": "http://www.jfiu.gov.hk/en/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "India",
+      "agency_name": "Financial Intelligence Unit India (FIU-IND)",
+      "website_url": "http://fiuindia.gov.in/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Indonesia",
+      "agency_name": "Indonesian Financial Transaction Reports and Analysis Centre (PPATK)",
+      "website_url": "http://www.ppatk.go.id/?reloaded=yes",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Japan",
+      "agency_name": "Japan  Financial Intelligence Center (JAFIC)",
+      "website_url": "http://www.npa.go.jp/sosikihanzai/jafic/index_e.htm",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Lao PDR",
+      "agency_name": "Anti-Money Laundering Intelligence Office of Lao PDR",
+      "website_url": "http://amlio.gov.la/eng/about.php",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Macau",
+      "agency_name": "Financial Intelligence Office (GIF)",
+      "website_url": "http://www.gif.gov.mo/web1/en_about.html",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Malaysia",
+      "agency_name": "Financial Intelligence Unit Malaysia (UPWBNM)",
+      "website_url": "http://amlcft.bnm.gov.my/AMLCFT02biii.html",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Maldives",
+      "agency_name": "Financial Intelligence Unit Maldives (MMA-FIU)",
+      "website_url": "https://www.mma.gov.mv/#/fiu",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Marshall Islands",
+      "agency_name": "Domestic  Financial Intelligence Unit (DFIU)",
+      "website_url": "",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Mongolia",
+      "agency_name": "Mongolia  Financial Information Unit (FIU-Mongolia)",
+      "website_url": "https://www.mongolbank.mn/eng/listcma.aspx",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Republic of Naoero",
+      "agency_name": "Financial Intelligence Unit of Naoero",
+      "website_url": "https://justice.gov.nr/financial-intelligence-unit/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Nepal",
+      "agency_name": "Financial Intelligence Unit (FIU-Nepal)",
+      "website_url": "https://www.nrb.org.np/departments/fiu/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "New Zealand",
+      "agency_name": "New Zealand Police Financial Intelligence Unit (NZ-Police FIU)",
+      "website_url": "http://www.police.govt.nz/advice/businesses-and-organisations/fiu",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Niue",
+      "agency_name": "Niue  Financial Intelligence Unit (Niue FIU)",
+      "website_url": "",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Papua New Guinea",
+      "agency_name": "Financial Analysis and Supervision Unit (FASU)",
+      "website_url": "https://www.bankpng.gov.pg/financial-analysis-and-supervision/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Philippines",
+      "agency_name": "Anti-Money Laundering Council (AMLC)",
+      "website_url": "http://www.amlc.gov.ph/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Republic Of Korea",
+      "agency_name": "Korea  Financial Intelligence Unit (KoFIU)",
+      "website_url": "https://www.kofiu.go.kr/eng/main.do",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Samoa",
+      "agency_name": "Samoa  Financial Intelligence Unit (SFIU)",
+      "website_url": "http://www.cbs.gov.ws/index.php/banking-system/amlfiu/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Singapore",
+      "agency_name": "Suspicious Transaction Reporting Office (STRO)",
+      "website_url": "https://www.police.gov.sg/Who-We-Are/Organisation-Structure/Specialist-Staff-Departments",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Solomon Islands",
+      "agency_name": "Solomon Islands  Financial Intelligence Unit (SIFIU)",
+      "website_url": "http://www.cbsi.com.sb/financial-intelligence/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Sri Lanka",
+      "agency_name": "Financial Intelligence Unit of Sri Lanka (Sri Lanka FIU)",
+      "website_url": "http://fiusrilanka.gov.lk/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Taiwan",
+      "agency_name": "Anti-Money Laundering Division (AMLD)",
+      "website_url": "http://www.mjib.gov.tw/en",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Thailand",
+      "agency_name": "Anti-Money Laundering Office Thailand (AMLO)",
+      "website_url": "https://www.amlo.go.th/index.php/en/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Timor-Leste (East Timor)",
+      "agency_name": "UIF Timore-Leste",
+      "website_url": "",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Vanuatu",
+      "agency_name": "Vanuatu  Financial Intelligence Unit (FIU-Vanuatu)",
+      "website_url": "http://fiu.gov.vu/",
+      "region": "Asia and Pacific"
+    },
+    {
+      "country": "Angola",
+      "agency_name": "Unidade de Informação Financeira (UIF-Angola)",
+      "website_url": "http://www.uif.ao/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Botswana",
+      "agency_name": "Financial Intelligence Unit (FIU) - Botswana",
+      "website_url": "https://www.finance.gov.bw/index.php?Itemid=159&option=com_content&view=categories&id=36",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Ethiopia",
+      "agency_name": "Ethiopian Financial Intelligence Centre (EFIC)",
+      "website_url": "http://www.fic.gov.et/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Eswatini",
+      "agency_name": "Eswatini Financial Intelligence Centre (EFIC)",
+      "website_url": "https://www.efic.org.sz/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Kenya",
+      "agency_name": "The Financial Reporting Centre (FRC) Kenya",
+      "website_url": "https://www.cid.go.ke/index.php/sections/investigationunits/financial-investigations-unit-fiu.html",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Lesotho",
+      "agency_name": "Financial Intelligence Unit of Lesotho",
+      "website_url": "https://fiu.org.ls/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Madagascar",
+      "agency_name": "The Financial Intelligent Unit (SAMIFIN)",
+      "website_url": "https://www.samifin.gov.mg/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Malawi",
+      "agency_name": "Financial Intelligence Authority Malawi (FIA-Malawi)",
+      "website_url": "https://fia.gov.mw/index.php",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Mauritius",
+      "agency_name": "Financial Intelligence Unit Mauritius (FIU-Mauritius)",
+      "website_url": "http://www.fiumauritius.org/English/Pages/default.aspx",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Mozambique",
+      "agency_name": "Financial Intelligence Office of Mozambique (GiFiM)",
+      "website_url": "https://www.gifim.gov.mz",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Namibia",
+      "agency_name": "Financial Intelligence Centre (FIC)",
+      "website_url": "https://www.fic.na/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Rwanda",
+      "agency_name": "The Financial Intelligence Unit (FIU) of the Republic of Rwanda (FIC)",
+      "website_url": "https://www.fic.gov.rw/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Seychelles",
+      "agency_name": "Seychelles  Financial Intelligence Unit (Seychelles FIU)",
+      "website_url": "http://www.seychellesfiu.sc/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "South Africa",
+      "agency_name": "Financial Intelligence Centre (FIC)",
+      "website_url": "https://www.fic.gov.za/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Tanzania",
+      "agency_name": "Financial Intelligence Unit (FIU) - Tanzania",
+      "website_url": "https://www.fiu.go.tz/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Uganda",
+      "agency_name": "Financial Intelligence Authority (FIA)",
+      "website_url": "https://www.fia.go.ug/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Zambia",
+      "agency_name": "Financial Intelligence Centre (FIC)",
+      "website_url": "https://www.fic.gov.zm/",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Zimbabwe",
+      "agency_name": "Financial Intelligence Unit of Zimbabwe",
+      "website_url": "https://www.rbz.co.zw/index.php/about-us/departments",
+      "region": "Eastern and Southern Africa"
+    },
+    {
+      "country": "Belarus",
+      "agency_name": "The Department of Financial Monitoring of the State Control Committee of the Republic of Belarus (DFM)",
+      "website_url": "http://www.kgk.gov.by/en/contact_information_fmd-en/",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Kazakhstan",
+      "agency_name": "Financial Monitoring Agency of the Republic of Kazakhstan",
+      "website_url": "https://afmrk.gov.kz/en/index/",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Kyrgyz Republic",
+      "agency_name": "The State Financial Intelligence Under the Government of the Kyrgyz Republic (FIS)",
+      "website_url": "http://www.fiu.gov.kg/en.html",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Russia *Suspended*",
+      "agency_name": "Federal Financial Monitoring Service (Rosfinmonitoring)",
+      "website_url": "http://www.fedsfm.ru/en",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Tajikistan",
+      "agency_name": "Financial Monitoring Department",
+      "website_url": "https://nbt.tj/en/financial_monitoring/",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Turkmenistan",
+      "agency_name": "Financial Monitoring Service (FMS)",
+      "website_url": "http://www.turkmenfmd.gov.tm/en",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Uzbekistan",
+      "agency_name": "Department on Struggle Against Tax Currency Crimes and Legalization of Criminal Incomes at the GPO (FIU-Uzbekistan)",
+      "website_url": "http://prokuratura.uz/ru/#/",
+      "region": "Eurasia"
+    },
+    {
+      "country": "Austria",
+      "agency_name": "Austrian Financial Intelligence Unit (A-FIU)",
+      "website_url": "",
+      "region": "Europe I"
+    },
+    {
+      "country": "Belgium",
+      "agency_name": "Belgian Financial Intelligence Processing Unit (CTIF-CFI)",
+      "website_url": "http://www.ctif-cfi.be/website/index.php?lang=en",
+      "region": "Europe I"
+    },
+    {
+      "country": "Bulgaria",
+      "agency_name": "Financial Intelligence Directorate – State Agency for National Security (FID-SANS)",
+      "website_url": "http://www.dans.bg/en/msip-091209-menu-en",
+      "region": "Europe I"
+    },
+    {
+      "country": "Croatia",
+      "agency_name": "Anti-Money Laundering Office – FIU Croatia (AMLO)",
+      "website_url": "http://www.mfin.hr/en/anti-money-laundering-office",
+      "region": "Europe I"
+    },
+    {
+      "country": "Cyprus",
+      "agency_name": "Unit for Combating Money Laundering (MOKAS)",
+      "website_url": "http://www.law.gov.cy/law/mokas/mokas.nsf/index_en/index_en?OpenDocument",
+      "region": "Europe I"
+    },
+    {
+      "country": "Czech Republic",
+      "agency_name": "Financial Analytical Unit (FAU-CR)",
+      "website_url": "http://www.financnianalytickyurad.cz/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Denmark",
+      "agency_name": "The Money Laundering Secretariat (FIU Denmark)",
+      "website_url": "https://www.hvidvask.dk",
+      "region": "Europe I"
+    },
+    {
+      "country": "Estonia",
+      "agency_name": "Estonian Financial Intelligence Unit (Estonian FIU)",
+      "website_url": "https://www.fiu.ee",
+      "region": "Europe I"
+    },
+    {
+      "country": "Finland",
+      "agency_name": "Financial Intelligence Unit (RAP)",
+      "website_url": "https://vm.fi/en/prevention-of-money-laundering",
+      "region": "Europe I"
+    },
+    {
+      "country": "France",
+      "agency_name": "Intelligence Processing and Action Against Illicit Financial networks Unit (TRACFIN)",
+      "website_url": "http://www.economie.gouv.fr/tracfin/accueil-tracfin",
+      "region": "Europe I"
+    },
+    {
+      "country": "Germany",
+      "agency_name": "Financial Intelligence Unit Germany (FIU)",
+      "website_url": "http://www.fiu.bund.de/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Greece",
+      "agency_name": "Unit A' of the Anti-Money Laundering Authority (Hellenic FIU)",
+      "website_url": "http://www.hellenic-fiu.gr/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Hungary",
+      "agency_name": "Hungarian  Financial Intelligence Unit (HFIU)",
+      "website_url": "https://pei.nav.gov.hu/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Iceland",
+      "agency_name": "Financial Intelligence Unit – Iceland (FIU-ICE)",
+      "website_url": "https://www.government.is/topics/public-safety-and-security/aml-cft-policies/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Ireland",
+      "agency_name": "Financial Intelligence Unit Ireland (FIU Ireland)",
+      "website_url": "http://www.garda.ie/Controller.aspx?Page=29",
+      "region": "Europe I"
+    },
+    {
+      "country": "Italy",
+      "agency_name": "Financial Intelligence Unit of Italy (UIF)",
+      "website_url": "http://www.bancaditalia.it/chi-siamo/organizzazione/uif/index.html?com.dotmarketing.htmlpage.language=1",
+      "region": "Europe I"
+    },
+    {
+      "country": "Latvia",
+      "agency_name": "Financial Intelligence Unit of Latvia (FID)",
+      "website_url": "https://www.fid.gov.lv/en",
+      "region": "Europe I"
+    },
+    {
+      "country": "Liechtenstein",
+      "agency_name": "Financial Intelligence Unit Liechtenstein (EFFI)",
+      "website_url": "http://www.fiu.li/index.php/en/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Lithuania",
+      "agency_name": "Financial Crime Investigation Service Under the Ministry of Interior (FCIS)",
+      "website_url": "http://www.fntt.lt/en.php/138",
+      "region": "Europe I"
+    },
+    {
+      "country": "Luxembourg",
+      "agency_name": "Financial Intelligence Unit (FIU-LUX)",
+      "website_url": "http://www.crf.lu/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Malta",
+      "agency_name": "Financial Intelligence Analysis Unit (FIAU)",
+      "website_url": "https://fiaumalta.org/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Netherlands",
+      "agency_name": "Financial Intelligence Unit – Netherlands (FIU-NL)",
+      "website_url": "http://www.fiu-nederland.nl/en",
+      "region": "Europe I"
+    },
+    {
+      "country": "Norway",
+      "agency_name": "Financial Intelligence Unit Norway (EFE)",
+      "website_url": "http://www.okokrim.no/in-english",
+      "region": "Europe I"
+    },
+    {
+      "country": "Poland",
+      "agency_name": "General Inspector of Financial Information (GIFI)",
+      "website_url": "http://www.mf.gov.pl/en/ministry-of-finance/aml-ctf/contact",
+      "region": "Europe I"
+    },
+    {
+      "country": "Portugal",
+      "agency_name": "Financial Intelligence Unit Portugal (UIF-Portugal)",
+      "website_url": "https://www.policiajudiciaria.pt/PortalWeb/page/%7BE6E29429-8228-44A5-8338-9A3F3BCC3986%7D",
+      "region": "Europe I"
+    },
+    {
+      "country": "Romania",
+      "agency_name": "National Office for Prevention and Control of Money Laundering (ONPCSB)",
+      "website_url": "http://www.onpcsb.ro/html/english.php",
+      "region": "Europe I"
+    },
+    {
+      "country": "Slovakia",
+      "agency_name": "Financial Intelligence Unit of the National Criminal Agency (FSJ)",
+      "website_url": "http://www.minv.sk/?financna-policia",
+      "region": "Europe I"
+    },
+    {
+      "country": "Slovenia",
+      "agency_name": "Office for Money Laundering Prevention (OMLP)",
+      "website_url": "http://www.uppd.gov.si/en/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Spain",
+      "agency_name": "Executive Service of the Commission for the Prevention of Money Laundering and Monetary Offences (SEPBLAC)",
+      "website_url": "http://www.sepblac.es/ingles/acerca_sepblac/acercade.htm",
+      "region": "Europe I"
+    },
+    {
+      "country": "Sweden",
+      "agency_name": "Financial Intelligence Unit Sweden (FIU Sweden)",
+      "website_url": "https://www.fi.se/en/bank/money-laundering/process--work-method/reporting-to-the-financial-intelligence-unit/",
+      "region": "Europe I"
+    },
+    {
+      "country": "Albania",
+      "agency_name": "Albanian Financial Intelligence Agency (FIA)",
+      "website_url": "http://www.fiu.gov.al/en/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Andorra",
+      "agency_name": "Financial Intelligence Unit-Andorra (FIUAND)",
+      "website_url": "http://www.uifand.ad/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Armenia",
+      "agency_name": "Financial Monitoring Center (FMC)",
+      "website_url": "https://www.cba.am/en/SitePages/fmcabout.aspx",
+      "region": "Europe II"
+    },
+    {
+      "country": "Azerbaijan",
+      "agency_name": "Financial Monitoring Service (FMS)",
+      "website_url": "http://www.fiu.az/eng/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Bosnia and Herzegovina",
+      "agency_name": "Financial Intelligence Department (FID)",
+      "website_url": "http://www.sipa.gov.ba/en/about-us/structure/organisational-structure/financial-intelligence-department",
+      "region": "Europe II"
+    },
+    {
+      "country": "Georgia",
+      "agency_name": "Financial Monitoring Service of Georgia (FFMS)",
+      "website_url": "https://egmontgroup.org/en/content/bosnia-and-herzegovina-financial-intelligence-department",
+      "region": "Europe II"
+    },
+    {
+      "country": "Gibraltar",
+      "agency_name": "Gibraltar Financial Intelligence Unit (GCID GFIU)",
+      "website_url": "http://gfiu.gov.gi/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Guernsey",
+      "agency_name": "Financial Intelligence Service (FIS)",
+      "website_url": "http://www.guernseyfiu.gov.gg/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Holy See (Vatican City)",
+      "agency_name": "Supervisory and Financial Information Authority (ASIF)",
+      "website_url": "http://www.asif.va/ENG/Home.aspx",
+      "region": "Europe II"
+    },
+    {
+      "country": "Isle of Man",
+      "agency_name": "Isle of Man  Financial Intelligence Unit (FIU-IOM)",
+      "website_url": "http://www.fiu.im/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Israel",
+      "agency_name": "Israel Money Laundering and Terror Financing Prohibition Authority (IMPA)",
+      "website_url": "http://www.justice.gov.il/En/Units/IMPA/Pages/Default.aspx",
+      "region": "Europe II"
+    },
+    {
+      "country": "Jersey",
+      "agency_name": "Financial Intelligence Unit – Jersey",
+      "website_url": "https://www.fiu.je/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Kosovo",
+      "agency_name": "Financial Intelligence Unit of Kosovo (NJIF-K)",
+      "website_url": "",
+      "region": "Europe II"
+    },
+    {
+      "country": "Moldova",
+      "agency_name": "Office for Prevention and Fight Against Money Laundering (SPCSB)",
+      "website_url": "http://spcsb.cna.md/about-us",
+      "region": "Europe II"
+    },
+    {
+      "country": "Monaco",
+      "agency_name": "Autorité Monégasque de Sécurité Financière (AMSF)",
+      "website_url": "https://www.siccfin.mc/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Montenegro",
+      "agency_name": "Department for the Prevention of Money Laundering and Terrorist Financing (DPMLTF)",
+      "website_url": "http://www.foj.gov.me/",
+      "region": "Europe II"
+    },
+    {
+      "country": "North Macedonia",
+      "agency_name": "Financial Intelligence Office (FIO)",
+      "website_url": "",
+      "region": "Europe II"
+    },
+    {
+      "country": "San Marino",
+      "agency_name": "Financial Intelligence Agency (FIA San Marino)",
+      "website_url": "http://www.aif.sm/site/en/home.html",
+      "region": "Europe II"
+    },
+    {
+      "country": "Serbia",
+      "agency_name": "Administration for the Prevention of Money Laundering (APML)",
+      "website_url": "http://www.apml.gov.rs/eng/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Switzerland",
+      "agency_name": "Money Laundering Reporting Office Switzerland (MROS)",
+      "website_url": "https://www.fedpol.admin.ch/fedpol/en/home/kriminalitaet/geldwaescherei.html",
+      "region": "Europe II"
+    },
+    {
+      "country": "Türkiye",
+      "agency_name": "Financial Crimes Investigation Board (MASAK)",
+      "website_url": "http://www.masak.gov.tr/en/default",
+      "region": "Europe II"
+    },
+    {
+      "country": "Ukraine",
+      "agency_name": "The State Financial Monitoring Service of Ukraine (SFMS)",
+      "website_url": "https://fiu.gov.ua/en/",
+      "region": "Europe II"
+    },
+    {
+      "country": "United Kingdom",
+      "agency_name": "UK  Financial Intelligence Unit (UKFIU)",
+      "website_url": "http://www.nationalcrimeagency.gov.uk/",
+      "region": "Europe II"
+    },
+    {
+      "country": "Algeria",
+      "agency_name": "Financial Intelligence Processing nit (CTRF)",
+      "website_url": "http://www.mf-ctrf.gov.dz/ngindex.html",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Bahrain",
+      "agency_name": "Financial Intelligence National Center (FINC)",
+      "website_url": "http://www.bahrainfiu.gov.bh/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Egypt",
+      "agency_name": "Egyptian Money Laundering and Terrorist Financing Combating Unit (EMLCU)",
+      "website_url": "https://www.mlcu.org.eg/ar/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Iraq",
+      "agency_name": "Anti-Money Laundering and Countering Financing of Terrorism Office of Iraq",
+      "website_url": "https://aml.iq/?lang=en",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Jordan",
+      "agency_name": "Anti-Money Laundering and Counter Terrorist Financing Unit (AMLU Jordan)",
+      "website_url": "http://www.amlu.gov.jo/ar-jo/home.aspx",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Kuwait",
+      "agency_name": "Kuwaiti Financial Intelligence Unit (KwFIU)",
+      "website_url": "http://www.kwfiu.gov.kw/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Lebanon",
+      "agency_name": "Special Investigation Commission (SIC)",
+      "website_url": "http://www.sic.gov.lb/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Morocco",
+      "agency_name": "Financial Information Processing Unit (UTRF)",
+      "website_url": "http://www.utrf.gov.ma/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Palestine",
+      "agency_name": "Financial Follow-up Unit (FFU)",
+      "website_url": "http://www.ffu.ps/english.php",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Qatar",
+      "agency_name": "Qatar Financial Information Unit (QFIU)",
+      "website_url": "http://www.qfiu.gov.qa/index.php",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Saudi Arabia",
+      "agency_name": "Saudi Arabia Financial Investigation Unit (SAFIU)",
+      "website_url": "https://www.moi.gov.sa/wps/portal/Home/sectors/safiu",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Sudan",
+      "agency_name": "Financial Information Unit (FIUSU)",
+      "website_url": "http://www.fiu.gov.sd/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Syria",
+      "agency_name": "Combating Money Laundering and Terrorism Financing Commission (CMLC)",
+      "website_url": "",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Tunisia",
+      "agency_name": "Tunisian Financial Analysis Committee (CTAF)",
+      "website_url": "http://www.ctaf.gov.tn/ctaf_f/eng/",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "United Arab Emirates",
+      "agency_name": "United Arab Emirates Financial Intelligence Unit (UAEFIU)",
+      "website_url": "https://www.uaefiu.gov.ae/en",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Oman",
+      "agency_name": "National Centre for Financial Information",
+      "website_url": "https://www.fiu.gov.om/index.html",
+      "region": "Middle East and North Africa"
+    },
+    {
+      "country": "Benin",
+      "agency_name": "Cellule Nationale de Traitement des Informations Financieres du Benin (CENTIF)",
+      "website_url": "http://www.fiub.org/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Burkina Faso",
+      "agency_name": "The National Financial Information Processing Unit (CENTIF-BF) Burkina Faso",
+      "website_url": "https://www.finances.gov.bf/attributions-et-missions/details?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=22&cHash=7617b644d576b1b7f9b4ff6f4067adf9",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Cameroon",
+      "agency_name": "National Agency for Financial Investigation (NAFI)",
+      "website_url": "http://www.anif.cm/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Cape Verde",
+      "agency_name": "Cape Verde UIF (UIF)",
+      "website_url": "",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Chad",
+      "agency_name": "Agence Nationale d Investigation Financiere du Tchad (ANIF)",
+      "website_url": "https://anif-tchad.td/fr/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Republic of the Congo",
+      "agency_name": "Agence Nationale d’Investigation Financiere (ANIF)",
+      "website_url": "http://www.anif.cg/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Côte D’Ivoire (Ivory Coast)",
+      "agency_name": "National Unit for the Processing of Financial Information in Côte d’Ivoire (CENTIF-CI)",
+      "website_url": "https://www.centif.ci/index.php",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Democratic Republic of the Congo",
+      "agency_name": "Cellule Nationale des Renseignements Financiers (CENAREF)",
+      "website_url": "https://www.cenaref.org/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Equatorial Guinea",
+      "agency_name": "Agencia Nacional de Investigación Financiera (ANIF)",
+      "website_url": "https://www.anif.gq/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Gabon",
+      "agency_name": "National Agency for Financial Investigation (ANIF)",
+      "website_url": "http://www.anif.ga/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Ghana",
+      "agency_name": "Financial Intelligence Centre Ghana (FIC)",
+      "website_url": "http://fic.gov.gh/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "The Gambia",
+      "agency_name": "Financial Intelligence Unit of The Gambia (FIA)",
+      "website_url": "https://fiu.gov.gm/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Liberia",
+      "agency_name": "Financial Intelligence Agency of Liberia (FIA-LIBERIA)",
+      "website_url": "https://www.fialiberia.gov.lr/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Mali",
+      "agency_name": "National Financial Intelligence Processing Unit (CENTIF-Mali)",
+      "website_url": "http://www.centif.gov.ml/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Niger",
+      "agency_name": "National Financial Intelligence and Processing unit of Niger (CENTIF)",
+      "website_url": "http://www.finances.gouv.ne/index.php/responsables-du-ministere/a-b-c/centif",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Nigeria",
+      "agency_name": "Nigerian Financial Intelligence Unit (NFIU)",
+      "website_url": "http://www.nfiu.gov.ng/index.php/nfiu",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Senegal",
+      "agency_name": "National Financial Intelligence Processing Unit (CENTIF)",
+      "website_url": "http://www.centif.sn/presentation_eng.php",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Sierra Leone",
+      "agency_name": "Financial Intelligence Unit Sierra Leone (FIA)",
+      "website_url": "https://fiu.gov.sl/",
+      "region": "West and Central Africa"
+    },
+    {
+      "country": "Togo",
+      "agency_name": "Togo Financial Intelligence Unit (CENTIF Togo)",
+      "website_url": "http://centif.tg/",
+      "region": "West and Central Africa"
+    }
+  ]
+}

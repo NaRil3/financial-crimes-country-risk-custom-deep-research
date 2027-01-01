@@ -5,7 +5,7 @@ Domains listed below were not directly machine-indexable via standard XML sitema
 
 | Source ID | Domain | Reason Code | HTTP | Escalation Route | Target URL | Detail & Recommended Inventory Action |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `GITOC-OCI` | `ocindex.net` | `SPA_NON_XML_RESPONSE` | `200` | **`CHROMIUM_HEADLESS`** | `https://ocindex.net/sitemap.xml` | Sitemap path returned HTML/SPA shell. Inventory `/country/<slug>` routes via Chromium + official OC Index bulk XLSX. |
+| `GITOC-OCI` | `ocindex.net` | `SPA_NON_XML_RESPONSE` | `200` | **`RESOLVED (CHROMIUM)`** | `https://ocindex.net/downloads` | **Resolved 2027-01-01**: Cataloged all 193 `/country/<slug>` routes, 193 2025 Country Profile PDFs, 2021/2023/2025 Global Reports, and `global_oc_index.xlsx` (`ocindex.py`). |
 | `BASEL-AML` | `index.baselgovernance.org` | `SPA_SHELL_ONLY_SITEMAP` | `200` | **`CHROMIUM_OR_HUMAN`** | `https://index.baselgovernance.org/sitemap.xml` | Sitemap exposed 40 shell routes (0 ISO country URLs); note parent `baselgovernance.org` indexed 490 ISO URLs. Inventory `/downloads` Public Edition table. |
 | `TJN-FSI` | `fsi.taxjustice.net` | `SPA_SHELL_ONLY_SITEMAP` | `200` | **`CHROMIUM_OR_HUMAN`** | `https://fsi.taxjustice.net/sitemap.xml` | Sitemap exposed 10 shell routes (0 ISO country URLs); note parent `taxjustice.net` indexed 311 ISO URLs. Inventory via downloadable FSI dataset. |
 | `TJN-FSI` | `cthi.taxjustice.net` | `NO_MACHINE_SITEMAP` | `404` | **`CHROMIUM_OR_HUMAN`** | `https://cthi.taxjustice.net/sitemap.xml` | No XML sitemap on CTHI SPA subdomain; inventory via official CTHI dataset. |
@@ -19,3 +19,13 @@ Domains listed below were not directly machine-indexable via standard XML sitema
 | `GITOC-REP` | `globalinitiative.net` | `NO_MACHINE_SITEMAP` | `404` | **`CHROMIUM_OR_HUMAN`** | `https://globalinitiative.net/sitemap_index.xml` | Declared `sitemap_index.xml` returned `404`; inventory observatory report index via Chromium. |
 | `UN-SANCTIONS` | `scsanctions.un.org` | `NO_MACHINE_SITEMAP` | `404` | **`CHROMIUM_OR_HUMAN`** | `https://scsanctions.un.org/sitemap.xml` | No HTML sitemap; consume official UN Consolidated Sanctions XML feed directly (`OFFICIAL_FEED_API`). |
 | `EU-SANCTIONS` | `sanctionsmap.eu` | `TRANSPORT_OR_TLS_ERROR` | `ERR` | **`HUMAN_INVENTORY`** | `https://sanctionsmap.eu/robots.txt` | Apex host refused connection (`www.sanctionsmap.eu` is SPA); `finance.ec.europa.eu` indexed 1,348 URLs (`138` ISO hits) + official EU FSF XML/CSV feed. |
+
+---
+
+## Upstream Roster URL Gaps Logged by `seeders.py` (11 of 186 Egmont FIUs)
+
+Chromium extraction of `https://egmontgroup.org/members-by-region/` seeded **175 valid national FIU domains** and **63/63 BIS Central Bank domains**, escalating 11 Egmont rows with missing or broken upstream URLs to `HUMAN_INVENTORY` / `fatf_rag.db` (`R.29`) fallback:
+
+* **Empty `href` in Egmont DOM (9)**: Austria (`AT`), Cape Verde (`CV`), Kosovo (`XK`), Marshall Islands (`MH`), Mexico (`MX`), Niue (`NU`), North Macedonia (`MK`), Syria (`SY`), Timor-Leste (`TL`).
+* **Malformed relative URL (1)**: Guyana (`GY` — `"FIUGuyana"`).
+* **Upstream self-referential link bug (1)**: Georgia (`GE` — Egmont's card links to `egmontgroup.org/en/content/bosnia-and-herzegovina-financial-intelligence-department` instead of `fms.gov.ge`).

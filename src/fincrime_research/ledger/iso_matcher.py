@@ -106,9 +106,11 @@ SLUG_TO_ISO: dict[str, str] = {
     "colombia": "CO",
     "comoros": "KM",
     "democratic-republic-of-the-congo": "CD",
+    "congo-dem-rep": "CD",
     "dr-congo": "CD",
     "drc": "CD",
     "republic-of-the-congo": "CG",
+    "congo-rep": "CG",
     "congo": "CG",
     "cook-islands": "CK",
     "costa-rica": "CR",
@@ -173,9 +175,12 @@ SLUG_TO_ISO: dict[str, str] = {
     "kenya": "KE",
     "kiribati": "KI",
     "north-korea": "KP",
+    "korea-dpr": "KP",
     "dprk": "KP",
     "south-korea": "KR",
+    "korea-rep": "KR",
     "republic-of-korea": "KR",
+    "korea": "KR",
     "kosovo": "XK",
     "kuwait": "KW",
     "kyrgyzstan": "KG",
@@ -202,6 +207,7 @@ SLUG_TO_ISO: dict[str, str] = {
     "mauritania": "MR",
     "mauritius": "MU",
     "mexico": "MX",
+    "micronesia-federated-states-of": "FM",
     "micronesia": "FM",
     "moldova": "MD",
     "monaco": "MC",
@@ -213,12 +219,16 @@ SLUG_TO_ISO: dict[str, str] = {
     "burma": "MM",
     "namibia": "NA",
     "nauru": "NR",
+    "naoero": "NR",
+    "republic-of-naoero": "NR",
     "nepal": "NP",
     "netherlands": "NL",
     "new-zealand": "NZ",
     "nicaragua": "NI",
     "niger": "NE",
     "nigeria": "NG",
+    "niue": "NU",
+    "european-union": "EU",
     "north-macedonia": "MK",
     "macedonia": "MK",
     "norway": "NO",
@@ -244,6 +254,7 @@ SLUG_TO_ISO: dict[str, str] = {
     "saint-lucia": "LC",
     "st-lucia": "LC",
     "saint-vincent-and-the-grenadines": "VC",
+    "st-vincent-and-the-grenadines": "VC",
     "samoa": "WS",
     "san-marino": "SM",
     "sao-tome-and-principe": "ST",
@@ -375,3 +386,36 @@ def infer_content_type(url: str) -> str:
     if path_low.endswith(".xml"):
         return "XML"
     return "HTML"
+
+
+def resolve_country_label_to_iso(label: str) -> str | None:
+    """
+    Resolve a human-facing directory jurisdiction label (e.g., `'Russia *Suspended*'`,
+    `'United Arab Emirates (the)'`, `'Timor-Leste (East Timor)'`, `'Côte D’Ivoire (Ivory Coast)'`,
+    `'Republic of Naoero'`) to its canonical ISO 3166-1 / 3166-2 code.
+    """
+    import unicodedata
+
+    # Strip asterisk annotations like '*Suspended*' and trailing '(the)'
+    cleaned = re.sub(r"\*[^*]+\*", " ", label)
+    cleaned = re.sub(r"\(\s*the\s*\)", " ", cleaned, flags=re.IGNORECASE)
+    decomposed = unicodedata.normalize("NFKD", cleaned)
+    ascii_text = "".join(ch for ch in decomposed if not unicodedata.combining(ch)).lower()
+    ascii_text = re.sub(r"['’`]", "", ascii_text)
+
+    # Try full normalized slug first, then primary prefix before parenthetical alias
+    candidates = [ascii_text]
+    if "(" in ascii_text:
+        before_paren = ascii_text.split("(", 1)[0]
+        inside_paren = ascii_text.split("(", 1)[1].split(")", 1)[0]
+        candidates.extend([before_paren, inside_paren])
+
+    for cand in candidates:
+        slug = re.sub(r"[^a-z0-9]+", "-", cand).strip("-")
+        if slug in SLUG_TO_ISO:
+            return SLUG_TO_ISO[slug]
+        m = _SLUG_REGEX.search(slug)
+        if m:
+            return SLUG_TO_ISO[m.group(1).lower()]
+
+    return None

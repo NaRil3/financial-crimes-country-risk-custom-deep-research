@@ -11,6 +11,8 @@ from typing import Iterable, Sequence
 from fincrime_research.models import (
     AuthorityTier,
     CatalogUrlEntry,
+    CountryAuthorityRecord,
+    CountryAuthorityRole,
     EscalationRoute,
     GateAFailureCode,
     GateAVerdict,
@@ -21,6 +23,17 @@ from fincrime_research.models import (
     NonReadableReason,
     SlotClass,
     SupersessionRule,
+)
+
+DOMESTIC_AUTHORITY_ALLOWED_CLASSES: frozenset[SlotClass] = frozenset(
+    {
+        SlotClass.STATUTORY,
+        SlotClass.SUPERVISORY_EFFECTIVENESS,
+        SlotClass.INCIDENT_ENFORCEMENT,
+        SlotClass.TYPOLOGY,
+        SlotClass.MACRO_CONTEXT,
+        SlotClass.SANCTIONS_DESIGNATION,
+    }
 )
 
 SCHEMA_DDL = """
@@ -99,13 +112,17 @@ CREATE TABLE IF NOT EXISTS country_authorities (
     role TEXT NOT NULL,
     agency_name TEXT NOT NULL,
     domain TEXT NOT NULL,
+    homepage_url TEXT NOT NULL,
     tier INTEGER NOT NULL DEFAULT 1 CHECK (tier IN (1, 2, 3)),
     vouched_by_source_id TEXT REFERENCES sources(source_id),
-    vouched_evidence_ref TEXT
+    vouched_evidence_ref TEXT,
+    status_note TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_country_authorities_iso
     ON country_authorities(jurisdiction_iso);
+CREATE INDEX IF NOT EXISTS idx_country_authorities_domain
+    ON country_authorities(domain);
 """
 
 
@@ -446,15 +463,54 @@ class AuthorityLedgerStore:
         url_or_host: str,
         minimum_tier: AuthorityTier,
         slot_class: SlotClass,
+        jurisdiction_iso: str | None = None,
     ) -> GateAVerdict:
         """
         Deterministic Validator Gate A:
-          1. Rejects unlisted / unranked open-web domains (`UNRANKED_DOMAIN`).
-          2. Verifies source tier meets `minimum_tier` (`TIER_INSUFFICIENT`).
-          3. Verifies source is authorized for `slot_class` (`SLOT_CLASS_DISALLOWED`).
+          1. Evaluates global/multilateral `sources` first, then `country_authorities`
+             when `jurisdiction_iso` is supplied (`LD-009`).
+          2. Rejects unlisted / unranked open-web domains (`UNRANKED_DOMAIN`).
+          3. Verifies source tier meets `minimum_tier` (`TIER_INSUFFICIENT`).
+          4. Verifies source is authorized for `slot_class` (`SLOT_CLASS_DISALLOWED`).
         """
         host = normalize_host(url_or_host)
         matches = self._matching_sources_for_host(host)
+
+        if not matches and jurisdiction_iso is not None:
+            dom_matches = self._matching_domestic_authorities_for_host(
+                host, jurisdiction_iso.upper()
+            )
+            if dom_matches:
+                tier_ok_dom = [d for d in dom_matches if d.tier.satisfies(minimum_tier)]
+                if not tier_ok_dom:
+                    best_d = dom_matches[0]
+                    return GateAVerdict(
+                        passed=False,
+                        normalized_host=host,
+                        source_id=best_d.authority_id,
+                        tier=best_d.tier,
+                        lens=JurisdictionLens.DOMESTIC_PRIMARY,
+                        failure_code=GateAFailureCode.TIER_INSUFFICIENT,
+                    )
+                best_d = tier_ok_dom[0]
+                if slot_class in DOMESTIC_AUTHORITY_ALLOWED_CLASSES:
+                    return GateAVerdict(
+                        passed=True,
+                        normalized_host=host,
+                        source_id=best_d.authority_id,
+                        tier=best_d.tier,
+                        lens=JurisdictionLens.DOMESTIC_PRIMARY,
+                        failure_code=None,
+                    )
+                return GateAVerdict(
+                    passed=False,
+                    normalized_host=host,
+                    source_id=best_d.authority_id,
+                    tier=best_d.tier,
+                    lens=JurisdictionLens.DOMESTIC_PRIMARY,
+                    failure_code=GateAFailureCode.SLOT_CLASS_DISALLOWED,
+                )
+
         if not matches:
             return GateAVerdict(
                 passed=False,
@@ -494,3 +550,113 @@ class AuthorityLedgerStore:
             lens=best_tier_match.lens,
             failure_code=GateAFailureCode.SLOT_CLASS_DISALLOWED,
         )
+
+    def upsert_country_authorities(self, records: Iterable[CountryAuthorityRecord]) -> int:
+        """Insert or update domestic regulator leads in `country_authorities` (Milestone M2)."""
+        count = 0
+        with self._conn:
+            for rec in records:
+                self._conn.execute(
+                    """
+                    INSERT INTO country_authorities (
+                        authority_id, jurisdiction_iso, role, agency_name, domain,
+                        homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(authority_id) DO UPDATE SET
+                        jurisdiction_iso = excluded.jurisdiction_iso,
+                        role = excluded.role,
+                        agency_name = excluded.agency_name,
+                        domain = excluded.domain,
+                        homepage_url = excluded.homepage_url,
+                        tier = excluded.tier,
+                        vouched_by_source_id = excluded.vouched_by_source_id,
+                        vouched_evidence_ref = excluded.vouched_evidence_ref,
+                        status_note = excluded.status_note
+                    """,
+                    (
+                        rec.authority_id,
+                        rec.jurisdiction_iso.upper(),
+                        rec.role.value,
+                        rec.agency_name,
+                        normalize_host(rec.domain),
+                        rec.homepage_url,
+                        int(rec.tier),
+                        rec.vouched_by_source_id,
+                        rec.vouched_evidence_ref,
+                        rec.status_note,
+                    ),
+                )
+                count += 1
+        return count
+
+    def query_country_authorities(
+        self,
+        jurisdiction_iso: str,
+        role: CountryAuthorityRole | None = None,
+    ) -> list[CountryAuthorityRecord]:
+        clauses = ["jurisdiction_iso = ?"]
+        params: list[object] = [jurisdiction_iso.upper()]
+        if role is not None:
+            clauses.append("role = ?")
+            params.append(role.value)
+        rows = self._conn.execute(
+            f"""
+            SELECT authority_id, jurisdiction_iso, role, agency_name, domain,
+                   homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
+            FROM country_authorities
+            WHERE {' AND '.join(clauses)}
+            ORDER BY role ASC, authority_id ASC
+            """,
+            params,
+        ).fetchall()
+        return [
+            CountryAuthorityRecord(
+                authority_id=r["authority_id"],
+                jurisdiction_iso=r["jurisdiction_iso"],
+                role=CountryAuthorityRole(r["role"]),
+                agency_name=r["agency_name"],
+                domain=r["domain"],
+                homepage_url=r["homepage_url"],
+                tier=AuthorityTier(r["tier"]),
+                vouched_by_source_id=r["vouched_by_source_id"],
+                vouched_evidence_ref=r["vouched_evidence_ref"],
+                status_note=r["status_note"],
+            )
+            for r in rows
+        ]
+
+    def _matching_domestic_authorities_for_host(
+        self,
+        host: str,
+        jurisdiction_iso: str,
+    ) -> list[CountryAuthorityRecord]:
+        if not host:
+            return []
+        parts = host.split(".")
+        candidates = [".".join(parts[i:]) for i in range(len(parts) - 1)]
+        placeholders = ",".join("?" for _ in candidates)
+        rows = self._conn.execute(
+            f"""
+            SELECT authority_id, jurisdiction_iso, role, agency_name, domain,
+                   homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
+            FROM country_authorities
+            WHERE jurisdiction_iso = ? AND domain IN ({placeholders})
+            ORDER BY LENGTH(domain) DESC, tier ASC
+            """,
+            [jurisdiction_iso, *candidates],
+        ).fetchall()
+        return [
+            CountryAuthorityRecord(
+                authority_id=r["authority_id"],
+                jurisdiction_iso=r["jurisdiction_iso"],
+                role=CountryAuthorityRole(r["role"]),
+                agency_name=r["agency_name"],
+                domain=r["domain"],
+                homepage_url=r["homepage_url"],
+                tier=AuthorityTier(r["tier"]),
+                vouched_by_source_id=r["vouched_by_source_id"],
+                vouched_evidence_ref=r["vouched_evidence_ref"],
+                status_note=r["status_note"],
+            )
+            for r in rows
+        ]

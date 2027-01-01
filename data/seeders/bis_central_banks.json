@@ -1,0 +1,325 @@
+{
+  "provenance": {
+    "source_id": "BIS-DIRECTORY",
+    "source_url": "https://www.bis.org/about/organisation/members",
+    "captured_at": "2027-01-01",
+    "capture_method": "chromium_dom_tab_extract"
+  },
+  "entries": [
+    {
+      "country": "Algeria",
+      "agency_name": "Bank of Algeria",
+      "website_url": "https://www.bank-of-algeria.dz/"
+    },
+    {
+      "country": "Argentina",
+      "agency_name": "Central Bank of Argentina",
+      "website_url": "https://www.bcra.gob.ar/en/"
+    },
+    {
+      "country": "Australia",
+      "agency_name": "Reserve Bank of Australia",
+      "website_url": "https://www.rba.gov.au/"
+    },
+    {
+      "country": "Austria",
+      "agency_name": "Central Bank of the Republic of Austria",
+      "website_url": "https://www.oenb.at/en"
+    },
+    {
+      "country": "Belgium",
+      "agency_name": "National Bank of Belgium",
+      "website_url": "https://www.nbb.be/"
+    },
+    {
+      "country": "Bosnia and Herzegovina",
+      "agency_name": "Central Bank of Bosnia and Herzegovina",
+      "website_url": "https://www.cbbh.ba/"
+    },
+    {
+      "country": "Brazil",
+      "agency_name": "Central Bank of Brazil",
+      "website_url": "https://www.bcb.gov.br/?english"
+    },
+    {
+      "country": "Bulgaria",
+      "agency_name": "Bulgarian National Bank",
+      "website_url": "https://www.bnb.bg/?toLang=_EN"
+    },
+    {
+      "country": "Canada",
+      "agency_name": "Bank of Canada",
+      "website_url": "https://www.bankofcanada.ca/?page_moved=1"
+    },
+    {
+      "country": "Chile",
+      "agency_name": "Central Bank of Chile",
+      "website_url": "https://www.bcentral.cl/en/inicio"
+    },
+    {
+      "country": "China",
+      "agency_name": "People's Bank of China",
+      "website_url": "https://www.pbc.gov.cn/en/3688006/index.html"
+    },
+    {
+      "country": "Colombia",
+      "agency_name": "Central Bank of Colombia",
+      "website_url": "https://www.banrep.gov.co/en"
+    },
+    {
+      "country": "Croatia",
+      "agency_name": "Croatian National Bank",
+      "website_url": "https://www.hnb.hr/en"
+    },
+    {
+      "country": "Czech Republic",
+      "agency_name": "Czech National Bank",
+      "website_url": "https://www.cnb.cz/en/index.html"
+    },
+    {
+      "country": "Denmark",
+      "agency_name": "Danmarks Nationalbank",
+      "website_url": "https://www.nationalbanken.dk/"
+    },
+    {
+      "country": "Estonia",
+      "agency_name": "Bank of Estonia",
+      "website_url": "https://www.eestipank.ee/en"
+    },
+    {
+      "country": "European Union",
+      "agency_name": "European Central Bank",
+      "website_url": "https://www.ecb.europa.eu/home/html/index.en.html"
+    },
+    {
+      "country": "Finland",
+      "agency_name": "Bank of Finland",
+      "website_url": "https://www.suomenpankki.fi/en/"
+    },
+    {
+      "country": "France",
+      "agency_name": "Bank of France",
+      "website_url": "https://www.banque-france.fr/en"
+    },
+    {
+      "country": "Germany",
+      "agency_name": "Deutsche Bundesbank",
+      "website_url": "https://www.bundesbank.de/"
+    },
+    {
+      "country": "Greece",
+      "agency_name": "Bank of Greece",
+      "website_url": "https://www.bankofgreece.gr/en/homepage"
+    },
+    {
+      "country": "Hong Kong",
+      "agency_name": "Hong Kong Monetary Authority",
+      "website_url": "https://www.hkma.gov.hk/eng/index.shtml"
+    },
+    {
+      "country": "Hungary",
+      "agency_name": "Central Bank of Hungary",
+      "website_url": "https://english.mnb.hu/"
+    },
+    {
+      "country": "Iceland",
+      "agency_name": "Central Bank of Iceland",
+      "website_url": "https://www.cb.is/"
+    },
+    {
+      "country": "India",
+      "agency_name": "Reserve Bank of India",
+      "website_url": "https://www.rbi.org.in/home.aspx"
+    },
+    {
+      "country": "Indonesia",
+      "agency_name": "Bank Indonesia",
+      "website_url": "https://www.bi.go.id/en/Default.aspx"
+    },
+    {
+      "country": "Ireland",
+      "agency_name": "Central Bank of Ireland",
+      "website_url": "https://www.centralbank.ie/"
+    },
+    {
+      "country": "Israel",
+      "agency_name": "Bank of Israel",
+      "website_url": "https://www.boi.org.il/en/"
+    },
+    {
+      "country": "Italy",
+      "agency_name": "Bank of Italy",
+      "website_url": "https://www.bancaditalia.it/"
+    },
+    {
+      "country": "Japan",
+      "agency_name": "Bank of Japan",
+      "website_url": "https://www.boj.or.jp/en/"
+    },
+    {
+      "country": "Korea",
+      "agency_name": "Bank of Korea",
+      "website_url": "https://www.bok.or.kr/eng/main/main.do"
+    },
+    {
+      "country": "Kuwait",
+      "agency_name": "Central Bank of Kuwait",
+      "website_url": "https://www.cbk.gov.kw/en"
+    },
+    {
+      "country": "Latvia",
+      "agency_name": "Bank of Latvia",
+      "website_url": "https://www.bank.lv/en/"
+    },
+    {
+      "country": "Lithuania",
+      "agency_name": "Bank of Lithuania",
+      "website_url": "https://www.lb.lt/en_index.htm"
+    },
+    {
+      "country": "Luxembourg",
+      "agency_name": "Central Bank of Luxembourg",
+      "website_url": "https://www.bcl.lu/en/index.htmlp"
+    },
+    {
+      "country": "Malaysia",
+      "agency_name": "Central Bank of Malaysia",
+      "website_url": "https://www.bnm.gov.my/"
+    },
+    {
+      "country": "Mexico",
+      "agency_name": "Bank of Mexico",
+      "website_url": "https://www.banxico.org.mx/indexEn.html"
+    },
+    {
+      "country": "Morocco",
+      "agency_name": "Bank Al-Maghrib",
+      "website_url": "https://www.bkam.ma/en"
+    },
+    {
+      "country": "Netherlands",
+      "agency_name": "De Nederlandsche Bank",
+      "website_url": "https://www.dnb.nl/en/"
+    },
+    {
+      "country": "New Zealand",
+      "agency_name": "Reserve Bank of New Zealand",
+      "website_url": "https://www.rbnz.govt.nz/"
+    },
+    {
+      "country": "North Macedonia",
+      "agency_name": "National Bank of the Republic of North Macedonia",
+      "website_url": "https://www.nbrm.mk/"
+    },
+    {
+      "country": "Norway",
+      "agency_name": "Central Bank of Norway",
+      "website_url": "https://www.norges-bank.no/en/"
+    },
+    {
+      "country": "Peru",
+      "agency_name": "Central Reserve Bank of Peru",
+      "website_url": "https://www.bcrp.gob.pe/en"
+    },
+    {
+      "country": "Philippines",
+      "agency_name": "Bangko Sentral ng Pilipinas",
+      "website_url": "https://www.bsp.gov.ph/"
+    },
+    {
+      "country": "Poland",
+      "agency_name": "Narodowy Bank Polski",
+      "website_url": "https://www.nbp.pl/homen.aspx?f=/srodeken.htm"
+    },
+    {
+      "country": "Portugal",
+      "agency_name": "Banco de Portugal",
+      "website_url": "https://www.bportugal.pt/en"
+    },
+    {
+      "country": "Romania",
+      "agency_name": "National Bank of Romania",
+      "website_url": "https://www.bnro.ro/Home.aspx"
+    },
+    {
+      "country": "Russia",
+      "agency_name": "Central Bank of the Russian Federation",
+      "website_url": "https://www.cbr.ru/eng/"
+    },
+    {
+      "country": "Saudi Arabia",
+      "agency_name": "Saudi Central Bank",
+      "website_url": "https://www.sama.gov.sa/en-us/pages/default.aspx"
+    },
+    {
+      "country": "Serbia",
+      "agency_name": "National Bank of Serbia",
+      "website_url": "https://nbs.rs/en/indeks/index.html"
+    },
+    {
+      "country": "Singapore",
+      "agency_name": "Monetary Authority of Singapore",
+      "website_url": "https://www.mas.gov.sg/"
+    },
+    {
+      "country": "Slovakia",
+      "agency_name": "National Bank of Slovakia",
+      "website_url": "https://www.nbs.sk/en/home"
+    },
+    {
+      "country": "Slovenia",
+      "agency_name": "Banka Slovenije",
+      "website_url": "https://www.bsi.si/en/"
+    },
+    {
+      "country": "South Africa",
+      "agency_name": "South African Reserve Bank",
+      "website_url": "https://www.resbank.co.za/pages/default.aspx"
+    },
+    {
+      "country": "Spain",
+      "agency_name": "Bank of Spain",
+      "website_url": "https://www.bde.es/bde/en/"
+    },
+    {
+      "country": "Sweden",
+      "agency_name": "Sveriges Riksbank",
+      "website_url": "https://www.riksbank.se/en-gb"
+    },
+    {
+      "country": "Switzerland",
+      "agency_name": "Swiss National Bank",
+      "website_url": "https://www.snb.ch/de/"
+    },
+    {
+      "country": "Thailand",
+      "agency_name": "Bank of Thailand",
+      "website_url": "https://www.bot.or.th/en/home.html"
+    },
+    {
+      "country": "Türkiye",
+      "agency_name": "Central Bank of the Republic of Türkiye",
+      "website_url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en"
+    },
+    {
+      "country": "United Arab Emirates (the)",
+      "agency_name": "Central Bank of the United Arab Emirates",
+      "website_url": "https://www.centralbank.ae/en/"
+    },
+    {
+      "country": "United Kingdom (the)",
+      "agency_name": "Bank of England",
+      "website_url": "https://www.bankofengland.co.uk/Pages/home.aspx"
+    },
+    {
+      "country": "United States (the)",
+      "agency_name": "Board of Governors of the Federal Reserve System",
+      "website_url": "https://www.federalreserve.gov/"
+    },
+    {
+      "country": "Viet Nam",
+      "agency_name": "State Bank of Viet Nam",
+      "website_url": "https://www.sbv.gov.vn/webcenter/portal/en/home/sbv"
+    }
+  ]
+}
