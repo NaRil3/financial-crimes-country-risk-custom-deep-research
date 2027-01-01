@@ -24,7 +24,7 @@ from fincrime_research.ledger import (
     seed_egmont_fiu_snapshot,
     seed_v03_ledger,
 )
-from fincrime_research.vault import FatfVaultClient, PreflightTruthResolver
+from fincrime_research.vault import FatfVaultClient, IndicesVaultStore, PreflightTruthResolver
 
 
 def _ensure_seeded(store: AuthorityLedgerStore, seeders_dir: Path) -> None:
@@ -71,6 +71,15 @@ def main() -> None:
         default=str(settings.fatf_rag_db_path) if settings.fatf_rag_db_path else "",
         help="Read-only path to fatf_rag.db (default: FATF_RAG_DB_PATH env var)",
     )
+    parser.add_argument(
+        "--indices-db",
+        default=(
+            str(settings.indices_vault_db_path)
+            if settings.indices_vault_db_path.is_file()
+            else ""
+        ),
+        help="Optional read-only path to indices_vault.db (default: INDICES_VAULT_DB_PATH if present)",
+    )
     args = parser.parse_args()
 
     target_metrics = [m.strip() for m in args.metrics.split(",") if m.strip()]
@@ -79,8 +88,15 @@ def main() -> None:
         _ensure_seeded(store, REPO_ROOT / "data" / "seeders")
 
         vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
+        idx_vault = (
+            IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None
+        )
         try:
-            resolver = PreflightTruthResolver(ledger_store=store, fatf_vault=vault)
+            resolver = PreflightTruthResolver(
+                ledger_store=store,
+                fatf_vault=vault,
+                indices_vault=idx_vault,
+            )
             dossier = resolver.build_country_dossier(
                 args.jurisdiction,
                 min_pub_date=args.min_date or None,
@@ -175,6 +191,37 @@ def main() -> None:
                         )
                     print()
 
+            if idx_vault is not None and dossier.active_index_observations:
+                print("## Table 2b: Deterministic Risk & Governance Indices (`EV-IDX-*`)")
+                print(
+                    "| Index | Indicator | Current Value | Polarity | Multi-Vintage Trajectory | Cell Anchor & Evidence ID |"
+                )
+                print("| :--- | :--- | :--- | :--- | :--- | :--- |")
+                highlight_ids = {
+                    "criminality_avg",
+                    "financial_crimes",
+                    "resilience_avg",
+                    "anti_money_laundering",
+                    "state_embedded_actors",
+                    "cpi_score",
+                    "basel_overall_score",
+                    "fsi_secrecy_score",
+                }
+                shown = [
+                    o for o in dossier.active_index_observations if o.indicator_id in highlight_ids
+                ] or list(dossier.active_index_observations[:8])
+                for obs in shown:
+                    traj = idx_vault.get_indicator_trajectory(
+                        dossier.parent_iso2, obs.index_id, obs.indicator_id
+                    )
+                    traj_str = " -> ".join(f"{t.numeric_value:.2f} ({t.vintage_year})" for t in traj)
+                    print(
+                        f"| `{obs.index_id}` | {obs.indicator_label} | **`{obs.numeric_value:.2f}`** "
+                        f"/ `{obs.scale_max:g}` | `{obs.polarity.value}` | {traj_str} | "
+                        f"`{obs.cell_anchor}` · `{obs.evidence_id}` |"
+                    )
+                print()
+
             print(f"## Table 4: Pre-Indexed External Catalog Leads ({len(dossier.catalog_leads)} URLs)")
             print("| Source ID | Vintage | Type | URL |")
             print("| :--- | :--- | :--- | :--- |")
@@ -185,6 +232,8 @@ def main() -> None:
         finally:
             if vault is not None:
                 vault.close()
+            if idx_vault is not None:
+                idx_vault.close()
 
 
 if __name__ == "__main__":

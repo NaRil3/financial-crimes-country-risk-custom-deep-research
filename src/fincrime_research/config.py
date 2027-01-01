@@ -27,6 +27,7 @@ class Settings:
 
     fatf_rag_db_path: Path | None
     authority_ledger_db_path: Path
+    indices_vault_db_path: Path
     live_evidence_db_path: Path
     local_llm_base_url: str
     local_llm_model: str
@@ -50,6 +51,9 @@ class Settings:
             fatf_rag_db_path=fatf_path,
             authority_ledger_db_path=Path(
                 merged.get("AUTHORITY_LEDGER_DB_PATH", "./data/authority_ledger.db")
+            ),
+            indices_vault_db_path=Path(
+                merged.get("INDICES_VAULT_DB_PATH", "./data/indices_vault.db")
             ),
             live_evidence_db_path=Path(
                 merged.get("LIVE_EVIDENCE_DB_PATH", "./data/live_evidence.db")

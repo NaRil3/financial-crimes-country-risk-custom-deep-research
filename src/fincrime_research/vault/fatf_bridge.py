@@ -30,6 +30,7 @@ from fincrime_research.models import (
     CountryAuthorityRecord,
     CountryAuthorityRole,
 )
+from fincrime_research.vault.indices_store import IndexObservationRecord, IndicesVaultStore
 
 
 def _metric_sort_key(metric_id: str) -> tuple[int, int]:
@@ -147,6 +148,7 @@ class CountryPreflightDossier:
     domestic_fius: tuple[CountryAuthorityRecord, ...]
     domestic_central_banks: tuple[CountryAuthorityRecord, ...]
     catalog_leads: tuple[CatalogUrlEntry, ...]
+    active_index_observations: tuple[IndexObservationRecord, ...] = ()
 
 
 class FatfVaultClient:
@@ -485,16 +487,19 @@ class FatfVaultClient:
 
 class PreflightTruthResolver:
     """
-    Step-0 deterministic compiler joining `AuthorityLedgerStore` and optional `FatfVaultClient` (`UD-013`).
+    Step-0 deterministic compiler joining `AuthorityLedgerStore`, `FatfVaultClient`,
+    and `IndicesVaultStore` (`UD-013`, `UD-014`).
     """
 
     def __init__(
         self,
         ledger_store: AuthorityLedgerStore,
         fatf_vault: FatfVaultClient | None = None,
+        indices_vault: IndicesVaultStore | None = None,
     ) -> None:
         self.ledger_store = ledger_store
         self.fatf_vault = fatf_vault
+        self.indices_vault = indices_vault
 
     def build_country_dossier(
         self,
@@ -574,6 +579,15 @@ class PreflightTruthResolver:
                         if t.sync_status != "IN_SYNC"
                     )
 
+        index_obs: tuple[IndexObservationRecord, ...] = ()
+        if self.indices_vault is not None:
+            index_obs = tuple(
+                self.indices_vault.query_active_observations(
+                    parent_iso2,
+                    min_year=min_year,
+                )
+            )
+
         return CountryPreflightDossier(
             requested_code=jurisdiction_code_or_name,
             canonical_iso2=canonical_iso2,
@@ -589,4 +603,5 @@ class PreflightTruthResolver:
             domestic_fius=tuple(fius),
             domestic_central_banks=tuple(cbanks),
             catalog_leads=tuple(leads),
+            active_index_observations=index_obs,
         )
