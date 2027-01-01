@@ -12,11 +12,12 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v0.1)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..009` locked; `LD-001..006` queued as `PROVISIONAL`. |
-| **Universal Authority Ledger Spec** | `DRAFT (v0.2)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 16 initial global/thematic/seeder domains profiled via live recon. |
-| **`robots.txt` & Sitemap Recon CLI** | `WORKING` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py) | Stdlib Python CLI; supports `www.` fallback & recursive `<sitemapindex>` unrolling. |
+| **Governance & Decision Segregation** | `COMPLETE (v0.2)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..011` active; `LD-001..007` tracked as `PROVISIONAL`. |
+| **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 21 ratified global/sovereign/index sources across 24 profiled domains. |
+| **`robots.txt` & Sitemap Recon CLI** | `WORKING` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py) | Stdlib Python CLI covering all 24 v0.3 target domains. |
+| **Python Package & SQLite Gate A Store** | `WORKING` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | Portable `Settings`, SQLite v0.3 Authority Ledger store, and Gate A unit tests passing (`pytest`). |
 | **External Tier-0 FATF Corpus** | `READY (External)` | Configured via `FATF_RAG_DB_PATH` (`.env.example`) | 119,728 chunks across 576 MER/FUR reports with `is_superseded`, `conclusion_chunk_id`, FTS5, and `sqlite-vec`. |
-| **SQLite Ledger & Sitemap-ISO Catalog** | `PLANNED` | [Issue #1 (`M1`)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/1) | Next candidate milestone. |
+| **Sitemap-to-ISO URL Catalog Indexer** | `IN_PROGRESS` | [Issue #1 (`M1`)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/1) | Remaining task to close Milestone M1 (`ledger_url_catalog` populator). |
 | **Country Authority Directory Seeders** | `PLANNED` | [Issue #2 (`M2`)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2) | Egmont FIUs, BIS Central Banks, IOSCO, `fatf_rag.db` R-chunk bootstrap. |
 | **Tier-0 Vault Bridge & Vintage Stores** | `PLANNED` | [Issue #3 (`M3`)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3) | `fatf_rag.db` read-only connector + INCSR/OCI/FSI/WGI vintage ingestors. |
 | **Crawlberg/Kreuzberg + Markdown FSMs** | `PLANNED` | [Issue #4 (`M4`)](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/4) | Heading-Stack & Pipe-Table Stitcher deterministic slicers. |

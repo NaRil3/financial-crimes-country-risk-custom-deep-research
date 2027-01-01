@@ -24,13 +24,19 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 ├── AGENTS.md                           # AI agent clean-room & decision-segregation rules
 ├── LICENSE                             # Apache License 2.0
 ├── NOTICE                              # Attribution notice
+├── pyproject.toml                      # Package metadata & pytest configuration
 ├── .env.example                        # Portable configuration template (no hardcoded paths)
 ├── docs/
 │   ├── STATE.md                        # Current build state, verified facts & review queue
 │   ├── DECISIONS.md                    # Segregated User Mandates (UD-xxx) vs. LLM Proposals (LD-xxx)
 │   ├── PLAN.md                         # Ordered milestone roadmap tagged [USER] vs. [LLM-DERIVED]
 │   ├── architecture.md                 # End-to-end pipeline, data primitives & 4-gate validator spec
-│   └── universal_authority_ledger.md   # Living Master Authority Ledger (v0.2) + sitemap recon results
+│   └── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
+├── src/fincrime_research/
+│   ├── config.py                       # Environment-driven portable Settings
+│   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
+│   └── ledger/                         # SQLite Authority Ledger v0.3 store & Gate A validator
+├── tests/                              # Deterministic pytest unit suite
 ├── scripts/
 │   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance
 └── README.md
@@ -44,9 +50,15 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ---
 
-## Quick Start: Sitemap & `robots.txt` Reconnaissance
+## Quick Start: Tests & Sitemap Reconnaissance
 
-Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across Universal Authority Ledger domains:
+Run the unit test suite (`pytest`):
+
+```bash
+python3 -m pytest
+```
+
+Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across all 24 Universal Authority Ledger v0.3 domains:
 
 ```bash
 python3 scripts/recon_sitemaps.py --out data/recon/recon_results.json

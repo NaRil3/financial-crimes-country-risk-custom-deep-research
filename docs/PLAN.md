@@ -12,10 +12,10 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 ---
 
 ## Milestone M1: Authority Ledger Package & Sitemap-to-ISO URL Catalog — [Issue #1](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/1)
-- [ ] `[LLM-DERIVED]` Initialize production Python package structure (`pyproject.toml`, `src/fincrime_research/`, `tests/`) per `UD-009` portfolio/enterprise standards.
-- [ ] `[USER]` Materialize Universal Authority Ledger into SQLite (`sources`, `domain_recon`, `ledger_url_catalog`).
+- [x] `[USER-RATIFIED]` (`UD-011`) Initialize production Python package structure (`pyproject.toml`, `src/fincrime_research/`, `tests/`) per `UD-009` portfolio/enterprise standards.
+- [x] `[USER]` Materialize Universal Authority Ledger into SQLite (`sources`, `source_domains`, `domain_recon`, `ledger_url_catalog`, `country_authorities`) + deterministic Gate A validator.
+- [x] `[USER-RATIFIED]` (`UD-010`) Expand Ledger v0.3 (Sanctions lists: UN, OFAC, EU, UK OFSI; OECD Bribery; TI CPI; Basel AML Index) and probe all 24 domains.
 - [ ] `[USER]` Build recursive Sitemap-Delta harvester + ISO country-slug & year indexer for `SITEMAP_DELTA` leads.
-- [ ] `[LLM-DERIVED]` Review/expand Ledger v0.3 (Sanctions lists, OECD Bribery, TI CPI, Basel AML Index) pending user selection.
 
 ---
 
