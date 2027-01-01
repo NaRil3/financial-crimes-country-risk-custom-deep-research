@@ -28,6 +28,7 @@ from fincrime_research.models import (
     JurisdictionLens,
     TemporalMode,
 )
+from fincrime_research.security import safe_urlopen, validate_http_url
 from fincrime_research.specs.subject_map import MustNotCoverFence, SubjectSlotSpec
 
 _WS_RE = re.compile(r"\s+")
@@ -153,7 +154,11 @@ class LocalOpenAIGrammarJudge:
     }
 
     def __init__(self, base_url: str, model: str, timeout_sec: int = 30) -> None:
-        self.base_url = base_url.rstrip("/")
+        self.base_url = validate_http_url(
+            base_url.rstrip("/"),
+            allow_private_hosts=True,
+            resolve_dns=False,
+        )
         self.model = model
         self.timeout_sec = timeout_sec
         self._pre_guard = RuleBasedEntailmentGuard()
@@ -195,7 +200,12 @@ class LocalOpenAIGrammarJudge:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+        with safe_urlopen(
+            req,
+            timeout=self.timeout_sec,
+            allow_private_hosts=True,
+            resolve_dns=False,
+        ) as resp:
             body = json.loads(resp.read().decode("utf-8"))
 
         verdict = json.loads(body["choices"][0]["message"]["content"])

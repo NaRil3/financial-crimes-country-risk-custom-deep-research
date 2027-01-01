@@ -27,6 +27,11 @@ from typing import Iterable, Mapping, Sequence
 
 from fincrime_research.ledger.iso_matcher import resolve_jurisdiction_codes
 from fincrime_research.ledger.ocindex import OCINDEX_BULK_XLSX_URL
+from fincrime_research.security import (
+    normalize_ooxml_member_path,
+    safe_xml_fromstring,
+    safe_zip_read,
+)
 
 
 class RiskPolarity(str, Enum):
@@ -419,16 +424,16 @@ class IndicesVaultStore:
         with zipfile.ZipFile(path, "r") as zf:
             shared_strings: list[str] = []
             if "xl/sharedStrings.xml" in zf.namelist():
-                sst_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+                sst_root = safe_xml_fromstring(safe_zip_read(zf, "xl/sharedStrings.xml"))
                 for si in sst_root.findall("main:si", ns):
                     shared_strings.append(
                         "".join(t.text or "" for t in si.findall(".//main:t", ns))
                     )
 
-            wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
-            rels_root = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+            wb_root = safe_xml_fromstring(safe_zip_read(zf, "xl/workbook.xml"))
+            rels_root = safe_xml_fromstring(safe_zip_read(zf, "xl/_rels/workbook.xml.rels"))
             rid_to_target = {
-                rel.attrib["Id"]: rel.attrib["Target"].lstrip("/")
+                rel.attrib["Id"]: normalize_ooxml_member_path(rel.attrib["Target"])
                 for rel in rels_root
                 if "Id" in rel.attrib and "Target" in rel.attrib
             }
@@ -442,14 +447,14 @@ class IndicesVaultStore:
                 vintage = int(m.group(1))
                 rid = sheet.attrib.get(rel_ns, "")
                 target = rid_to_target.get(rid, "")
-                if not target.startswith("xl/"):
-                    target = f"xl/{target}"
+                if not target:
+                    continue
                 dataset_sheets.append((vintage, name, target))
 
             dataset_sheets.sort(key=lambda item: item[0])
 
             for vintage_year, sheet_name, sheet_xml_path in dataset_sheets:
-                sheet_root = ET.fromstring(zf.read(sheet_xml_path))
+                sheet_root = safe_xml_fromstring(safe_zip_read(zf, sheet_xml_path))
                 headers_by_col: dict[int, tuple[str, str, str, RiskPolarity]] = {}
 
                 rows = sheet_root.findall(".//main:sheetData/main:row", ns)

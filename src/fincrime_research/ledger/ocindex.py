@@ -23,6 +23,11 @@ from pathlib import Path
 from fincrime_research.ledger.iso_matcher import SLUG_TO_ISO
 from fincrime_research.ledger.store import AuthorityLedgerStore
 from fincrime_research.models import CatalogUrlEntry
+from fincrime_research.security import (
+    normalize_ooxml_member_path,
+    safe_xml_fromstring,
+    safe_zip_read,
+)
 
 OCINDEX_BULK_XLSX_URL = "https://ocindex.net/assets/downloads/global_oc_index.xlsx"
 OCINDEX_VINTAGES: tuple[int, ...] = (2021, 2023, 2025)
@@ -75,15 +80,15 @@ def parse_ocindex_xlsx_countries(xlsx_path: Path | str) -> list[str]:
     with zipfile.ZipFile(xlsx_path, "r") as zf:
         shared_strings: list[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():
-            sst_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            sst_root = safe_xml_fromstring(safe_zip_read(zf, "xl/sharedStrings.xml"))
             for si in sst_root.findall("main:si", ns):
                 parts = [t.text or "" for t in si.findall(".//main:t", ns)]
                 shared_strings.append("".join(parts))
 
-        wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
-        rels_root = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+        wb_root = safe_xml_fromstring(safe_zip_read(zf, "xl/workbook.xml"))
+        rels_root = safe_xml_fromstring(safe_zip_read(zf, "xl/_rels/workbook.xml.rels"))
         rid_to_target = {
-            rel.attrib["Id"]: rel.attrib["Target"].lstrip("/")
+            rel.attrib["Id"]: normalize_ooxml_member_path(rel.attrib["Target"])
             for rel in rels_root
             if "Id" in rel.attrib and "Target" in rel.attrib
         }
@@ -93,8 +98,8 @@ def parse_ocindex_xlsx_countries(xlsx_path: Path | str) -> list[str]:
             name = sheet.attrib.get("name", "")
             rid = sheet.attrib.get(rel_ns, "")
             target = rid_to_target.get(rid, "")
-            if not target.startswith("xl/"):
-                target = f"xl/{target}"
+            if not target:
+                continue
             if name == "2025_dataset":
                 target_sheet_path = target
                 break
@@ -104,7 +109,7 @@ def parse_ocindex_xlsx_countries(xlsx_path: Path | str) -> list[str]:
         if target_sheet_path is None or target_sheet_path not in zf.namelist():
             raise ValueError("No '*_dataset' worksheet found in OC Index workbook.")
 
-        sheet_root = ET.fromstring(zf.read(target_sheet_path))
+        sheet_root = safe_xml_fromstring(safe_zip_read(zf, target_sheet_path))
         countries: list[str] = []
         seen: set[str] = set()
 

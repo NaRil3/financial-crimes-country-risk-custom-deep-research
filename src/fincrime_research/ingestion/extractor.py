@@ -27,6 +27,7 @@ from fincrime_research.ledger.harvester import (
     urllib_single_pass_fetch,
 )
 from fincrime_research.models import AuthorityTier
+from fincrime_research.security import SecurityViolationError, validate_http_url
 
 _MD_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
 _HTML_PDF_HREF_RE = re.compile(r"""href=["']([^"']+\.pdf(?:\?[^"']*)?)["']""", re.IGNORECASE)
@@ -271,6 +272,27 @@ class CrawlbergKreuzbergExtractor:
     ) -> FrozenMarkdownSnapshot:
         """Fetch `url` single-pass (checking `robots.txt`) and produce a `FrozenMarkdownSnapshot`."""
         now_iso = self._now_fn()
+
+        try:
+            url = validate_http_url(url, allow_private_hosts=False, resolve_dns=False)
+        except SecurityViolationError as exc:
+            sec_sha = hashlib.sha256(f"SECURITY_BLOCKED:{url}".encode("utf-8")).hexdigest()
+            return FrozenMarkdownSnapshot(
+                snapshot_sha256=sec_sha,
+                source_url=url,
+                source_id=source_id,
+                jurisdiction_iso=jurisdiction_iso,
+                authority_tier=authority_tier,
+                pub_date=pub_date,
+                fetched_at=now_iso,
+                title=None,
+                markdown_body="",
+                headings=(),
+                outbound_pdf_urls=(),
+                http_status=None,
+                robots_disallowed=False,
+                fetch_error=f"SecurityViolationError: {exc}",
+            )
 
         # 1. Optional native `crawlberg` Rust engine when installed (retry_count=0 per UD-012)
         is_pdf = (urllib.parse.urlsplit(url).path or "").lower().endswith(".pdf")

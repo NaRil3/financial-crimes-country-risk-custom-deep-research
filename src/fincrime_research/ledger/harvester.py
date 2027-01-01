@@ -38,6 +38,13 @@ from fincrime_research.models import (
     ManualInventoryItem,
     NonReadableReason,
 )
+from fincrime_research.security import (
+    SecurityViolationError,
+    safe_gunzip,
+    safe_urlopen,
+    safe_xml_fromstring,
+    validate_http_url,
+)
 
 USER_AGENT = (
     "FinCrimeResearchHarvester/0.1 "
@@ -85,24 +92,35 @@ def urllib_single_pass_fetch(
     timeout_sec: int = 12,
     max_bytes: int = 8_000_000,
 ) -> FetchResult:
-    """Perform exactly one HTTP GET without retries, decompressing gzip payloads if needed."""
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/plain,application/xml,text/xml,*/*;q=0.8",
-            "Accept-Encoding": "gzip, identity",
-        },
-    )
-    ctx = ssl.create_default_context()
+    """Perform exactly one HTTP/HTTPS GET without retries, enforcing SSRF and gzip size guards."""
     try:
-        with urllib.request.urlopen(req, timeout=timeout_sec, context=ctx) as resp:
+        validated_url = validate_http_url(url, allow_private_hosts=False, resolve_dns=True)
+        req = urllib.request.Request(
+            validated_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/plain,application/xml,text/xml,*/*;q=0.8",
+                "Accept-Encoding": "gzip, identity",
+            },
+        )
+        ctx = ssl.create_default_context()
+        with safe_urlopen(
+            req,
+            timeout=timeout_sec,
+            ssl_context=ctx,
+            allow_private_hosts=False,
+            resolve_dns=True,
+        ) as resp:
             final_url = resp.geturl()
             encoding = (resp.headers.get("Content-Encoding") or "").lower()
-            raw = resp.read(max_bytes)
+            raw = resp.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                raw = raw[:max_bytes]
             if encoding == "gzip" or final_url.lower().endswith(".gz"):
                 try:
-                    raw = gzip.decompress(raw)
+                    raw = safe_gunzip(raw, max_decompressed_bytes=max_bytes * 2)
+                except SecurityViolationError:
+                    raise
                 except OSError:
                     pass
             return FetchResult(
@@ -196,7 +214,7 @@ def _parse_sitemap_payload(raw_bytes: bytes) -> tuple[str, list[tuple[str, str |
         return "non_xml", [], "Endpoint returned an HTML document / SPA shell instead of XML."
 
     try:
-        root = ET.fromstring(text)
+        root = safe_xml_fromstring(text)
     except ET.ParseError as exc:
         return "xml_error", [], f"XML parse error: {exc}"
 
@@ -309,6 +327,11 @@ class SitemapHarvester:
         if sm_url in visited:
             return [], None, 200, None
         visited.add(sm_url)
+
+        try:
+            validate_http_url(sm_url, allow_private_hosts=False, resolve_dns=False)
+        except SecurityViolationError as exc:
+            return [], "transport_error", None, f"Blocked unsafe sitemap URL {sm_url!r}: {exc}"
 
         res = self.fetcher(sm_url)
         if res.status is None:

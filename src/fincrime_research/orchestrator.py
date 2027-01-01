@@ -22,6 +22,7 @@ from typing import Protocol, Sequence
 
 from fincrime_research.ingestion.live_store import LiveEvidenceStore
 from fincrime_research.models import AuthorityTier, JurisdictionLens
+from fincrime_research.security import safe_urlopen, validate_http_url
 from fincrime_research.specs.subject_map import (
     MustNotCoverFence,
     ResolutionMechanism,
@@ -163,7 +164,11 @@ class LocalOpenAIGrammarExtractor:
     }
 
     def __init__(self, base_url: str, model: str, timeout_sec: int = 30) -> None:
-        self.base_url = base_url.rstrip("/")
+        self.base_url = validate_http_url(
+            base_url.rstrip("/"),
+            allow_private_hosts=True,
+            resolve_dns=False,
+        )
         self.model = model
         self.timeout_sec = timeout_sec
 
@@ -207,7 +212,12 @@ class LocalOpenAIGrammarExtractor:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+        with safe_urlopen(
+            req,
+            timeout=self.timeout_sec,
+            allow_private_hosts=True,
+            resolve_dns=False,
+        ) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         parsed = json.loads(body["choices"][0]["message"]["content"])
         if not parsed.get("has_answer"):

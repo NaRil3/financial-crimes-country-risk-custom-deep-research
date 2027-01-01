@@ -13,12 +13,19 @@ import gzip
 import json
 import re
 import ssl
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT / "src"))
+
+from fincrime_research.security import safe_gunzip, safe_urlopen, safe_xml_fromstring, validate_http_url
 
 DEFAULT_TARGETS = [
     ("GITOC-OCI", "ocindex.net"),
@@ -57,8 +64,9 @@ PRIORITY_RE = re.compile(
 
 
 def fetch_bytes(url: str, timeout: int = 12, max_bytes: int = 5_000_000):
+    validated_url = validate_http_url(url, allow_private_hosts=False, resolve_dns=True)
     req = urllib.request.Request(
-        url,
+        validated_url,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": ACCEPT_HEADER,
@@ -66,14 +74,22 @@ def fetch_bytes(url: str, timeout: int = 12, max_bytes: int = 5_000_000):
         },
     )
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+    with safe_urlopen(
+        req,
+        timeout=timeout,
+        ssl_context=ctx,
+        allow_private_hosts=False,
+        resolve_dns=True,
+    ) as resp:
         status = resp.status
         final_url = resp.geturl()
         content_encoding = (resp.headers.get("Content-Encoding") or "").lower()
-        raw = resp.read(max_bytes)
+        raw = resp.read(max_bytes + 1)
+        if len(raw) > max_bytes:
+            raw = raw[:max_bytes]
         if content_encoding == "gzip" or final_url.endswith(".gz"):
             try:
-                raw = gzip.decompress(raw)
+                raw = safe_gunzip(raw, max_decompressed_bytes=max_bytes * 2)
             except OSError:
                 pass
         return status, final_url, raw, dict(resp.headers)
@@ -125,7 +141,7 @@ def parse_sitemap_xml(xml_bytes: bytes):
     if not text.startswith("<"):
         return {"kind": "non_xml", "entries": []}
     try:
-        root = ET.fromstring(text)
+        root = safe_xml_fromstring(text)
     except ET.ParseError as e:
         return {"kind": f"xml_parse_error: {e}", "entries": []}
 
