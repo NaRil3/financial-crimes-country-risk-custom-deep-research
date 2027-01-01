@@ -1,0 +1,48 @@
+# Execution Plan (`PLAN.md`)
+
+Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial-crimes-country-risk-custom-deep-research`. Every work item carries an explicit provenance tag (`[USER]` = directly requested by User; `[LLM-DERIVED]` = decomposed engineering task proposed by LLM to satisfy user architecture).
+
+---
+
+## Milestone M0: Foundation, Recon & Clean-Room Governance — `DONE`
+- [x] `[USER]` Establish Validation-First (prose-free) architecture and Markdown Evidence ID table format (`UD-001`, `UD-002`).
+- [x] `[USER]` Draft initial Universal Authority Ledger and run `robots.txt` + XML sitemap reconnaissance (`UD-003`, `UD-005`).
+- [x] `[USER]` Initialize GitHub repository (`main` + `develop`), Apache-2.0 license (`UD-008`), and segregated State / Decisions / Plan tracking (`UD-007`, `UD-009`).
+
+---
+
+## Milestone M1: Authority Ledger Package & Sitemap-to-ISO URL Catalog — [Issue #1](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/1)
+- [ ] `[LLM-DERIVED]` Initialize production Python package structure (`pyproject.toml`, `src/fincrime_research/`, `tests/`) per `UD-009` portfolio/enterprise standards.
+- [ ] `[USER]` Materialize Universal Authority Ledger into SQLite (`sources`, `domain_recon`, `ledger_url_catalog`).
+- [ ] `[USER]` Build recursive Sitemap-Delta harvester + ISO country-slug & year indexer for `SITEMAP_DELTA` leads.
+- [ ] `[LLM-DERIVED]` Review/expand Ledger v0.3 (Sanctions lists, OECD Bribery, TI CPI, Basel AML Index) pending user selection.
+
+---
+
+## Milestone M2: Country-Level Authority Seeders — [Issue #2](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/2)
+- [ ] `[USER]` Implement Egmont Group FIU directory seeder (`country_authorities` leads for NRAs & FIU Annual Reports).
+- [ ] `[USER]` Map Central Bank sites (using BIS Central Bank Directory + `fatf_rag.db` supervisory chunks).
+- [ ] `[LLM-DERIVED]` Seed IOSCO securities/VASP regulators and extract vouched domestic registries/statutes from `fatf_rag.db` (`R.1`, `R.24`, `R.26`, `R.29`) with `vouches_authority` provenance edges.
+- [ ] `[USER]` Run `robots.txt` & sitemap recon across seeded domestic regulator domains.
+
+---
+
+## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Vintage Corpora) — [Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3)
+- [ ] `[USER]` Connect external `fatf_rag.db` (via `FATF_RAG_DB_PATH`) using `jurisdiction_iso`, `primary_metric`, `sub_criterion`, `is_superseded = 0`, FTS5 BM25, and graph pointers (`prev/next/conclusion_chunk_id`, `supersedes_chunk_id`).
+- [ ] `[LLM-DERIVED]` Compute per-country `high_water_mark` date to bound live web delta supersession checks.
+- [ ] `[USER]` Build multi-vintage ingestion pipeline (reusing `is_superseded` / `supersedes_chunk_id` architecture) for US State Dept INCSR Vol. I & II.
+- [ ] `[LLM-DERIVED]` Add structured dataset loaders for GI-TOC Organized Crime Index (`ocindex.net`), TJN Financial Secrecy Index, and World Bank WGI.
+
+---
+
+## Milestone M4: Crawlberg/Kreuzberg Fetcher & Deterministic Markdown FSM Slicers — [Issue #4](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/4)
+- [ ] `[USER]` Integrate `xberg-io/crawlberg` (HTML/SPA) and `kreuzberg` (PDF) with `robots.txt`-compliant fetching and `SHA-256` snapshot archiving.
+- [ ] `[USER]` Implement deterministic regex hint + Finite State Machine boundary slicers (Heading-Stack FSM & Pipe-Table Header Stitcher FSM) writing `<1,000`-token slices into `live_evidence.db`.
+- [ ] `[LLM-DERIVED]` Add deterministic unit tests covering merged-cell regulatory tables, synthetic bold headings, and `ROBOTS_DISALLOWED` audit flags.
+
+---
+
+## Milestone M5: Subject Map DAG, 4-Gate Local Validator & Deliverable Compiler — [Issue #5](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/5)
+- [ ] `[USER]` Define Subject Map schema for a Financial Crimes Country Risk Report section where each subject requires a validated fact claim to resolve.
+- [ ] `[LLM-DERIVED]` Implement deterministic Python Validator Gates A (Authority/Lens), B (Verbatim Substring), and C (Temporal/Supersession) + grammar-constrained local 14B–32B LLM Gate D (Binary Legal Entailment) with unit tests.
+- [ ] `[USER]` Compile interlocked Markdown output tables (Section Resolution Matrix + Evidence Audit Ledger with Evidence IDs).
