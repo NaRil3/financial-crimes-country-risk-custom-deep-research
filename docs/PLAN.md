@@ -31,7 +31,7 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 ## Milestone M3: Tier-0 Local SQLite Vault Bridge (`fatf_rag.db` + Indices Vault + Vintage Corpora) — `IN_PROGRESS` ([Issue #3](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/3))
 - [x] `[USER]` Connect external `fatf_rag.db` (via `FATF_RAG_DB_PATH`, read-only `?mode=ro`) using `jurisdiction_iso` (`ISO-2 <-> ISO-3`), `primary_metric`, `sub_criterion`, `is_superseded = 0`, `MAX(methodology_year)` (`C-06`), FTS5 BM25, and graph pointers (`next_chunk_id`, `conclusion_chunk_id`, `supersedes_chunk_id`).
 - [x] `[LLM-DERIVED]` Compute per-country `fatf_high_water_mark_date` and `corpus_sync_audit` delta flags (`metrics_requiring_web_delta`) to bound live web delta supersession checks.
-- [x] `[USER-RATIFIED]` (`UD-014`) Build dedicated SQLite **Indices Vault** (`indices_vault.db` / `IndicesVaultStore`) with multi-vintage `is_superseded` / `supersedes_observation_id` graph pointers, indicator-level risk polarity, cell anchors (`EV-IDX-*`), stdlib GI-TOC OC Index (`2021/2023/2025`) `.xlsx` ingester, and generic CSV ingester for TI CPI, Basel AML Index, TJN FSI/CTHI, and World Bank WGI.
+- [x] `[USER]` (`UD-014`) Build dedicated SQLite **Indices Vault** (`indices_vault.db` / `IndicesVaultStore`) with multi-vintage `is_superseded` / `supersedes_observation_id` graph pointers, indicator-level risk polarity, cell anchors (`EV-IDX-*`), stdlib GI-TOC OC Index (`2021/2023/2025`) `.xlsx` ingester, and generic CSV ingester for TI CPI, Basel AML Index, TJN FSI/CTHI, and World Bank WGI.
 - [ ] `[USER]` Build multi-vintage ingestion pipeline (reusing `is_superseded` / `supersedes_chunk_id` architecture) for US State Dept INCSR Vol. I & II.
 
 ---

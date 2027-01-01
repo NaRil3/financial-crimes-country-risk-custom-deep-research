@@ -12,8 +12,11 @@ This repository serves both as an engineering **portfolio showcase** and as a **
    * **Read-only to AI agents** unless the human user explicitly states a new requirement, ratifies an `LD-xxx` proposal, or issues an explicit override in conversation.
    * Never silently edit, reinterpret, or delete an active `UD-xxx` entry. When the user issues an override, mark the prior entry `SUPERSEDED_BY: UD-yyy` and log the transition in Section C (*Override & Ratification Log*).
 2. **Section B — LLM Provisional Proposals (`LD-xxx`)**:
-   * Whenever an AI agent introduces a non-trivial design choice, schema detail, library selection, validation threshold, retry limit, or heuristic not explicitly dictated by the user, the agent **MUST** record an `LD-xxx` entry with status `PROVISIONAL`.
+   * Whenever an AI agent introduces a non-trivial low-level implementation choice, schema detail, library selection, validation threshold, retry limit, or heuristic not explicitly dictated by the user, the agent **MUST** record an `LD-xxx` entry with status `PROVISIONAL`.
    * An `LD-xxx` entry remains `PROVISIONAL` until the user explicitly marks it `RATIFIED` or `OVERRIDDEN`.
+3. **Do Not Pre-Empt User Architecture (Ask First)**:
+   * Because this repository showcases the User's own FinCrime and systems architecture (`UD-009`), agents **MUST NOT** pitch unsolicited subsystem designs or pad [`docs/PLAN.md`](docs/PLAN.md) with `[LLM-DERIVED]` product/architecture features before asking how the User intends that subsystem to work.
+   * Always ask the User to state their architectural intent for the next subsystem first; reserve `LD-xxx` / `[LLM-DERIVED]` strictly for low-level implementation mechanics inside a User-directed design.
 
 ---
 
