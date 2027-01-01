@@ -1,4 +1,4 @@
-"""SQLite storage and deterministic Gate A validator for the Universal Authority Ledger."""
+"""SQLite storage, URL catalog, escalation queue, and Gate A validator for the Authority Ledger."""
 
 from __future__ import annotations
 
@@ -6,15 +6,19 @@ import json
 import sqlite3
 import urllib.parse
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Sequence
 
 from fincrime_research.models import (
     AuthorityTier,
+    CatalogUrlEntry,
+    EscalationRoute,
     GateAFailureCode,
     GateAVerdict,
     IngestionMode,
     JurisdictionLens,
     LedgerSource,
+    ManualInventoryItem,
+    NonReadableReason,
     SlotClass,
     SupersessionRule,
 )
@@ -30,7 +34,8 @@ CREATE TABLE IF NOT EXISTS sources (
     supersession_rule TEXT NOT NULL,
     jurisdiction_lens TEXT NOT NULL,
     allowed_slot_classes_json TEXT NOT NULL,
-    country_keyed TEXT NOT NULL
+    country_keyed TEXT NOT NULL,
+    url_path_filter_regex TEXT
 );
 
 CREATE TABLE IF NOT EXISTS source_domains (
@@ -54,14 +59,39 @@ CREATE TABLE IF NOT EXISTS domain_recon (
 CREATE TABLE IF NOT EXISTS ledger_url_catalog (
     url TEXT PRIMARY KEY,
     source_id TEXT NOT NULL REFERENCES sources(source_id) ON DELETE CASCADE,
-    jurisdiction_iso TEXT,
+    primary_iso TEXT,
     detected_year INTEGER,
     lastmod TEXT,
     content_type TEXT NOT NULL DEFAULT 'HTML'
 );
 
-CREATE INDEX IF NOT EXISTS idx_url_catalog_iso_source
-    ON ledger_url_catalog(jurisdiction_iso, source_id);
+CREATE INDEX IF NOT EXISTS idx_url_catalog_source_year
+    ON ledger_url_catalog(source_id, detected_year);
+
+CREATE TABLE IF NOT EXISTS ledger_url_jurisdictions (
+    url TEXT NOT NULL REFERENCES ledger_url_catalog(url) ON DELETE CASCADE,
+    jurisdiction_iso TEXT NOT NULL,
+    PRIMARY KEY (url, jurisdiction_iso)
+);
+
+CREATE INDEX IF NOT EXISTS idx_url_jurisdictions_iso
+    ON ledger_url_jurisdictions(jurisdiction_iso);
+
+CREATE TABLE IF NOT EXISTS manual_inventory_queue (
+    queue_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_id TEXT NOT NULL REFERENCES sources(source_id) ON DELETE CASCADE,
+    domain TEXT NOT NULL,
+    target_url TEXT NOT NULL,
+    reason_code TEXT NOT NULL,
+    http_status INTEGER,
+    escalation_route TEXT NOT NULL CHECK (
+        escalation_route IN ('CHROMIUM_HEADLESS', 'CHROMIUM_OR_HUMAN', 'HUMAN_INVENTORY')
+    ),
+    detail TEXT NOT NULL,
+    logged_at TEXT NOT NULL,
+    resolved INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (source_id, domain, reason_code)
+);
 
 CREATE TABLE IF NOT EXISTS country_authorities (
     authority_id TEXT PRIMARY KEY,
@@ -92,7 +122,7 @@ def normalize_host(url_or_host: str) -> str:
 
 
 class AuthorityLedgerStore:
-    """SQLite-backed Universal Authority Ledger and deterministic Gate A validator."""
+    """SQLite-backed Universal Authority Ledger, Sitemap URL Catalog, and Escalation Queue."""
 
     def __init__(self, db_path: Path | str = ":memory:") -> None:
         self.db_path = str(db_path)
@@ -122,8 +152,9 @@ class AuthorityLedgerStore:
                     """
                     INSERT INTO sources (
                         source_id, name, tier, ingestion_mode, supersession_rule,
-                        jurisdiction_lens, allowed_slot_classes_json, country_keyed
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        jurisdiction_lens, allowed_slot_classes_json, country_keyed,
+                        url_path_filter_regex
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(source_id) DO UPDATE SET
                         name = excluded.name,
                         tier = excluded.tier,
@@ -131,7 +162,8 @@ class AuthorityLedgerStore:
                         supersession_rule = excluded.supersession_rule,
                         jurisdiction_lens = excluded.jurisdiction_lens,
                         allowed_slot_classes_json = excluded.allowed_slot_classes_json,
-                        country_keyed = excluded.country_keyed
+                        country_keyed = excluded.country_keyed,
+                        url_path_filter_regex = excluded.url_path_filter_regex
                     """,
                     (
                         src.source_id,
@@ -142,6 +174,7 @@ class AuthorityLedgerStore:
                         src.lens.value,
                         json.dumps(allowed_sorted),
                         src.country_keyed,
+                        src.url_path_filter_regex,
                     ),
                 )
                 self._conn.execute(
@@ -178,12 +211,197 @@ class AuthorityLedgerStore:
                     lens=JurisdictionLens(row["jurisdiction_lens"]),
                     allowed_slot_classes=classes,
                     country_keyed=row["country_keyed"],
+                    url_path_filter_regex=row["url_path_filter_regex"],
                 )
             )
         return results
 
+    def upsert_catalog_urls(self, entries: Iterable[CatalogUrlEntry]) -> int:
+        """Persist harvested sitemap URLs and their many-to-many ISO jurisdiction tags."""
+        count = 0
+        with self._conn:
+            for entry in entries:
+                self._conn.execute(
+                    """
+                    INSERT INTO ledger_url_catalog (
+                        url, source_id, primary_iso, detected_year, lastmod, content_type
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(url) DO UPDATE SET
+                        source_id = excluded.source_id,
+                        primary_iso = excluded.primary_iso,
+                        detected_year = excluded.detected_year,
+                        lastmod = excluded.lastmod,
+                        content_type = excluded.content_type
+                    """,
+                    (
+                        entry.url,
+                        entry.source_id,
+                        entry.primary_iso,
+                        entry.detected_year,
+                        entry.lastmod,
+                        entry.content_type,
+                    ),
+                )
+                for iso in entry.jurisdictions:
+                    self._conn.execute(
+                        """
+                        INSERT OR IGNORE INTO ledger_url_jurisdictions (url, jurisdiction_iso)
+                        VALUES (?, ?)
+                        """,
+                        (entry.url, iso),
+                    )
+                count += 1
+        return count
+
+    def query_catalog_urls(
+        self,
+        jurisdiction_iso: str | None = None,
+        min_year: int | None = None,
+        source_ids: Sequence[str] | None = None,
+    ) -> list[CatalogUrlEntry]:
+        """Lookup pre-indexed URLs by ISO code, optional minimum year, and optional source IDs."""
+        clauses: list[str] = []
+        params: list[object] = []
+
+        if jurisdiction_iso is not None:
+            clauses.append(
+                "EXISTS (SELECT 1 FROM ledger_url_jurisdictions j "
+                "WHERE j.url = c.url AND j.jurisdiction_iso = ?)"
+            )
+            params.append(jurisdiction_iso.upper())
+
+        if min_year is not None:
+            clauses.append("(c.detected_year IS NULL OR c.detected_year >= ?)")
+            params.append(min_year)
+
+        if source_ids:
+            placeholders = ",".join("?" for _ in source_ids)
+            clauses.append(f"c.source_id IN ({placeholders})")
+            params.extend(source_ids)
+
+        where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        rows = self._conn.execute(
+            f"""
+            SELECT c.url, c.source_id, c.primary_iso, c.detected_year, c.lastmod, c.content_type
+            FROM ledger_url_catalog c
+            {where_sql}
+            ORDER BY COALESCE(c.detected_year, 0) DESC, c.url ASC
+            """,
+            params,
+        ).fetchall()
+
+        results: list[CatalogUrlEntry] = []
+        for row in rows:
+            iso_rows = self._conn.execute(
+                "SELECT jurisdiction_iso FROM ledger_url_jurisdictions WHERE url = ? ORDER BY jurisdiction_iso ASC",
+                (row["url"],),
+            ).fetchall()
+            results.append(
+                CatalogUrlEntry(
+                    url=row["url"],
+                    source_id=row["source_id"],
+                    primary_iso=row["primary_iso"],
+                    jurisdictions=tuple(r["jurisdiction_iso"] for r in iso_rows),
+                    detected_year=row["detected_year"],
+                    lastmod=row["lastmod"],
+                    content_type=row["content_type"],
+                )
+            )
+        return results
+
+    def record_domain_recon(
+        self,
+        domain: str,
+        robots_status: int | None,
+        disallow_all_wildcard: bool,
+        crawl_delay_sec: float | None,
+        sitemaps: Sequence[str],
+        lastmod_ratio: float,
+        probed_at: str,
+    ) -> None:
+        with self._conn:
+            self._conn.execute(
+                """
+                INSERT INTO domain_recon (
+                    domain, robots_status, disallow_all_wildcard, crawl_delay_sec,
+                    sitemaps_json, lastmod_ratio, probed_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(domain) DO UPDATE SET
+                    robots_status = excluded.robots_status,
+                    disallow_all_wildcard = excluded.disallow_all_wildcard,
+                    crawl_delay_sec = excluded.crawl_delay_sec,
+                    sitemaps_json = excluded.sitemaps_json,
+                    lastmod_ratio = excluded.lastmod_ratio,
+                    probed_at = excluded.probed_at
+                """,
+                (
+                    normalize_host(domain),
+                    robots_status,
+                    int(disallow_all_wildcard),
+                    crawl_delay_sec,
+                    json.dumps(list(sitemaps)),
+                    lastmod_ratio,
+                    probed_at,
+                ),
+            )
+
+    def log_manual_inventory_item(self, item: ManualInventoryItem) -> None:
+        """Record a non-machine-readable site for Chromium or human inventory (UD-012)."""
+        with self._conn:
+            self._conn.execute(
+                """
+                INSERT INTO manual_inventory_queue (
+                    source_id, domain, target_url, reason_code, http_status,
+                    escalation_route, detail, logged_at, resolved
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(source_id, domain, reason_code) DO UPDATE SET
+                    target_url = excluded.target_url,
+                    http_status = excluded.http_status,
+                    escalation_route = excluded.escalation_route,
+                    detail = excluded.detail,
+                    logged_at = excluded.logged_at,
+                    resolved = excluded.resolved
+                """,
+                (
+                    item.source_id,
+                    normalize_host(item.domain),
+                    item.target_url,
+                    item.reason_code.value,
+                    item.http_status,
+                    item.escalation_route.value,
+                    item.detail,
+                    item.logged_at,
+                    int(item.resolved),
+                ),
+            )
+
+    def list_manual_inventory_queue(self, unresolved_only: bool = True) -> list[ManualInventoryItem]:
+        where_sql = "WHERE resolved = 0" if unresolved_only else ""
+        rows = self._conn.execute(
+            f"""
+            SELECT source_id, domain, target_url, reason_code, http_status,
+                   escalation_route, detail, logged_at, resolved
+            FROM manual_inventory_queue
+            {where_sql}
+            ORDER BY escalation_route ASC, source_id ASC, domain ASC
+            """
+        ).fetchall()
+        return [
+            ManualInventoryItem(
+                source_id=r["source_id"],
+                domain=r["domain"],
+                target_url=r["target_url"],
+                reason_code=NonReadableReason(r["reason_code"]),
+                http_status=r["http_status"],
+                escalation_route=EscalationRoute(r["escalation_route"]),
+                detail=r["detail"],
+                logged_at=r["logged_at"],
+                resolved=bool(r["resolved"]),
+            )
+            for r in rows
+        ]
+
     def _matching_sources_for_host(self, host: str) -> list[LedgerSource]:
-        """Match exact domain or parent domain suffix (e.g., global.wildeye.oxpeckers.org -> oxpeckers.org)."""
         if not host:
             return []
         parts = host.split(".")
@@ -218,6 +436,7 @@ class AuthorityLedgerStore:
                     lens=JurisdictionLens(row["jurisdiction_lens"]),
                     allowed_slot_classes=classes,
                     country_keyed=row["country_keyed"],
+                    url_path_filter_regex=row["url_path_filter_regex"],
                 )
             )
         return matched
@@ -243,7 +462,6 @@ class AuthorityLedgerStore:
                 failure_code=GateAFailureCode.UNRANKED_DOMAIN,
             )
 
-        # Evaluate candidate ledger entries sharing a domain (e.g., worldbank.org core vs. WGI)
         tier_ok_matches = [m for m in matches if m.tier.satisfies(minimum_tier)]
         if not tier_ok_matches:
             best = matches[0]

@@ -1,0 +1,377 @@
+"""Deterministic ISO 3166-1 / 3166-2 jurisdiction slug & vintage year extractor for URLs."""
+
+from __future__ import annotations
+
+import re
+import urllib.parse
+
+# Leading language/locale path prefixes stripped so '/fr/' or '/de/' never false-match country codes.
+_LOCALE_PREFIX_RE = re.compile(
+    r"^/(?:en|fr|es|ar|ru|de|pt|it|zh|ja|nl)(?:-[a-z]{2})?(?=/|$)",
+    re.IGNORECASE,
+)
+
+# Explicit ISO-3 country hub paths (e.g., https://www.imf.org/en/Countries/PAN or /country/MLT).
+_EXPLICIT_ISO3_PATH_RE = re.compile(r"/(?i:countries|country|economy)/([A-Z]{3})(?=/|$|\?)")
+
+# Four-digit vintage year (1990-2039) bounded by non-digits.
+_YEAR_RE = re.compile(r"(?<!\d)(199\d|20[0-3]\d)(?!\d)")
+
+# ISO 3166-1 alpha-3 -> ISO 3166-1 alpha-2 lookup for explicit ISO-3 URL templates.
+ISO3_TO_ISO2: dict[str, str] = {
+    "AFG": "AF", "ALB": "AL", "DZA": "DZ", "AND": "AD", "AGO": "AO", "ATG": "AG", "ARG": "AR",
+    "ARM": "AM", "ABW": "AW", "AUS": "AU", "AUT": "AT", "AZE": "AZ", "BHS": "BS", "BHR": "BH",
+    "BGD": "BD", "BRB": "BB", "BLR": "BY", "BEL": "BE", "BLZ": "BZ", "BEN": "BJ", "BMU": "BM",
+    "BTN": "BT", "BOL": "BO", "BIH": "BA", "BWA": "BW", "BRA": "BR", "VGB": "VG", "BRN": "BN",
+    "BGR": "BG", "BFA": "BF", "BDI": "BI", "CPV": "CV", "KHM": "KH", "CMR": "CM", "CAN": "CA",
+    "CYM": "KY", "CAF": "CF", "TCD": "TD", "CHL": "CL", "CHN": "CN", "COL": "CO", "COM": "KM",
+    "COG": "CG", "COD": "CD", "CRI": "CR", "CIV": "CI", "HRV": "HR", "CUB": "CU", "CUW": "CW",
+    "CYP": "CY", "CZE": "CZ", "DNK": "DK", "DJI": "DJ", "DMA": "DM", "DOM": "DO", "ECU": "EC",
+    "EGY": "EG", "SLV": "SV", "GNQ": "GQ", "ERI": "ER", "EST": "EE", "SWZ": "SZ", "ETH": "ET",
+    "FJI": "FJ", "FIN": "FI", "FRA": "FR", "GAB": "GA", "GMB": "GM", "GEO": "GE", "DEU": "DE",
+    "GHA": "GH", "GIB": "GI", "GRC": "GR", "GRD": "GD", "GTM": "GT", "GGY": "GG", "GIN": "GN",
+    "GNB": "GW", "GUY": "GY", "HTI": "HT", "HND": "HN", "HKG": "HK", "HUN": "HU", "ISL": "IS",
+    "IND": "IN", "IDN": "ID", "IRN": "IR", "IRQ": "IQ", "IRL": "IE", "IMN": "IM", "ISR": "IL",
+    "ITA": "IT", "JAM": "JM", "JPN": "JP", "JEY": "JE", "JOR": "JO", "KAZ": "KZ", "KEN": "KE",
+    "KIR": "KI", "PRK": "KP", "KOR": "KR", "XKX": "XK", "KWT": "KW", "KGZ": "KG", "LAO": "LA",
+    "LVA": "LV", "LBN": "LB", "LSO": "LS", "LBR": "LR", "LBY": "LY", "LIE": "LI", "LTU": "LT",
+    "LUX": "LU", "MAC": "MO", "MDG": "MG", "MWI": "MW", "MYS": "MY", "MDV": "MV", "MLI": "ML",
+    "MLT": "MT", "MHL": "MH", "MRT": "MR", "MUS": "MU", "MEX": "MX", "FSM": "FM", "MDA": "MD",
+    "MCO": "MC", "MNG": "MN", "MNE": "ME", "MAR": "MA", "MOZ": "MZ", "MMR": "MM", "NAM": "NA",
+    "NRU": "NR", "NPL": "NP", "NLD": "NL", "NZL": "NZ", "NIC": "NI", "NER": "NE", "NGA": "NG",
+    "MKD": "MK", "NOR": "NO", "OMN": "OM", "PAK": "PK", "PLW": "PW", "PSE": "PS", "PAN": "PA",
+    "PNG": "PG", "PRY": "PY", "PER": "PE", "PHL": "PH", "POL": "PL", "PRT": "PT", "QAT": "QA",
+    "ROU": "RO", "RUS": "RU", "RWA": "RW", "KNA": "KN", "LCA": "LC", "VCT": "VC", "WSM": "WS",
+    "SMR": "SM", "STP": "ST", "SAU": "SA", "SEN": "SN", "SRB": "RS", "SYC": "SC", "SLE": "SL",
+    "SGP": "SG", "SXM": "SX", "SVK": "SK", "SVN": "SI", "SLB": "SB", "SOM": "SO", "ZAF": "ZA",
+    "SSD": "SS", "ESP": "ES", "LKA": "LK", "SDN": "SD", "SUR": "SR", "SWE": "SE", "CHE": "CH",
+    "SYR": "SY", "TWN": "TW", "TJK": "TJ", "TZA": "TZ", "THA": "TH", "TLS": "TL", "TGO": "TG",
+    "TON": "TO", "TTO": "TT", "TUN": "TN", "TUR": "TR", "TKM": "TM", "TCA": "TC", "TUV": "TV",
+    "UGA": "UG", "UKR": "UA", "ARE": "AE", "GBR": "GB", "USA": "US", "URY": "UY", "UZB": "UZ",
+    "VUT": "VU", "VAT": "VA", "VEN": "VE", "VNM": "VN", "YEM": "YE", "ZMB": "ZM", "ZWE": "ZW",
+}
+
+# Hyphen-normalized country, territory, offshore center & FinCrime demonym/program slugs -> ISO code.
+# Longer slugs are matched first so 'democratic-republic-of-the-congo' wins over 'congo',
+# 'british-virgin-islands' wins over 'virgin-islands', and 'south-sudan' wins over 'sudan'.
+SLUG_TO_ISO: dict[str, str] = {
+    "afghanistan": "AF",
+    "albania": "AL",
+    "algeria": "DZ",
+    "andorra": "AD",
+    "angola": "AO",
+    "anguilla": "AI",
+    "antigua-and-barbuda": "AG",
+    "argentina": "AR",
+    "armenia": "AM",
+    "aruba": "AW",
+    "australia": "AU",
+    "austria": "AT",
+    "azerbaijan": "AZ",
+    "bahamas": "BS",
+    "the-bahamas": "BS",
+    "bahrain": "BH",
+    "bangladesh": "BD",
+    "barbados": "BB",
+    "belarus": "BY",
+    "belarusian": "BY",
+    "belgium": "BE",
+    "belize": "BZ",
+    "benin": "BJ",
+    "bermuda": "BM",
+    "bhutan": "BT",
+    "bolivia": "BO",
+    "bosnia-and-herzegovina": "BA",
+    "bosnia": "BA",
+    "botswana": "BW",
+    "brazil": "BR",
+    "british-virgin-islands": "VG",
+    "bvi": "VG",
+    "brunei": "BN",
+    "brunei-darussalam": "BN",
+    "bulgaria": "BG",
+    "burkina-faso": "BF",
+    "burundi": "BI",
+    "cabo-verde": "CV",
+    "cape-verde": "CV",
+    "cambodia": "KH",
+    "cameroon": "CM",
+    "canada": "CA",
+    "cayman-islands": "KY",
+    "cayman": "KY",
+    "central-african-republic": "CF",
+    "chad": "TD",
+    "chile": "CL",
+    "china": "CN",
+    "colombia": "CO",
+    "comoros": "KM",
+    "democratic-republic-of-the-congo": "CD",
+    "dr-congo": "CD",
+    "drc": "CD",
+    "republic-of-the-congo": "CG",
+    "congo": "CG",
+    "cook-islands": "CK",
+    "costa-rica": "CR",
+    "cote-divoire": "CI",
+    "cote-d-ivoire": "CI",
+    "ivory-coast": "CI",
+    "croatia": "HR",
+    "cuba": "CU",
+    "curacao": "CW",
+    "cyprus": "CY",
+    "czech-republic": "CZ",
+    "czechia": "CZ",
+    "denmark": "DK",
+    "djibouti": "DJ",
+    "dominica": "DM",
+    "dominican-republic": "DO",
+    "ecuador": "EC",
+    "egypt": "EG",
+    "el-salvador": "SV",
+    "equatorial-guinea": "GQ",
+    "eritrea": "ER",
+    "estonia": "EE",
+    "eswatini": "SZ",
+    "swaziland": "SZ",
+    "ethiopia": "ET",
+    "fiji": "FJ",
+    "finland": "FI",
+    "france": "FR",
+    "gabon": "GA",
+    "gambia": "GM",
+    "the-gambia": "GM",
+    "georgia": "GE",
+    "germany": "DE",
+    "ghana": "GH",
+    "gibraltar": "GI",
+    "greece": "GR",
+    "grenada": "GD",
+    "guatemala": "GT",
+    "guernsey": "GG",
+    "guinea-bissau": "GW",
+    "guinea": "GN",
+    "guyana": "GY",
+    "haiti": "HT",
+    "honduras": "HN",
+    "hong-kong": "HK",
+    "hungary": "HU",
+    "iceland": "IS",
+    "india": "IN",
+    "indonesia": "ID",
+    "iran": "IR",
+    "iranian": "IR",
+    "iraq": "IQ",
+    "ireland": "IE",
+    "isle-of-man": "IM",
+    "israel": "IL",
+    "italy": "IT",
+    "jamaica": "JM",
+    "japan": "JP",
+    "jersey": "JE",
+    "jordan": "JO",
+    "kazakhstan": "KZ",
+    "kenya": "KE",
+    "kiribati": "KI",
+    "north-korea": "KP",
+    "dprk": "KP",
+    "south-korea": "KR",
+    "republic-of-korea": "KR",
+    "kosovo": "XK",
+    "kuwait": "KW",
+    "kyrgyzstan": "KG",
+    "kyrgyz-republic": "KG",
+    "laos": "LA",
+    "lao-pdr": "LA",
+    "latvia": "LV",
+    "lebanon": "LB",
+    "lesotho": "LS",
+    "liberia": "LR",
+    "libya": "LY",
+    "liechtenstein": "LI",
+    "lithuania": "LT",
+    "luxembourg": "LU",
+    "macao": "MO",
+    "macau": "MO",
+    "madagascar": "MG",
+    "malawi": "MW",
+    "malaysia": "MY",
+    "maldives": "MV",
+    "mali": "ML",
+    "malta": "MT",
+    "marshall-islands": "MH",
+    "mauritania": "MR",
+    "mauritius": "MU",
+    "mexico": "MX",
+    "micronesia": "FM",
+    "moldova": "MD",
+    "monaco": "MC",
+    "mongolia": "MN",
+    "montenegro": "ME",
+    "morocco": "MA",
+    "mozambique": "MZ",
+    "myanmar": "MM",
+    "burma": "MM",
+    "namibia": "NA",
+    "nauru": "NR",
+    "nepal": "NP",
+    "netherlands": "NL",
+    "new-zealand": "NZ",
+    "nicaragua": "NI",
+    "niger": "NE",
+    "nigeria": "NG",
+    "north-macedonia": "MK",
+    "macedonia": "MK",
+    "norway": "NO",
+    "oman": "OM",
+    "pakistan": "PK",
+    "palau": "PW",
+    "palestine": "PS",
+    "panama": "PA",
+    "papua-new-guinea": "PG",
+    "paraguay": "PY",
+    "peru": "PE",
+    "philippines": "PH",
+    "poland": "PL",
+    "portugal": "PT",
+    "qatar": "QA",
+    "romania": "RO",
+    "russia": "RU",
+    "russian": "RU",
+    "russian-federation": "RU",
+    "rwanda": "RW",
+    "saint-kitts-and-nevis": "KN",
+    "st-kitts-and-nevis": "KN",
+    "saint-lucia": "LC",
+    "st-lucia": "LC",
+    "saint-vincent-and-the-grenadines": "VC",
+    "samoa": "WS",
+    "san-marino": "SM",
+    "sao-tome-and-principe": "ST",
+    "saudi-arabia": "SA",
+    "senegal": "SN",
+    "serbia": "RS",
+    "seychelles": "SC",
+    "sierra-leone": "SL",
+    "singapore": "SG",
+    "sint-maarten": "SX",
+    "slovakia": "SK",
+    "slovenia": "SI",
+    "solomon-islands": "SB",
+    "somalia": "SO",
+    "south-africa": "ZA",
+    "south-sudan": "SS",
+    "spain": "ES",
+    "sri-lanka": "LK",
+    "sudan": "SD",
+    "suriname": "SR",
+    "sweden": "SE",
+    "switzerland": "CH",
+    "swiss": "CH",
+    "syria": "SY",
+    "syrian": "SY",
+    "taiwan": "TW",
+    "tajikistan": "TJ",
+    "tanzania": "TZ",
+    "thailand": "TH",
+    "timor-leste": "TL",
+    "east-timor": "TL",
+    "togo": "TG",
+    "tonga": "TO",
+    "trinidad-and-tobago": "TT",
+    "tunisia": "TN",
+    "turkey": "TR",
+    "turkiye": "TR",
+    "turkmenistan": "TM",
+    "turks-and-caicos": "TC",
+    "turks-and-caicos-islands": "TC",
+    "tuvalu": "TV",
+    "uganda": "UG",
+    "ukraine": "UA",
+    "united-arab-emirates": "AE",
+    "uae": "AE",
+    "dubai": "AE-DU",
+    "difc": "AE-DU",
+    "united-kingdom": "GB",
+    "great-britain": "GB",
+    "united-states": "US",
+    "delaware": "US-DE",
+    "uruguay": "UY",
+    "uzbekistan": "UZ",
+    "vanuatu": "VU",
+    "vatican": "VA",
+    "holy-see": "VA",
+    "venezuela": "VE",
+    "vietnam": "VN",
+    "viet-nam": "VN",
+    "yemen": "YE",
+    "zambia": "ZM",
+    "zimbabwe": "ZW",
+}
+
+_SORTED_SLUGS = sorted(SLUG_TO_ISO.keys(), key=len, reverse=True)
+_SLUG_REGEX = re.compile(
+    r"(?<![a-z0-9])(" + "|".join(re.escape(s) for s in _SORTED_SLUGS) + r")(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
+
+def extract_jurisdictions_from_url(url: str) -> tuple[str, ...]:
+    """
+    Deterministically extract ordered unique ISO 3166-1 / 3166-2 codes from a URL path.
+
+    Inspects only the URL path (never the domain) and strips leading locale segments
+    (e.g. `/en/`, `/fr/`) to avoid false positives.
+    """
+    raw_path = urllib.parse.unquote(urllib.parse.urlsplit(url).path or "")
+    if not raw_path or raw_path == "/":
+        return ()
+
+    cleaned_path = _LOCALE_PREFIX_RE.sub("", raw_path)
+    found: list[str] = []
+
+    # 1. Explicit uppercase ISO-3 country hubs (e.g., /en/Countries/PAN)
+    for m in _EXPLICIT_ISO3_PATH_RE.finditer(cleaned_path):
+        iso2 = ISO3_TO_ISO2.get(m.group(1).upper())
+        if iso2 and iso2 not in found:
+            found.append(iso2)
+
+    # 2. Normalize underscores to hyphens and match full country/offshore slugs
+    normalized = cleaned_path.lower().replace("_", "-")
+    for m in _SLUG_REGEX.finditer(normalized):
+        iso = SLUG_TO_ISO[m.group(1).lower()]
+        # If a specific ISO 3166-2 subdivision matched (e.g. AE-DU), keep it alongside or first
+        if iso not in found:
+            found.append(iso)
+
+    return tuple(found)
+
+
+def extract_vintage_year(url: str, lastmod: str | None = None) -> int | None:
+    """
+    Extract 4-digit publication/vintage year from the URL path first (preferring the last
+    report year token in the slug, or the URL date folder), falling back to `lastmod`.
+    """
+    path = urllib.parse.urlsplit(url).path or ""
+    url_years = [int(y) for y in _YEAR_RE.findall(path)]
+    if url_years:
+        # Prefer the most specific (latest/rightmost) year in the slug, e.g., '/2020/.../2023-cpi'
+        return url_years[-1]
+
+    if lastmod:
+        lm_match = _YEAR_RE.search(lastmod)
+        if lm_match:
+            return int(lm_match.group(1))
+
+    return None
+
+
+def infer_content_type(url: str) -> str:
+    """Classify asset format from URL path extension."""
+    path_low = (urllib.parse.urlsplit(url).path or "").lower()
+    if path_low.endswith(".pdf"):
+        return "PDF"
+    if path_low.endswith((".csv", ".xlsx", ".xls")):
+        return "TABULAR"
+    if path_low.endswith(".xml"):
+        return "XML"
+    return "HTML"

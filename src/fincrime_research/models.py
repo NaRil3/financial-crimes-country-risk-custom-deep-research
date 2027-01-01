@@ -1,4 +1,4 @@
-"""Core Audit Spine and Authority Ledger domain primitives."""
+"""Core Audit Spine, Authority Ledger, and Harvester Escalation domain primitives."""
 
 from __future__ import annotations
 
@@ -72,6 +72,27 @@ class GateAFailureCode(str, Enum):
     SLOT_CLASS_DISALLOWED = "CLASS_MISMATCH"
 
 
+class NonReadableReason(str, Enum):
+    """Deterministic classification when single-pass machine harvesting fails (UD-012)."""
+
+    ROBOTS_DISALLOWED = "ROBOTS_DISALLOWED"
+    HTTP_403_OR_WAF = "HTTP_403_OR_WAF"
+    HTTP_ERROR = "HTTP_ERROR"
+    SPA_NON_XML_RESPONSE = "SPA_NON_XML_RESPONSE"
+    SPA_SHELL_ONLY_SITEMAP = "SPA_SHELL_ONLY_SITEMAP"
+    NO_MACHINE_SITEMAP = "NO_MACHINE_SITEMAP"
+    XML_PARSE_ERROR = "XML_PARSE_ERROR"
+    TRANSPORT_OR_TLS_ERROR = "TRANSPORT_OR_TLS_ERROR"
+
+
+class EscalationRoute(str, Enum):
+    """Next-step inventory channel for non-machine-readable domains (UD-012, LD-008)."""
+
+    CHROMIUM_HEADLESS = "CHROMIUM_HEADLESS"
+    CHROMIUM_OR_HUMAN = "CHROMIUM_OR_HUMAN"
+    HUMAN_INVENTORY = "HUMAN_INVENTORY"
+
+
 @dataclass(frozen=True)
 class LedgerSource:
     """Human-vetted entry in the Universal Authority Ledger."""
@@ -85,6 +106,7 @@ class LedgerSource:
     lens: JurisdictionLens
     allowed_slot_classes: frozenset[SlotClass]
     country_keyed: str = "ISO_DIRECT"
+    url_path_filter_regex: str | None = None
 
 
 @dataclass(frozen=True)
@@ -97,3 +119,31 @@ class GateAVerdict:
     tier: AuthorityTier | None = None
     lens: JurisdictionLens | None = None
     failure_code: GateAFailureCode | None = None
+
+
+@dataclass(frozen=True)
+class CatalogUrlEntry:
+    """Machine-harvested URL indexed in `ledger_url_catalog`."""
+
+    url: str
+    source_id: str
+    primary_iso: str | None
+    jurisdictions: tuple[str, ...]
+    detected_year: int | None
+    lastmod: str | None
+    content_type: str = "HTML"
+
+
+@dataclass(frozen=True)
+class ManualInventoryItem:
+    """Escalation queue entry for non-machine-readable sites (UD-012)."""
+
+    source_id: str
+    domain: str
+    target_url: str
+    reason_code: NonReadableReason
+    escalation_route: EscalationRoute
+    detail: str
+    logged_at: str
+    http_status: int | None = None
+    resolved: bool = False

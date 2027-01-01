@@ -173,6 +173,7 @@ LEDGER_SOURCES_V03: tuple[LedgerSource, ...] = (
         allowed_slot_classes=frozenset(
             {SlotClass.SANCTIONS_DESIGNATION, SlotClass.INCIDENT_ENFORCEMENT}
         ),
+        url_path_filter_regex=r"(?i)/(?:financial-sanctions|ofsi)",
     ),
     LedgerSource(
         source_id="US-INCSR",

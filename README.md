@@ -31,13 +31,15 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── DECISIONS.md                    # Segregated User Mandates (UD-xxx) vs. LLM Proposals (LD-xxx)
 │   ├── PLAN.md                         # Ordered milestone roadmap tagged [USER] vs. [LLM-DERIVED]
 │   ├── architecture.md                 # End-to-end pipeline, data primitives & 4-gate validator spec
-│   └── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
+│   ├── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
+│   └── inventory_escalation_queue.md   # Non-machine-readable sites queued for Chromium/human inventory
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
-│   └── ledger/                         # SQLite Authority Ledger v0.3 store & Gate A validator
-├── tests/                              # Deterministic pytest unit suite
+│   └── ledger/                         # SQLite Ledger v0.3, Gate A validator, ISO matcher & Harvester
+├── tests/                              # Deterministic pytest unit suite (15 tests)
 ├── scripts/
+│   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger
 │   └── recon_sitemaps.py               # Pre-flight robots.txt & recursive XML sitemap reconnaissance
 └── README.md
 ```
