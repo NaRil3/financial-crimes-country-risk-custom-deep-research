@@ -637,16 +637,14 @@ class IndicesVaultStore:
             clauses.append(f"o.indicator_id IN ({ph})")
             params.extend(indicator_ids)
 
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT o.*, d.scale_min, d.scale_max
             FROM index_observations o
             JOIN index_definitions d ON d.index_id = o.index_id
             WHERE {' AND '.join(clauses)}
             ORDER BY o.index_id ASC, o.indicator_category ASC, o.indicator_id ASC
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static '?' clauses only; values bound via params
+        rows = self._conn.execute(sql, params).fetchall()
         return [self._row_to_record(r) for r in rows]
 
     def get_indicator_trajectory(

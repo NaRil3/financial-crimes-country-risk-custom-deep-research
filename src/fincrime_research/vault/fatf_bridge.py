@@ -405,8 +405,7 @@ class FatfVaultClient:
             order_sql = "ORDER BY c.publication_date DESC, c.page_start ASC, c.chunk_id ASC"
 
         params.append(max_primary_chunks)
-        primary_rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT c.*
             FROM chunks c
             {join_sql}
@@ -417,9 +416,8 @@ class FatfVaultClient:
               {extra_sql}
             {order_sql}
             LIMIT ?
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static SQL clauses only; values bound via params
+        primary_rows = self._conn.execute(sql, params).fetchall()
 
         stitched: list[FatfChunkEvidence] = []
         seen_ids: set[str] = set()

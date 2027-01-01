@@ -147,7 +147,8 @@ class SectionDeliverableCompiler:
         dossier: CountryPreflightDossier,
         evidence_out: dict[str, EvidenceLedgerRow],
     ) -> SectionMatrixRow:
-        assert slot.fatf_metric is not None
+        if slot.fatf_metric is None:
+            raise ValueError(f"Slot {slot.slot_id!r} missing required fatf_metric.")
         if self.fatf_vault is None or dossier.iso3 is None:
             return SectionMatrixRow(
                 slot_id=slot.slot_id,
@@ -233,7 +234,8 @@ class SectionDeliverableCompiler:
         min_pub_date: str | None,
         evidence_out: dict[str, EvidenceLedgerRow],
     ) -> SectionMatrixRow:
-        assert slot.index_id is not None and slot.indicator_id is not None
+        if slot.index_id is None or slot.indicator_id is None:
+            raise ValueError(f"Slot {slot.slot_id!r} missing required index_id/indicator_id.")
         min_yr = int(min_pub_date[:4]) if min_pub_date and min_pub_date[:4].isdigit() else None
 
         matches = [

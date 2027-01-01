@@ -83,16 +83,14 @@ def main() -> None:
             where_sql = f"WHERE jurisdiction_iso IN ({ph})"
             params.extend(iso_filter)
 
-        rows = store._conn.execute(
-            f"""
+        sql = f"""
             SELECT authority_id, jurisdiction_iso, role, agency_name, domain, vouched_by_source_id
             FROM country_authorities
             {where_sql}
             ORDER BY jurisdiction_iso ASC, role ASC
             LIMIT ?
-            """,
-            [*params, args.limit],
-        ).fetchall()
+            """  # nosec B608 - only '?' placeholders interpolated; values bound via params
+        rows = store._conn.execute(sql, [*params, args.limit]).fetchall()
 
         harvester = SitemapHarvester(store, max_child_sitemaps=5)
         print(f"{'AUTH_ID':<14} | {'ISO':<4} | {'DOMAIN':<28} | {'INDEXED':<7} | RESULT")

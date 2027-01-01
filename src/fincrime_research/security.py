@@ -213,7 +213,7 @@ def safe_xml_fromstring(
     if _UNSAFE_XML_DECL_RE.search(text):
         raise ET.ParseError("Unsafe XML rejected: DOCTYPE and ENTITY declarations are forbidden.")
 
-    return ET.fromstring(text)
+    return ET.fromstring(text)  # nosec B314 - DOCTYPE and ENTITY declarations rejected above
 
 
 def normalize_ooxml_member_path(target: str, *, default_prefix: str = "xl/") -> str:

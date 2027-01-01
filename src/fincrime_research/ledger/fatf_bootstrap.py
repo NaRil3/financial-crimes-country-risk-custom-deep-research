@@ -123,8 +123,7 @@ def bootstrap_authorities_from_fatf_vault(
             if active_year is not None:
                 params.append(active_year)
 
-            chunk_rows = vault._conn.execute(
-                f"""
+            sql = f"""
                 SELECT chunk_id, raw_body
                 FROM chunks
                 WHERE jurisdiction_iso = ?
@@ -132,9 +131,8 @@ def bootstrap_authorities_from_fatf_vault(
                   AND is_superseded = 0
                   {year_clause}
                 ORDER BY publication_date DESC, page_start ASC
-                """,
-                params,
-            ).fetchall()
+                """  # nosec B608 - static year_clause only; values bound via params
+            chunk_rows = vault._conn.execute(sql, params).fetchall()
 
             matched_domain: tuple[str, str, str] | None = None
             for ch in chunk_rows:

@@ -297,15 +297,13 @@ class AuthorityLedgerStore:
             params.extend(source_ids)
 
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT c.url, c.source_id, c.primary_iso, c.detected_year, c.lastmod, c.content_type
             FROM ledger_url_catalog c
             {where_sql}
             ORDER BY COALESCE(c.detected_year, 0) DESC, c.url ASC
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static clauses/'?' placeholders only; values bound via params
+        rows = self._conn.execute(sql, params).fetchall()
 
         results: list[CatalogUrlEntry] = []
         for row in rows:
@@ -394,15 +392,14 @@ class AuthorityLedgerStore:
 
     def list_manual_inventory_queue(self, unresolved_only: bool = True) -> list[ManualInventoryItem]:
         where_sql = "WHERE resolved = 0" if unresolved_only else ""
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT source_id, domain, target_url, reason_code, http_status,
                    escalation_route, detail, logged_at, resolved
             FROM manual_inventory_queue
             {where_sql}
             ORDER BY escalation_route ASC, source_id ASC, domain ASC
-            """
-        ).fetchall()
+            """  # nosec B608 - static boolean clause only
+        rows = self._conn.execute(sql).fetchall()
         return [
             ManualInventoryItem(
                 source_id=r["source_id"],
@@ -424,16 +421,14 @@ class AuthorityLedgerStore:
         parts = host.split(".")
         candidates = [".".join(parts[i:]) for i in range(len(parts) - 1)]
         placeholders = ",".join("?" for _ in candidates)
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT DISTINCT s.*
             FROM source_domains sd
             JOIN sources s ON s.source_id = sd.source_id
             WHERE sd.domain IN ({placeholders})
             ORDER BY LENGTH(sd.domain) DESC, s.tier ASC
-            """,
-            candidates,
-        ).fetchall()
+            """  # nosec B608 - '?' placeholders only; candidates bound via params
+        rows = self._conn.execute(sql, candidates).fetchall()
         matched: list[LedgerSource] = []
         seen: set[str] = set()
         for row in rows:
@@ -599,16 +594,14 @@ class AuthorityLedgerStore:
         if role is not None:
             clauses.append("role = ?")
             params.append(role.value)
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT authority_id, jurisdiction_iso, role, agency_name, domain,
                    homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
             FROM country_authorities
             WHERE {' AND '.join(clauses)}
             ORDER BY role ASC, authority_id ASC
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static '?' clauses only; values bound via params
+        rows = self._conn.execute(sql, params).fetchall()
         return [
             CountryAuthorityRecord(
                 authority_id=r["authority_id"],
@@ -635,16 +628,14 @@ class AuthorityLedgerStore:
         parts = host.split(".")
         candidates = [".".join(parts[i:]) for i in range(len(parts) - 1)]
         placeholders = ",".join("?" for _ in candidates)
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT authority_id, jurisdiction_iso, role, agency_name, domain,
                    homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
             FROM country_authorities
             WHERE jurisdiction_iso = ? AND domain IN ({placeholders})
             ORDER BY LENGTH(domain) DESC, tier ASC
-            """,
-            [jurisdiction_iso, *candidates],
-        ).fetchall()
+            """  # nosec B608 - '?' placeholders only; values bound via params
+        rows = self._conn.execute(sql, [jurisdiction_iso, *candidates]).fetchall()
         return [
             CountryAuthorityRecord(
                 authority_id=r["authority_id"],

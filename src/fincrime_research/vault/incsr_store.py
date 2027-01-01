@@ -315,16 +315,14 @@ class IncsrVintageStore:
             clauses.append("incsr_chapters_fts MATCH ?")
             params.append(fts_query)
 
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT c.*
             FROM incsr_chapters c
             {join_sql}
             WHERE {' AND '.join(clauses)}
             ORDER BY c.volume ASC, c.vintage_year DESC
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static '?' clauses only; values bound via params
+        rows = self._conn.execute(sql, params).fetchall()
         return [self._row_to_record(r) for r in rows]
 
     def get_country_vintage_history(

@@ -231,17 +231,15 @@ class LiveEvidenceStore:
         order_sql = "ORDER BY bm25(live_slices_fts) ASC" if fts_query else "ORDER BY s.md_line_start ASC"
         params.append(limit)
 
-        rows = self._conn.execute(
-            f"""
+        sql = f"""
             SELECT s.*
             FROM live_slices s
             {join_sql}
             {where_sql}
             {order_sql}
             LIMIT ?
-            """,
-            params,
-        ).fetchall()
+            """  # nosec B608 - static SQL clauses only; user inputs bound via params
+        rows = self._conn.execute(sql, params).fetchall()
         return [
             LiveEvidenceSlice(
                 slice_id=r["slice_id"],

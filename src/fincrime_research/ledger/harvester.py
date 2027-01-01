@@ -311,7 +311,8 @@ class SitemapHarvester:
                 continue
             return base, res
 
-        assert first_404 is not None
+        if first_404 is None:
+            raise RuntimeError(f"No robots.txt candidates evaluated for domain {domain!r}.")
         return first_404
 
     def _unroll_sitemap_tree(
