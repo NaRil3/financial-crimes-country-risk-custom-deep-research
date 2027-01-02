@@ -49,11 +49,12 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── ingestion/                      # Crawlberg/Kreuzberg, OnDemandLeadFetcher, US-Nexus, UN/EU/UK/WB feeds & FSMs
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex, OECD WGB, IMF & Seeders
 │   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
-│   ├── validation/                     # 4-Gate Validator (Gates A–D), Unified Dossier Rollup, AuditSpineStore & Compiler
+│   ├── validation/                     # 4-Gate Validator, Dossier Rollup, AuditSpineStore, JSON Audit Bundles & Risk Diffs
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/Basel/TJN) & INCSR
-├── tests/                              # Deterministic pytest unit & security suite (66 tests)
+├── tests/                              # Deterministic pytest unit & security suite (69 tests)
 ├── scripts/
-│   ├── run_section_research.py         # End-to-end section & unified 10-section dossier runner (<country_iso> <section|FINCEN_PRIORITIES|ALL>)
+│   ├── run_section_research.py         # End-to-end section & unified 10-section dossier runner (--audit-db / --out-json)
+│   ├── diff_country_dossiers.py        # Run-to-run Country Dossier Risk Delta Matrix & JSON Audit Bundle exporter CLI
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
 │   ├── ingest_indices_vault.py         # Multi-vintage GI-TOC, TI CPI, World Bank WGI, Basel AML & TJN SQLite ingester
 │   ├── resolve_m15_inventories.py      # FATF Plenary Grey/Black list, CC0 IOSCO regulator, RSS feed & queue resolver
@@ -79,7 +80,7 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`66 tests`):
+Run the portable unit and security hardening test suite (`69 tests`):
 
 ```bash
 python3 -m pytest
@@ -91,7 +92,8 @@ List or run the clean-room **10-Section FinCEN AML/CFT National Priorities** tax
 python3 scripts/run_section_research.py --list-sections
 python3 scripts/run_section_research.py PA fincen_corruption 2023-01-01
 python3 scripts/run_section_research.py MX FINCEN_PRIORITIES 2023-01-01 --fetch-live-leads
-python3 scripts/run_section_research.py MT ALL 2024-01-01 --llm-mode extract-and-judge
+python3 scripts/run_section_research.py MT ALL 2024-01-01 --llm-mode extract-and-judge --audit-db audit_spine.db --out-json mt_dossier.json
+python3 scripts/diff_country_dossiers.py --audit-db audit_spine.db --jurisdiction MT
 ```
 
 Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across all 24 Universal Authority Ledger v0.3 domains:

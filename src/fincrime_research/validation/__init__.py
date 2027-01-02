@@ -1,5 +1,18 @@
 """4-Gate Validation Engine and Interlocked Markdown Table Compiler (`UD-001`, `UD-002`, Milestone M5)."""
 
+from fincrime_research.validation.audit_bundle import (
+    AUDIT_BUNDLE_SCHEMA_VERSION,
+    AuditBundleSnapshot,
+    audit_bundle_from_dict,
+    build_audit_bundle_from_dossier,
+    build_audit_bundle_from_section,
+    build_audit_bundle_from_spine,
+    compute_bundle_payload_sha256,
+    export_audit_bundle_json,
+    load_audit_bundle_json,
+    parse_evidence_ids_display,
+    verify_audit_bundle_dict,
+)
 from fincrime_research.validation.audit_spine import (
     AuditRunRecord,
     AuditSpineStore,
@@ -18,6 +31,17 @@ from fincrime_research.validation.compiler import (
     are_claims_contradictory,
     compile_country_dossier,
 )
+from fincrime_research.validation.dossier_diff import (
+    DossierDiffDeliverable,
+    EvidenceAnchorDeltaRow,
+    RiskDirection,
+    SectionDeltaSummaryRow,
+    SlotChangeKind,
+    SlotRiskDeltaRow,
+    diff_audit_bundles,
+    diff_audit_spine_runs,
+    diff_latest_jurisdiction_runs,
+)
 from fincrime_research.validation.gates import (
     EXPLICIT_ABSENCE_RE,
     CandidateClaim,
@@ -32,12 +56,16 @@ from fincrime_research.validation.gates import (
 )
 
 __all__ = [
+    "AUDIT_BUNDLE_SCHEMA_VERSION",
+    "AuditBundleSnapshot",
     "AuditRunRecord",
     "AuditSpineStore",
     "CandidateClaim",
+    "DossierDiffDeliverable",
     "DossierProvenanceEdge",
     "DossierRejectionAuditRow",
     "EXPLICIT_ABSENCE_RE",
+    "EvidenceAnchorDeltaRow",
     "EvidenceLedgerRow",
     "FourGateValidationResult",
     "FourGateValidator",
@@ -48,12 +76,28 @@ __all__ = [
     "RejectionAuditRow",
     "ResolvedCountryDossierDeliverable",
     "ResolvedSectionDeliverable",
+    "RiskDirection",
     "RuleBasedEntailmentGuard",
     "SectionDeliverableCompiler",
+    "SectionDeltaSummaryRow",
     "SectionMatrixRow",
     "SectionRollupRow",
+    "SlotChangeKind",
+    "SlotRiskDeltaRow",
     "ValidationFailureCode",
     "are_claims_contradictory",
+    "audit_bundle_from_dict",
+    "build_audit_bundle_from_dossier",
+    "build_audit_bundle_from_section",
+    "build_audit_bundle_from_spine",
     "compile_country_dossier",
+    "compute_bundle_payload_sha256",
+    "diff_audit_bundles",
+    "diff_audit_spine_runs",
+    "diff_latest_jurisdiction_runs",
+    "export_audit_bundle_json",
+    "load_audit_bundle_json",
     "normalize_whitespace",
+    "parse_evidence_ids_display",
+    "verify_audit_bundle_dict",
 ]

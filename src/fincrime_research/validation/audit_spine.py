@@ -22,8 +22,10 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+from typing import TYPE_CHECKING, Mapping
 import uuid
 
+from fincrime_research.ledger.iso_matcher import resolve_country_label_to_iso
 from fincrime_research.models import InferenceNode, LlmExecutionMode, ProvenanceRelation, SlotVerdict
 from fincrime_research.validation.compiler import (
     DossierProvenanceEdge,
@@ -33,6 +35,10 @@ from fincrime_research.validation.compiler import (
     ResolvedSectionDeliverable,
     compile_country_dossier,
 )
+
+if TYPE_CHECKING:
+    from fincrime_research.specs.subject_map import SubjectMapSpec
+    from fincrime_research.validation.audit_bundle import AuditBundleSnapshot
 
 _AUDIT_SPINE_SCHEMA_SQL = """
 PRAGMA foreign_keys = ON;
@@ -360,7 +366,7 @@ class AuditSpineStore:
 
     def list_runs(self, limit: int = 20) -> list[AuditRunRecord]:
         rows = self._conn.execute(
-            "SELECT * FROM audit_runs ORDER BY created_at DESC, run_id DESC LIMIT ?",
+            "SELECT * FROM audit_runs ORDER BY created_at DESC, rowid DESC LIMIT ?",
             (limit,),
         ).fetchall()
         return [
@@ -467,3 +473,70 @@ class AuditSpineStore:
             )
             for r in rows
         ]
+
+    def list_runs_for_jurisdiction(
+        self,
+        jurisdiction_query: str,
+        limit: int = 20,
+    ) -> list[AuditRunRecord]:
+        """
+        Return persisted `AuditRunRecord` entries matching `jurisdiction_query`
+        (accepts full label `'Panama (PA)'`, ISO-2 `'PA'`, ISO-3 `'PAN'`, or country name `'Panama'`),
+        newest run first (`created_at DESC, rowid DESC`).
+        """
+        q_clean = jurisdiction_query.strip()
+        if not q_clean:
+            return []
+        resolved_iso = resolve_country_label_to_iso(q_clean) or q_clean.upper()
+        iso_suffix = f"({resolved_iso.upper()})"
+        q_low = q_clean.lower()
+
+        rows = self._conn.execute(
+            "SELECT * FROM audit_runs ORDER BY created_at DESC, rowid DESC"
+        ).fetchall()
+        matched: list[AuditRunRecord] = []
+        for r in rows:
+            lbl = str(r["jurisdiction_label"])
+            if (
+                lbl.lower() == q_low
+                or lbl.upper().endswith(iso_suffix)
+                or lbl.upper() == resolved_iso.upper()
+            ):
+                matched.append(
+                    AuditRunRecord(
+                        run_id=r["run_id"],
+                        created_at=r["created_at"],
+                        jurisdiction_label=lbl,
+                        dossier_title=r["dossier_title"],
+                        min_pub_date=r["min_pub_date"],
+                        llm_mode=r["llm_mode"],
+                        section_count=int(r["section_count"]),
+                        active_slot_count=int(r["active_slot_count"]),
+                        unique_evidence_count=int(r["unique_evidence_count"]),
+                        deliverable_sha256=r["deliverable_sha256"],
+                    )
+                )
+                if len(matched) >= limit:
+                    break
+        return matched
+
+    def export_run_bundle(
+        self,
+        run_id: str,
+        *,
+        output_path: Path | str | None = None,
+        specs_by_id: Mapping[str, SubjectMapSpec] | None = None,
+    ) -> AuditBundleSnapshot:
+        """
+        Reconstruct a portable `SHA-256`-attested `AuditBundleSnapshot` for `run_id`
+        and optionally write it as UTF-8 JSON to `output_path`.
+        """
+        from fincrime_research.validation.audit_bundle import (
+            build_audit_bundle_from_spine,
+            export_audit_bundle_json,
+        )
+
+        bundle = build_audit_bundle_from_spine(self, run_id, specs_by_id=specs_by_id)
+        if output_path is not None:
+            export_audit_bundle_json(bundle, output_path)
+        return bundle

@@ -41,7 +41,13 @@ from fincrime_research.specs import (
     load_taxonomy_specs,
     resolve_section_spec_path,
 )
-from fincrime_research.validation import AuditSpineStore, compile_country_dossier
+from fincrime_research.validation import (
+    AuditSpineStore,
+    build_audit_bundle_from_dossier,
+    build_audit_bundle_from_section,
+    compile_country_dossier,
+    export_audit_bundle_json,
+)
 from fincrime_research.vault import (
     FatfVaultClient,
     IncsrVintageStore,
@@ -185,6 +191,11 @@ def main() -> None:
         help="Optional SQLite Audit Spine path to persist immutable run, claim, rejection & provenance records",
     )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
+    parser.add_argument(
+        "--out-json",
+        default="",
+        help="Optional output path for portable SHA-256-attested JSON Audit Bundle",
+    )
     args = parser.parse_args()
     specs_dir = REPO_ROOT / "config" / "specs"
 
@@ -289,6 +300,7 @@ def main() -> None:
                 specs=specs,
                 min_pub_date=args.min_pub_date or None,
             )
+            run_rec = None
             if len(deliverables) > 1 and not args.no_rollup:
                 dossier_deliv = compile_country_dossier(
                     deliverables,
@@ -296,29 +308,55 @@ def main() -> None:
                 )
                 md = dossier_deliv.to_markdown()
                 if audit_store is not None:
-                    audit_store.record_dossier_run(
+                    run_rec = audit_store.record_dossier_run(
                         dossier_deliv,
                         llm_mode=args.llm_mode,
                         markdown_override=md,
                     )
+                if args.out_json:
+                    bundle = build_audit_bundle_from_dossier(
+                        dossier_deliv,
+                        run_record=run_rec,
+                        llm_mode=args.llm_mode,
+                        markdown_override=md,
+                    )
+                    export_audit_bundle_json(bundle, args.out_json)
             else:
                 md = "\n\n---\n\n".join(d.to_markdown() for d in deliverables)
-                if audit_store is not None:
-                    if len(deliverables) == 1:
-                        audit_store.record_section_run(
+                if len(deliverables) == 1:
+                    if audit_store is not None:
+                        run_rec = audit_store.record_section_run(
                             deliverables[0],
                             min_pub_date=args.min_pub_date or None,
                             llm_mode=args.llm_mode,
                         )
-                    else:
-                        audit_store.record_dossier_run(
-                            compile_country_dossier(
-                                deliverables,
-                                min_pub_date=args.min_pub_date or None,
-                            ),
+                    if args.out_json:
+                        bundle = build_audit_bundle_from_section(
+                            deliverables[0],
+                            min_pub_date=args.min_pub_date or None,
+                            run_record=run_rec,
+                            llm_mode=args.llm_mode,
+                        )
+                        export_audit_bundle_json(bundle, args.out_json)
+                else:
+                    unrolled_dossier = compile_country_dossier(
+                        deliverables,
+                        min_pub_date=args.min_pub_date or None,
+                    )
+                    if audit_store is not None:
+                        run_rec = audit_store.record_dossier_run(
+                            unrolled_dossier,
                             llm_mode=args.llm_mode,
                             markdown_override=md,
                         )
+                    if args.out_json:
+                        bundle = build_audit_bundle_from_dossier(
+                            unrolled_dossier,
+                            run_record=run_rec,
+                            llm_mode=args.llm_mode,
+                            markdown_override=md,
+                        )
+                        export_audit_bundle_json(bundle, args.out_json)
             if args.out:
                 out_p = Path(args.out)
                 out_p.parent.mkdir(parents=True, exist_ok=True)
