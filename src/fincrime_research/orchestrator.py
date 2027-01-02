@@ -34,8 +34,10 @@ from fincrime_research.specs.subject_map import (
     SubjectSlotSpec,
 )
 from fincrime_research.validation.compiler import (
+    ResolvedCountryDossierDeliverable,
     ResolvedSectionDeliverable,
     SectionDeliverableCompiler,
+    compile_country_dossier,
 )
 from fincrime_research.validation.gates import (
     EXPLICIT_ABSENCE_RE,
@@ -52,7 +54,9 @@ from fincrime_research.vault import (
     PreflightTruthResolver,
 )
 
-_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+_SENTENCE_SPLIT_RE = re.compile(
+    r"(?<!\bNo\.)(?<!\bVol\.)(?<!\bArt\.)(?<!\bSec\.)(?<!\bFig\.)(?<!\bvs\.)(?<=[.!?])\s+|\n+"
+)
 
 
 @dataclass(frozen=True)
@@ -407,11 +411,17 @@ class SectionResearchOrchestrator:
                             key=lambda x: (_hit_count(x), x.pub_date or ""),
                             reverse=True,
                         )
-                        if _hit_count(s) > 0
+                        if s.slot_hint == slot.slot_id or _hit_count(s) > 0
                     ]
                 else:
-                    # Stable descending sort by trigger-hit count (preserves insertion order on ties)
-                    slices = sorted(slices, key=_hit_count, reverse=True)
+                    # Require at least one trigger-pattern hit on unhinted live slices so
+                    # unrelated cached snapshots (e.g. sanctions counts on an R.24 BO slot)
+                    # never preempt thematic Tier-0 FATF chunks.
+                    slices = [
+                        s
+                        for s in sorted(slices, key=_hit_count, reverse=True)
+                        if s.slot_hint == slot.slot_id or _hit_count(s) > 0
+                    ]
 
             target_isos_tuple = tuple(
                 dict.fromkeys([dossier.canonical_iso2.upper(), dossier.parent_iso2.upper()])
@@ -430,7 +440,9 @@ class SectionResearchOrchestrator:
                         raw_body=sl.raw_body,
                         source_url=sl.source_url,
                         pre_verified_source_id=sl.source_id,
-                        post_cutoff_verified=(sl.source_id == "OECD-WGB"),
+                        post_cutoff_verified=(
+                            sl.source_id in {"OECD-WGB", "IMF-FSAP-BCP", "IMF-A4"}
+                        ),
                         target_jurisdiction_isos=target_isos_tuple,
                         is_multi_jurisdiction_window=is_multi,
                     )
@@ -628,6 +640,29 @@ class SectionResearchOrchestrator:
         return tuple(
             self._run_section_with_dossier(dossier, spec, min_pub_date=min_pub_date)
             for spec in specs
+        )
+
+    def run_country_dossier(
+        self,
+        jurisdiction_code: str,
+        specs: Sequence[SubjectMapSpec],
+        min_pub_date: str | None = None,
+        dossier_title: str | None = None,
+    ) -> ResolvedCountryDossierDeliverable:
+        """
+        Execute multiple Subject Map sections and compile a unified Country Risk Dossier
+        with `Table 0: Executive Country Risk Rollup Matrix` and deduplicated master
+        `Table B`, `Table C`, and `Table D` ledgers (`UD-026`, Milestone M12).
+        """
+        deliverables = self.run_sections(
+            jurisdiction_code,
+            specs=specs,
+            min_pub_date=min_pub_date,
+        )
+        return compile_country_dossier(
+            deliverables,
+            dossier_title=dossier_title,
+            min_pub_date=min_pub_date,
         )
 
 

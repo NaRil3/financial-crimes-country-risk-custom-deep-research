@@ -85,16 +85,18 @@ may_cover:
   - id: domestic_vasp_enforcement_actions
     depends_on: multilateral_vasp_and_travel_rule_posture
     activate_on_verdicts: [RESOLVED, CONTESTED]
-    description: Domestic securities/VASP supervisor unlicensed crypto-exchange warning lists or supervisory penalties
+    description: Domestic securities/VASP supervisor unlicensed crypto-exchange warning lists, supervisory penalties, or IMF FSAP cyber/fintech supervision findings
     slot_class: supervisory_effectiveness
     minimum_tier: T1
-    temporal_mode: STRICT_RECENCY
+    temporal_mode: IN_FORCE_VERIFIED
     resolution: validated_claim
     allowed_lenses: [DOMESTIC_PRIMARY, GLOBAL_MULTILATERAL]
     trigger_patterns:
       - "unlicensed"
       - "virtual asset"
       - "crypto"
+      - "Cyber Risk"
+      - "fintech"
       - "administrative penalty"
 
 must_not_cover:

@@ -80,6 +80,36 @@ must_cover:
       - "financial sector"
       - "supervis"
 
+  - id: imf_fsap_bcp_supervisory_posture
+    description: IMF Financial Sector Assessment Program (FSAP) active FSSA, Basel Core Principles (BCP) DAR/ROSC, and AML/CFT Technical Note evaluation posture
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL]
+    allowed_source_ids: [IMF-FSAP-BCP]
+    trigger_patterns:
+      - "Financial Sector Assessment Program"
+      - "Basel Core Principles"
+      - "Financial System Stability Assessment"
+      - "AML/CFT"
+      - "Financial Integrity"
+      - "FSAP"
+
+  - id: imf_article_iv_surveillance_posture
+    description: Active IMF Article IV Consultation Staff Report bilateral surveillance cycle and macro-financial consultation record
+    slot_class: macro_context
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL]
+    allowed_source_ids: [IMF-A4]
+    trigger_patterns:
+      - "Article IV"
+      - "Staff Report"
+      - "Consultation"
+      - "IMF Country Report"
+
 may_cover:
   - id: basel_aml_overall_risk_score
     depends_on: ocindex_aml_resilience_score

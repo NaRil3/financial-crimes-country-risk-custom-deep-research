@@ -26,6 +26,7 @@ from fincrime_research.ledger import (
     register_ocindex_inventory_in_store,
     seed_bis_central_bank_snapshot,
     seed_egmont_fiu_snapshot,
+    seed_imf_snapshot,
     seed_oecd_wgb_snapshot,
     seed_v03_ledger,
 )
@@ -36,6 +37,7 @@ from fincrime_research.specs import (
     load_taxonomy_specs,
     resolve_section_spec_path,
 )
+from fincrime_research.validation import compile_country_dossier
 from fincrime_research.vault import (
     FatfVaultClient,
     IncsrVintageStore,
@@ -164,6 +166,11 @@ def main() -> None:
         default=2,
         help="Maximum independent authorities evaluated per slot to surface supports/CONTESTED edges (default: 2)",
     )
+    parser.add_argument(
+        "--no-rollup",
+        action="store_true",
+        help="Disable unified Country Risk Dossier rollup + Master Evidence deduplication on multi-section runs",
+    )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
     args = parser.parse_args()
     specs_dir = REPO_ROOT / "config" / "specs"
@@ -202,6 +209,9 @@ def main() -> None:
         oecd_json = seed_dir / "oecd_wgb_evaluations.json"
         if oecd_json.is_file():
             seed_oecd_wgb_snapshot(ledger, oecd_json)
+        imf_json = seed_dir / "imf_country_reports.json"
+        if imf_json.is_file():
+            seed_imf_snapshot(ledger, imf_json)
 
         fatf_vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
         idx_vault = IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None
@@ -248,7 +258,14 @@ def main() -> None:
                 specs=specs,
                 min_pub_date=args.min_pub_date or None,
             )
-            md = "\n\n---\n\n".join(d.to_markdown() for d in deliverables)
+            if len(deliverables) > 1 and not args.no_rollup:
+                dossier_deliv = compile_country_dossier(
+                    deliverables,
+                    min_pub_date=args.min_pub_date or None,
+                )
+                md = dossier_deliv.to_markdown()
+            else:
+                md = "\n\n---\n\n".join(d.to_markdown() for d in deliverables)
             if args.out:
                 out_p = Path(args.out)
                 out_p.parent.mkdir(parents=True, exist_ok=True)

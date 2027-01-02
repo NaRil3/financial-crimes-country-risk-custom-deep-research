@@ -1,12 +1,17 @@
 """4-Gate Validation Engine and Interlocked Markdown Table Compiler (`UD-001`, `UD-002`, Milestone M5)."""
 
 from fincrime_research.validation.compiler import (
+    DossierProvenanceEdge,
+    DossierRejectionAuditRow,
     EvidenceLedgerRow,
     RejectionAuditRow,
+    ResolvedCountryDossierDeliverable,
     ResolvedSectionDeliverable,
     SectionDeliverableCompiler,
     SectionMatrixRow,
+    SectionRollupRow,
     are_claims_contradictory,
+    compile_country_dossier,
 )
 from fincrime_research.validation.gates import (
     EXPLICIT_ABSENCE_RE,
@@ -23,6 +28,8 @@ from fincrime_research.validation.gates import (
 
 __all__ = [
     "CandidateClaim",
+    "DossierProvenanceEdge",
+    "DossierRejectionAuditRow",
     "EXPLICIT_ABSENCE_RE",
     "EvidenceLedgerRow",
     "FourGateValidationResult",
@@ -31,11 +38,14 @@ __all__ = [
     "GateDResult",
     "LocalOpenAIGrammarJudge",
     "RejectionAuditRow",
+    "ResolvedCountryDossierDeliverable",
     "ResolvedSectionDeliverable",
     "RuleBasedEntailmentGuard",
     "SectionDeliverableCompiler",
     "SectionMatrixRow",
+    "SectionRollupRow",
     "ValidationFailureCode",
     "are_claims_contradictory",
+    "compile_country_dossier",
     "normalize_whitespace",
 ]

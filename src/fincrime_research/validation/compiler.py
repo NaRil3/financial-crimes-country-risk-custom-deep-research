@@ -25,6 +25,7 @@ from fincrime_research.models import (
 )
 from fincrime_research.specs.subject_map import (
     ResolutionMechanism,
+    SectionTaxonomyCategory,
     SubjectMapSpec,
     SubjectSlotSpec,
 )
@@ -188,6 +189,316 @@ class ResolvedSectionDeliverable:
                 )
 
         return "\n".join(lines) + "\n"
+
+
+@dataclass(frozen=True)
+class SectionRollupRow:
+    """Per-section executive summary row inside a multi-section Country Risk Dossier (`UD-026`, M12)."""
+
+    section_index: int
+    section_id: str
+    section_title: str
+    taxonomy_badge: str
+    active_slots: int
+    resolved_count: int
+    proven_absence_count: int
+    contested_count: int
+    unpublished_gap_count: int
+    web_delta_flag_count: int
+    unique_evidence_count: int
+
+
+@dataclass(frozen=True)
+class DossierRejectionAuditRow:
+    """Section-qualified rejection audit row inside Master Table C (`UD-026`, M12)."""
+
+    section_id: str
+    slot_id: str
+    evidence_id: str
+    failure_code: ValidationFailureCode
+    detail: str
+
+
+@dataclass(frozen=True)
+class DossierProvenanceEdge:
+    """Deduplicated cross-section provenance/contradiction edge inside Master Table D (`UD-026`, M12)."""
+
+    slot_refs: tuple[str, ...]
+    from_evidence_id: str
+    relation: ProvenanceRelation
+    to_evidence_id: str
+    detail: str
+
+
+@dataclass(frozen=True)
+class ResolvedCountryDossierDeliverable:
+    """
+    Unified multi-section Country Risk Dossier Deliverable (`UD-001`, `UD-002`, `UD-026`, M12).
+
+    Combines an executive cross-section Country Risk Rollup Matrix (`Table 0`) and per-section
+    `Table A.1..A.N` matrices with a dossier-wide deduplicated `Master Table B: Evidence Audit Ledger`,
+    `Master Table C: Rejected / Superseded Candidate Audit Log`, and
+    `Master Table D: Provenance & Contradiction Graph`.
+    """
+
+    jurisdiction_label: str
+    dossier_title: str
+    min_pub_date: str | None
+    section_deliverables: tuple[ResolvedSectionDeliverable, ...]
+    rollup_rows: tuple[SectionRollupRow, ...]
+    raw_evidence_row_count: int
+    master_evidence_rows: tuple[EvidenceLedgerRow, ...]
+    master_rejection_rows: tuple[DossierRejectionAuditRow, ...] = ()
+    master_provenance_edges: tuple[DossierProvenanceEdge, ...] = ()
+
+    def to_markdown(self) -> str:
+        """Render unified prose-free multi-section Markdown dossier (`UD-001`, `UD-002`, `UD-026`)."""
+        cutoff_lbl = self.min_pub_date or "NONE"
+        n_secs = len(self.section_deliverables)
+        n_unique_ev = len(self.master_evidence_rows)
+        lines = [
+            f"# {self.dossier_title} — `{self.jurisdiction_label}`",
+            "",
+            (
+                f"*Cutoff: `{cutoff_lbl}` · Sections: `{n_secs}` · "
+                f"Unique Evidence Anchors: `{n_unique_ev}` "
+                f"(deduplicated from `{self.raw_evidence_row_count}` section citations)*"
+            ),
+            "",
+            "## Table 0: Executive Country Risk Rollup Matrix",
+            (
+                "| # | Section ID | Section Title | Taxonomy | Active Slots | "
+                "RESOLVED | PROVEN_ABSENCE | CONTESTED | UNPUBLISHED_GAP | WEB_DELTA | Section EVs |"
+            ),
+            "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ]
+
+        tot_slots = 0
+        tot_resolved = 0
+        tot_absence = 0
+        tot_contested = 0
+        tot_gaps = 0
+        tot_deltas = 0
+
+        for rr in self.rollup_rows:
+            tot_slots += rr.active_slots
+            tot_resolved += rr.resolved_count
+            tot_absence += rr.proven_absence_count
+            tot_contested += rr.contested_count
+            tot_gaps += rr.unpublished_gap_count
+            tot_deltas += rr.web_delta_flag_count
+            title_esc = rr.section_title.replace("|", "\\|")
+            tax_esc = rr.taxonomy_badge.replace("|", "\\|")
+            lines.append(
+                f"| `A.{rr.section_index}` | `{rr.section_id}` | {title_esc} | `{tax_esc}` | "
+                f"`{rr.active_slots}` | `{rr.resolved_count}` | `{rr.proven_absence_count}` | "
+                f"`{rr.contested_count}` | `{rr.unpublished_gap_count}` | `{rr.web_delta_flag_count}` | "
+                f"`{rr.unique_evidence_count}` |"
+            )
+
+        lines.append(
+            f"| **ALL** | **`DOSSIER_TOTAL`** | **Unified Dossier Totals** | **`{n_secs} SECTIONS`** | "
+            f"**`{tot_slots}`** | **`{tot_resolved}`** | **`{tot_absence}`** | **`{tot_contested}`** | "
+            f"**`{tot_gaps}`** | **`{tot_deltas}`** | **`{n_unique_ev}` unique** (`{self.raw_evidence_row_count}` cited) |"
+        )
+
+        lines.extend(
+            [
+                "",
+                f"## Section Resolution Matrices (Table A.1 – Table A.{n_secs})",
+            ]
+        )
+
+        for idx, sec in enumerate(self.section_deliverables, start=1):
+            lines.extend(
+                [
+                    "",
+                    f"### Table A.{idx}: {sec.section_spec.title} (`{sec.section_spec.section_id}`)",
+                    "| Slot ID | Required Subject | Validated Fact Claim | Effective / As-Of | Tier & Lens | Verdict | Evidence IDs |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+                ]
+            )
+            for r in sec.matrix_rows:
+                claim_esc = r.validated_fact_claim.replace("|", "\\|")
+                subj_esc = r.required_subject.replace("|", "\\|")
+                lines.append(
+                    f"| `{r.slot_id}` | {subj_esc} | {claim_esc} | `{r.effective_as_of}` | "
+                    f"`{r.tier_and_lens}` | `{r.verdict.value}` | {r.evidence_ids_display} |"
+                )
+
+        lines.extend(
+            [
+                "",
+                "## Master Table B: Deduplicated Evidence Audit Ledger",
+                "| Evidence ID | Source & Tier | Doc Date | Location Anchor | Verbatim Span | Gate Verdicts |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for ev in self.master_evidence_rows:
+            span_esc = " ".join(ev.verbatim_span.split()).replace("|", "\\|")
+            src_esc = ev.source_and_tier.replace("|", "\\|")
+            anc_esc = ev.location_anchor.replace("|", "\\|")
+            lines.append(
+                f"| `{ev.evidence_id}` | {src_esc} | `{ev.doc_date}` | `{anc_esc}` | "
+                f"*{span_esc}* | `{ev.gate_verdicts}` |"
+            )
+
+        if self.master_rejection_rows:
+            lines.extend(
+                [
+                    "",
+                    "## Master Table C: Consolidated Rejected / Superseded Candidate Audit Log",
+                    "| Section :: Slot ID | Candidate Evidence ID | Failure Code | Audit Detail |",
+                    "| :--- | :--- | :--- | :--- |",
+                ]
+            )
+            for rej in self.master_rejection_rows:
+                det_esc = rej.detail.replace("|", "\\|")
+                lines.append(
+                    f"| `{rej.section_id}::{rej.slot_id}` | `{rej.evidence_id}` | "
+                    f"`{rej.failure_code.value}` | {det_esc} |"
+                )
+
+        if self.master_provenance_edges:
+            lines.extend(
+                [
+                    "",
+                    "## Master Table D: Consolidated Provenance & Contradiction Graph",
+                    "| Referencing Slot(s) | From Evidence ID | Relation | To Evidence ID | Audit Detail |",
+                    "| :--- | :--- | :--- | :--- | :--- |",
+                ]
+            )
+            for edge in self.master_provenance_edges:
+                refs_disp = ", ".join(f"`{ref}`" for ref in edge.slot_refs)
+                ed_esc = edge.detail.replace("|", "\\|")
+                lines.append(
+                    f"| {refs_disp} | `{edge.from_evidence_id}` | `{edge.relation.value}` | "
+                    f"`{edge.to_evidence_id}` | {ed_esc} |"
+                )
+
+        return "\n".join(lines) + "\n"
+
+
+def compile_country_dossier(
+    section_deliverables: Sequence[ResolvedSectionDeliverable],
+    *,
+    dossier_title: str | None = None,
+    min_pub_date: str | None = None,
+) -> ResolvedCountryDossierDeliverable:
+    """
+    Roll up one or more `ResolvedSectionDeliverable` results for the same jurisdiction into a
+    single `ResolvedCountryDossierDeliverable` with an executive summary matrix and deduplicated
+    master Evidence, Rejection, and Provenance tables (`UD-026`, M12).
+    """
+    if not section_deliverables:
+        raise ValueError("compile_country_dossier requires at least one ResolvedSectionDeliverable.")
+
+    jur_label = section_deliverables[0].jurisdiction_label
+    categories = {s.section_spec.taxonomy_category for s in section_deliverables}
+    if dossier_title:
+        resolved_title = dossier_title
+    elif (
+        len(section_deliverables) == 8
+        and categories == {SectionTaxonomyCategory.FINCEN_NATIONAL_PRIORITY}
+    ):
+        resolved_title = "FinCEN AML/CFT National Priorities Country Risk Dossier"
+    elif len(section_deliverables) >= 10 and len(categories) == 2:
+        resolved_title = "Unified 10-Section Financial Crimes Country Risk Dossier"
+    else:
+        resolved_title = f"Financial Crimes Country Risk Dossier ({len(section_deliverables)} Sections)"
+
+    rollup_rows: list[SectionRollupRow] = []
+    raw_ev_count = 0
+    master_ev_by_id: dict[str, EvidenceLedgerRow] = {}
+    master_rejections: list[DossierRejectionAuditRow] = []
+    seen_rej_keys: set[tuple[str, str, str, ValidationFailureCode]] = set()
+
+    edge_refs_by_key: dict[tuple[str, ProvenanceRelation, str], list[str]] = {}
+    edge_detail_by_key: dict[tuple[str, ProvenanceRelation, str], str] = {}
+
+    for idx, sec in enumerate(section_deliverables, start=1):
+        spec = sec.section_spec
+        if spec.fincen_priority_name:
+            badge = f"FinCEN Priority: {spec.fincen_priority_name}"
+        elif spec.taxonomy_category == SectionTaxonomyCategory.FINCEN_NATIONAL_PRIORITY:
+            badge = "FinCEN Priority"
+        else:
+            badge = "Control Baseline"
+
+        resolved_n = sum(1 for r in sec.matrix_rows if r.verdict == SlotVerdict.RESOLVED)
+        absence_n = sum(1 for r in sec.matrix_rows if r.verdict == SlotVerdict.PROVEN_ABSENCE)
+        contested_n = sum(1 for r in sec.matrix_rows if r.verdict == SlotVerdict.CONTESTED)
+        gap_n = sum(1 for r in sec.matrix_rows if r.verdict == SlotVerdict.UNPUBLISHED_GAP)
+        delta_n = sum(
+            1 for r in sec.matrix_rows if "[WEB_DELTA_REQUIRED:" in r.validated_fact_claim
+        )
+
+        rollup_rows.append(
+            SectionRollupRow(
+                section_index=idx,
+                section_id=spec.section_id,
+                section_title=spec.title,
+                taxonomy_badge=badge,
+                active_slots=len(sec.matrix_rows),
+                resolved_count=resolved_n,
+                proven_absence_count=absence_n,
+                contested_count=contested_n,
+                unpublished_gap_count=gap_n,
+                web_delta_flag_count=delta_n,
+                unique_evidence_count=len(sec.evidence_rows),
+            )
+        )
+
+        raw_ev_count += len(sec.evidence_rows)
+        for ev in sec.evidence_rows:
+            if ev.evidence_id not in master_ev_by_id:
+                master_ev_by_id[ev.evidence_id] = ev
+
+        for rej in sec.rejection_rows:
+            rkey = (spec.section_id, rej.slot_id, rej.evidence_id, rej.failure_code)
+            if rkey not in seen_rej_keys:
+                seen_rej_keys.add(rkey)
+                master_rejections.append(
+                    DossierRejectionAuditRow(
+                        section_id=spec.section_id,
+                        slot_id=rej.slot_id,
+                        evidence_id=rej.evidence_id,
+                        failure_code=rej.failure_code,
+                        detail=rej.detail,
+                    )
+                )
+
+        for edge in sec.provenance_edges:
+            ekey = (edge.from_evidence_id, edge.relation, edge.to_evidence_id)
+            ref_label = f"{spec.section_id}::{edge.slot_id}"
+            if ekey not in edge_refs_by_key:
+                edge_refs_by_key[ekey] = [ref_label]
+                edge_detail_by_key[ekey] = edge.detail
+            elif ref_label not in edge_refs_by_key[ekey]:
+                edge_refs_by_key[ekey].append(ref_label)
+
+    master_edges = tuple(
+        DossierProvenanceEdge(
+            slot_refs=tuple(refs),
+            from_evidence_id=ekey[0],
+            relation=ekey[1],
+            to_evidence_id=ekey[2],
+            detail=edge_detail_by_key[ekey],
+        )
+        for ekey, refs in edge_refs_by_key.items()
+    )
+
+    return ResolvedCountryDossierDeliverable(
+        jurisdiction_label=jur_label,
+        dossier_title=resolved_title,
+        min_pub_date=min_pub_date,
+        section_deliverables=tuple(section_deliverables),
+        rollup_rows=tuple(rollup_rows),
+        raw_evidence_row_count=raw_ev_count,
+        master_evidence_rows=tuple(master_ev_by_id.values()),
+        master_rejection_rows=tuple(master_rejections),
+        master_provenance_edges=master_edges,
+    )
 
 
 def _format_tier_lens(tier: AuthorityTier | None, lens: JurisdictionLens | None) -> str:
