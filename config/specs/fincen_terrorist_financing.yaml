@@ -85,6 +85,25 @@ must_cover:
       - "Conclusions on IO.9"
       - "UNSCR"
 
+  - id: multilateral_allied_cft_sanctions_designations
+    description: Active UN Security Council (ISIL/Al-Qaida/Taliban/country), European Union, or UK Counter-Terrorism financial sanctions designations
+    slot_class: sanctions_designation
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL, EU_CENTRIC, UK_CENTRIC]
+    allowed_source_ids: [UN-SANCTIONS, EU-SANCTIONS, UK-OFSI]
+    trigger_patterns:
+      - "Counter-Terrorism"
+      - "Terrorism"
+      - "terrorist"
+      - "Al-Qaida"
+      - "ISIL"
+      - "Taliban"
+      - "Hamas"
+      - "Hizballah"
+      - "Al-Shabaab"
+
   - id: us_nexus_tf_fincen_ofac_incsr
     description: U.S.-nexus terrorist financing & sanctions exposure (FinCEN CFT Advisories/Alerts, OFAC SDGT/FTO designations, or US State Dept INCSR Vol. II CFT commentary)
     slot_class: typology

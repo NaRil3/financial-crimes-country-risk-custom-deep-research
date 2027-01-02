@@ -69,6 +69,26 @@ must_cover:
       - "UNSCR"
       - "Conclusions on IO.11"
 
+  - id: multilateral_allied_pf_sanctions_designations
+    description: Active UN Security Council (1718/2231), European Union, or UK Sanctions List proliferation & country restrictive-measures designations
+    slot_class: sanctions_designation
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL, EU_CENTRIC, UK_CENTRIC]
+    allowed_source_ids: [UN-SANCTIONS, EU-SANCTIONS, UK-OFSI]
+    trigger_patterns:
+      - "Proliferation"
+      - "proliferation"
+      - "nuclear"
+      - "ballistic"
+      - "chemical weapons"
+      - "weapons of mass destruction"
+      - "DPRK"
+      - "Democratic People's Republic of Korea"
+      - "UNSCR 1718"
+      - "UNSCR 2231"
+
   - id: us_nexus_pf_fincen_ofac_incsr
     description: U.S.-nexus WMD proliferation & export-evasion exposure (FinCEN Dual-Use/Maritime/DPRK Advisories, OFAC NPWMD/DPRK/Iran sanctions, or INCSR Vol. II PF commentary)
     slot_class: typology

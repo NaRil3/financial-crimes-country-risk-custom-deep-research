@@ -46,17 +46,18 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
 │   ├── security.py                     # HTTP/HTTPS SSRF, XML DTD, gzip-bomb & XLSX archive guards
 │   ├── orchestrator.py                 # End-to-end section state machine with K=3 validation retries
-│   ├── ingestion/                      # Crawlberg/Kreuzberg, FinCEN/OFAC US-Nexus ingester, FSMs & live_evidence.db
+│   ├── ingestion/                      # Crawlberg/Kreuzberg, US-Nexus, UN/EU/UK/WB official feeds, FSMs & live_evidence.db
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
 │   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
 │   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/TJN) & INCSR
-├── tests/                              # Deterministic pytest unit & security suite (47 tests)
+├── tests/                              # Deterministic pytest unit & security suite (50 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section|FINCEN_PRIORITIES|ALL>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
 │   ├── ingest_indices_vault.py         # Multi-vintage GI-TOC, TI CPI, World Bank WGI & TJN SQLite ingester
 │   ├── ingest_us_nexus_feeds.py        # Single-pass FinCEN Advisories/311 & OFAC Sanctions Program ingester
+│   ├── ingest_official_feeds.py        # Deterministic UN, EU & UK Sanctions feeds + World Bank WDS v3 ingester
 │   ├── ingest_incsr_vintage.py         # Multi-vintage US State Dept INCSR chapter ingester (UD-003)
 │   ├── harvest_ledger_sitemaps.py      # Single-pass Sitemap-to-ISO harvester & escalation logger (UD-012)
 │   ├── recon_domestic_authorities.py   # Single-pass robots.txt & sitemap recon across domestic regulators
@@ -75,7 +76,7 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`47 tests`):
+Run the portable unit and security hardening test suite (`50 tests`):
 
 ```bash
 python3 -m pytest

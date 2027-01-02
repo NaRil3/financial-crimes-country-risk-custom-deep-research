@@ -164,16 +164,16 @@ LEDGER_SOURCES_V03: tuple[LedgerSource, ...] = (
     ),
     LedgerSource(
         source_id="UK-OFSI",
-        name="UK HM Treasury OFSI Financial Sanctions Consolidated Lists",
+        name="UK HM Treasury OFSI & FCDO Single UK Sanctions List (UKSL)",
         tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
-        domains=("gov.uk",),
+        domains=("gov.uk", "sanctionslist.fcdo.gov.uk"),
         ingestion_mode=IngestionMode.OFFICIAL_FEED_API,
         supersession_rule=SupersessionRule.SNAPSHOT_REPLACE,
         lens=JurisdictionLens.UK_CENTRIC,
         allowed_slot_classes=frozenset(
             {SlotClass.SANCTIONS_DESIGNATION, SlotClass.INCIDENT_ENFORCEMENT}
         ),
-        url_path_filter_regex=r"(?i)/(?:financial-sanctions|ofsi)",
+        url_path_filter_regex=r"(?i)/(?:financial-sanctions|ofsi|the-uk-sanctions-list|uk-sanctions-list)",
     ),
     LedgerSource(
         source_id="US-INCSR",

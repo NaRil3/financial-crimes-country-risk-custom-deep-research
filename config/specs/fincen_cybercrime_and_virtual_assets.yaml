@@ -51,6 +51,20 @@ must_cover:
       - "new technologies"
       - "Weighting and Conclusion"
 
+  - id: allied_cyber_sanctions_designations
+    description: Active European Union or UK Cyber Sanctions regime designations targeting ransomware or malicious cyber actors linked to the jurisdiction
+    slot_class: sanctions_designation
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [EU_CENTRIC, UK_CENTRIC, GLOBAL_MULTILATERAL]
+    allowed_source_ids: [EU-SANCTIONS, UK-OFSI, UN-SANCTIONS]
+    trigger_patterns:
+      - "Cyber"
+      - "cyber-attacks"
+      - "malicious cyber"
+      - "ransomware"
+
   - id: us_nexus_cyber_ransomware_cvc_posture
     description: U.S.-nexus cybercrime, ransomware & convertible virtual currency (CVC) exposure (FinCEN Advisories/311/9714, OFAC Cyber sanctions, or INCSR Vol. II virtual-asset findings)
     slot_class: typology

@@ -1,4 +1,4 @@
-"""Tier-1 Web/PDF Markdown Ingestion, Deterministic FSM Slicers, and `live_evidence.db` (Milestones M4 & M7)."""
+"""Tier-1 Web/PDF Markdown Ingestion, Official Feeds, FSM Slicers & `live_evidence.db` (Milestones M4, M7 & M8)."""
 
 from fincrime_research.ingestion.extractor import (
     CrawlbergKreuzbergExtractor,
@@ -12,6 +12,19 @@ from fincrime_research.ingestion.markdown_fsm import (
     slice_markdown_pipe_tables,
     slice_snapshot_deterministically,
 )
+from fincrime_research.ingestion.official_feeds import (
+    EU_SANCTIONSMAP_REGIME_API_URL,
+    UK_SANCTIONS_LIST_CSV_URL,
+    UN_CONSOLIDATED_XML_URL,
+    UN_LIST_TYPE_TO_ISO2,
+    WB_WDS_V3_API_URL,
+    OfficialFeedsIngestSummary,
+    fetch_and_ingest_worldbank_wds_for_countries,
+    ingest_eu_sanctions_regimes_bytes,
+    ingest_uk_sanctions_list_csv_bytes,
+    ingest_un_consolidated_xml_bytes,
+    ingest_worldbank_wds_json_bytes,
+)
 from fincrime_research.ingestion.us_nexus import (
     UsNexusIngestSummary,
     ingest_us_nexus_entries,
@@ -22,13 +35,24 @@ from fincrime_research.ingestion.us_nexus import (
 
 __all__ = [
     "CrawlbergKreuzbergExtractor",
+    "EU_SANCTIONSMAP_REGIME_API_URL",
     "FrozenMarkdownSnapshot",
     "LiveEvidenceSlice",
     "LiveEvidenceStore",
     "MarkdownSliceCandidate",
+    "OfficialFeedsIngestSummary",
+    "UK_SANCTIONS_LIST_CSV_URL",
+    "UN_CONSOLIDATED_XML_URL",
+    "UN_LIST_TYPE_TO_ISO2",
     "UsNexusIngestSummary",
+    "WB_WDS_V3_API_URL",
     "convert_bytes_to_markdown",
+    "fetch_and_ingest_worldbank_wds_for_countries",
+    "ingest_eu_sanctions_regimes_bytes",
+    "ingest_uk_sanctions_list_csv_bytes",
+    "ingest_un_consolidated_xml_bytes",
     "ingest_us_nexus_entries",
+    "ingest_worldbank_wds_json_bytes",
     "select_fincen_priority_urls",
     "select_ofac_program_urls",
     "slice_markdown_by_heading_stack",

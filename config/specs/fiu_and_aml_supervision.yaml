@@ -64,6 +64,22 @@ must_cover:
       - "financial intelligence"
       - "Conclusions on IO.6"
 
+  - id: wb_fsap_financial_integrity_diagnostics
+    description: World Bank FSAP or Financial Integrity / AML-CFT Technical Note findings on supervisory and reform posture
+    slot_class: supervisory_effectiveness
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL]
+    allowed_source_ids: [WB-CORE]
+    trigger_patterns:
+      - "financial integrity"
+      - "money laundering"
+      - "AML"
+      - "FSAP"
+      - "financial sector"
+      - "supervis"
+
 must_not_cover:
   - id: terrorist_financing_prosecutions
     belongs_to: tf_investigation_prosecution
