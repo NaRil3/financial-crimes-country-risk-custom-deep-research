@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v2.7)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..032` active; `LD-001..025` `RATIFIED`; `LD-026..027` `PROVISIONAL` (`M18`–`M19` review queue). |
+| **Governance & Decision Segregation** | `COMPLETE (v2.8)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..033` active; `LD-001..027` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 27+ profiled domains (including `sanctionslist.fcdo.gov.uk` & `oecd-ilibrary.org`). |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **73 portable unit tests passing**, covering SSRF/XML/archive guards, FinCEN 10-section lens isolation, `Table 0` unified dossier rollup, `chunks_fts` BM25 routing, FATF Grey/Black List status (`Slot S2.01`), SQLite `AuditSpineStore`, `SHA-256` JSON Audit Bundles, Run-to-Run Risk Delta Matrices (`Table Δ0`/`ΔA`/`ΔB`), Multi-Country Portfolio Benchmarks (`Table Π0`–`ΠC`), and `examples/` clean-room cryptographic verification. |
@@ -36,6 +36,6 @@
 
 ## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **Provisional Review Items (`LD-026`–`LD-027`)**: Multi-country lexicographic risk ranking / `[0, 100]` polarity-normalized index scaling (`LD-026`) and `Apache-2.0` commercial clean-room `examples/` staging filter (`LD-027`) ready for user review (`LD-001`..`LD-025` all `RATIFIED`).
+* **v0.9.0 Provisional Queue Cleared**: `LD-001` through `LD-027` are all `RATIFIED` (`UD-016`, `UD-019`, `UD-021`, `UD-023`, `UD-025`, `UD-027`, `UD-029`, `UD-031`, `UD-033`).
 * **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
