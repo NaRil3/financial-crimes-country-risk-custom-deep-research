@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v1.2)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..018` active; `LD-001..013` `RATIFIED`; `LD-014..015` `PROVISIONAL`. |
+| **Governance & Decision Segregation** | `COMPLETE (v1.3)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..019` active; `LD-001..015` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 25+ profiled domains. |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **47 portable unit tests passing**, including SSRF/XML/archive guards ([`security.py`](../src/fincrime_research/security.py)), FinCEN 10-section lens isolation, Strict-OOXML CPI, WB-WGI JSON, and multi-country table bleed protection. |
@@ -34,7 +34,8 @@
 
 ---
 
-## 3. Open User Review Queue (No Blockers)
+## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **v0.1.0 Provisional Queue Cleared**: `LD-001` through `LD-013` were all reviewed and ratified under `UD-016` (`2027-01-01`).
+* **v0.2.0 Provisional Queue Cleared**: `LD-001` through `LD-015` are all `RATIFIED` (`UD-016`, `UD-019`).
+* **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
