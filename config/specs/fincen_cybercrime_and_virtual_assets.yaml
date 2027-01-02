@@ -1,0 +1,98 @@
+section_id: fincen_cybercrime_and_virtual_assets
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: "Cybercrime (including Cybersecurity and Virtual Currency)"
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Cybercrime, Ransomware & Virtual Asset (VASP) Risk"
+purpose: >
+  Resolve Virtual Asset / VASP technical compliance (R.15), risk-based supervision
+  effectiveness (IO.3), GI-TOC cyber-dependent crime market exposure, multilateral/domestic
+  VASP licensing & Travel Rule posture, and U.S.-nexus FinCEN CVC/Ransomware Advisories,
+  Section 311/9714 orders, OFAC Cyber designations, and INCSR virtual-asset findings.
+
+must_cover:
+  - id: r15_new_tech_vasp_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.15 (New technologies, Virtual Assets & VASPs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.15
+
+  - id: io3_vasp_and_fi_supervision_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.3 (supervision of FIs, DNFBPs, and VASPs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.3
+
+  - id: ocindex_cyber_dependent_crimes_score
+    description: GI-TOC Global Organized Crime Index score for Cyber-Dependent Crimes market exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: cyber_dependent_crimes
+
+  - id: multilateral_vasp_and_travel_rule_posture
+    description: Multilateral or domestic primary findings on VASP licensing/registration, Travel Rule enforcement, and cyber-enabled ML risk assessment under R.15
+    slot_class: statutory
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: R.15
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "virtual asset"
+      - "VASP"
+      - "Criterion 15"
+      - "new technologies"
+      - "Weighting and Conclusion"
+
+  - id: us_nexus_cyber_ransomware_cvc_posture
+    description: U.S.-nexus cybercrime, ransomware & convertible virtual currency (CVC) exposure (FinCEN Advisories/311/9714, OFAC Cyber sanctions, or INCSR Vol. II virtual-asset findings)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "ransomware"
+      - "virtual currency"
+      - "virtual asset"
+      - "cyber"
+      - "mixer"
+      - "cryptocurrency"
+
+may_cover:
+  - id: domestic_vasp_enforcement_actions
+    depends_on: multilateral_vasp_and_travel_rule_posture
+    activate_on_verdicts: [RESOLVED]
+    description: Domestic securities/VASP supervisor unlicensed crypto-exchange warning lists or supervisory penalties
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [DOMESTIC_PRIMARY, GLOBAL_MULTILATERAL]
+    trigger_patterns:
+      - "unlicensed"
+      - "virtual asset"
+      - "crypto"
+      - "administrative penalty"
+
+must_not_cover:
+  - id: narcotics_cultivation_and_trafficking
+    belongs_to: fincen_drug_trafficking_organizations
+    forbidden_patterns:
+      - "\\bcocaine trafficking\\b"
+      - "\\bheroin production\\b"
+      - "\\bopium poppy\\b"
+
+  - id: human_smuggling_corridors
+    belongs_to: fincen_human_trafficking_and_smuggling
+    forbidden_patterns:
+      - "\\bmigrant smuggling\\b"
+      - "\\bforced labor\\b"

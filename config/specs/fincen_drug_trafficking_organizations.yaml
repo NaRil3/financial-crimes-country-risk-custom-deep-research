@@ -1,0 +1,116 @@
+section_id: fincen_drug_trafficking_organizations
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Drug Trafficking Organization (DTO) Activity
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Drug Trafficking Organizations (DTOs), Synthetic Opioids & Precursors"
+purpose: >
+  Resolve national risk-assessment & coordination posture on narcotics proceeds (R.1 / IO.1),
+  GI-TOC Synthetic Drug, Cocaine & Heroin market exposure, multilateral/domestic DTO financial
+  investigation findings, and U.S.-nexus FinCEN Fentanyl / 2313a orders, OFAC Illicit Drugs /
+  Kingpin designations, and US State Dept INCSR Vol. I (Narcotics/Precursors) & Vol. II findings.
+
+must_cover:
+  - id: r1_risk_assessment_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.1 (Assessing risks & applying a risk-based approach)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.1
+
+  - id: io1_national_risk_understanding_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.1 (Risk understanding & national AML/CFT coordination)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.1
+
+  - id: ocindex_synthetic_drug_trade_score
+    description: GI-TOC Global Organized Crime Index score for Synthetic Drug Trade exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: synthetic_drug_trade
+
+  - id: ocindex_cocaine_trade_score
+    description: GI-TOC Global Organized Crime Index score for Cocaine Trade exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: cocaine_trade
+
+  - id: ocindex_heroin_trade_score
+    description: GI-TOC Global Organized Crime Index score for Heroin Trade exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: heroin_trade
+
+  - id: multilateral_dto_risk_and_ml_enforcement
+    description: Multilateral or domestic primary findings on narcotrafficking predicate risk assessment, precursor diversion, and parallel financial investigations (IO.1 / UNODC / domestic NRA)
+    slot_class: supervisory_effectiveness
+    minimum_tier: T2
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.1
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "drug trafficking"
+      - "narcotics"
+      - "National Risk Assessment"
+      - "NRA"
+      - "predicate"
+      - "Conclusions on IO.1"
+
+  - id: us_nexus_dto_fentanyl_kingpin_incsr
+    description: U.S.-nexus DTO, fentanyl/precursor & narcotrafficking ML exposure (FinCEN Fentanyl Advisories / 2313a orders, OFAC Kingpin / EO 14059 designations, or INCSR Vol. I & II findings)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "fentanyl"
+      - "precursor"
+      - "drug trafficking"
+      - "narcotics"
+      - "cocaine"
+      - "cartel"
+      - "Kingpin"
+
+may_cover:
+  - id: ocindex_cannabis_trade_score
+    depends_on: ocindex_synthetic_drug_trade_score
+    activate_on_verdicts: [RESOLVED]
+    description: GI-TOC Global Organized Crime Index score for Cannabis Trade exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: cannabis_trade
+
+must_not_cover:
+  - id: npo_terrorist_financing_oversight
+    belongs_to: fincen_terrorist_financing
+    forbidden_patterns:
+      - "\\bRecommendation 8\\b"
+      - "\\bR\\.8\\b"
+      - "\\bnon-profit organi[sz]ations\\b"
+
+  - id: wmd_proliferation_sanctions
+    belongs_to: fincen_proliferation_financing
+    forbidden_patterns:
+      - "\\bRecommendation 7\\b"
+      - "\\bR\\.7\\b"
+      - "\\bImmediate Outcome 11\\b"
+      - "\\bIO\\.11\\b"

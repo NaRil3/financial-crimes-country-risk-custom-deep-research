@@ -1,0 +1,106 @@
+section_id: fincen_proliferation_financing
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Proliferation Financing
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: WMD Proliferation Financing (CPF) & Dual-Use Export Evasion"
+purpose: >
+  Resolve targeted financial sanctions related to WMD proliferation (R.7), national CPF
+  coordination (R.2), practical CPF sanctions & dual-use evasion prevention effectiveness
+  (IO.11), GI-TOC international cooperation & regulatory capacity resilience, and U.S.-nexus
+  FinCEN Dual-Use/Maritime/DPRK Advisories, OFAC NPWMD designations, and INCSR PF findings.
+
+must_cover:
+  - id: r7_pf_sanctions_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.7 (Targeted financial sanctions related to proliferation)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.7
+
+  - id: r2_national_cpf_coordination_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.2 (National AML/CFT/CPF cooperation and coordination)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.2
+
+  - id: io11_pf_effectiveness_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.11 (Preventing WMD proliferation financing & UNSCR implementation without delay)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.11
+
+  - id: ocindex_intl_cooperation_resilience
+    description: GI-TOC Global Organized Crime Index resilience score for International Cooperation
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: international_cooperation
+
+  - id: ocindex_economic_regulatory_capacity_resilience
+    description: GI-TOC Global Organized Crime Index resilience score for Economic Regulatory Capacity
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: economic_regulatory_capacity
+
+  - id: multilateral_cpf_unscr_and_export_control_findings
+    description: Multilateral or domestic primary findings on UNSCR PF asset freezing without delay, dual-use/maritime evasion oversight, and FI/DNFBP CPF awareness (R.7 / IO.11 / UN-SANCTIONS)
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.11
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "proliferation"
+      - "PF"
+      - "without delay"
+      - "dual-use"
+      - "UNSCR"
+      - "Conclusions on IO.11"
+
+  - id: us_nexus_pf_fincen_ofac_incsr
+    description: U.S.-nexus WMD proliferation & export-evasion exposure (FinCEN Dual-Use/Maritime/DPRK Advisories, OFAC NPWMD/DPRK/Iran sanctions, or INCSR Vol. II PF commentary)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "proliferation"
+      - "weapons of mass destruction"
+      - "dual-use"
+      - "export control"
+      - "DPRK"
+      - "maritime"
+      - "NPWMD"
+
+must_not_cover:
+  - id: terrorist_financing_sanctions_and_offense
+    belongs_to: fincen_terrorist_financing
+    forbidden_patterns:
+      - "\\bRecommendation 5\\b"
+      - "\\bR\\.5\\b"
+      - "\\bRecommendation 6\\b"
+      - "\\bR\\.6\\b"
+      - "\\bImmediate Outcome 9\\b"
+      - "\\bIO\\.9\\b"
+      - "\\bImmediate Outcome 10\\b"
+      - "\\bIO\\.10\\b"
+
+  - id: narcotics_trafficking_markets
+    belongs_to: fincen_drug_trafficking_organizations
+    forbidden_patterns:
+      - "\\bcocaine trafficking\\b"
+      - "\\bheroin production\\b"

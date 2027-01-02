@@ -59,6 +59,7 @@ class EvidenceWindow:
     effective_as_of: str
     raw_body: str
     source_url: str | None = None
+    pre_verified_source_id: str | None = None
     pre_verified_tier: AuthorityTier | None = None
     pre_verified_lens: JurisdictionLens | None = None
     is_superseded_doc: bool = False
@@ -133,6 +134,7 @@ class DeterministicVerbatimClaimExtractor:
             doc_date=window.doc_date,
             effective_as_of=window.effective_as_of,
             source_url=window.source_url,
+            pre_verified_source_id=window.pre_verified_source_id,
             pre_verified_tier=window.pre_verified_tier,
             pre_verified_lens=window.pre_verified_lens,
             is_superseded_doc=window.is_superseded_doc,
@@ -234,6 +236,7 @@ class LocalOpenAIGrammarExtractor:
             doc_date=window.doc_date,
             effective_as_of=window.effective_as_of,
             source_url=window.source_url,
+            pre_verified_source_id=window.pre_verified_source_id,
             pre_verified_tier=window.pre_verified_tier,
             pre_verified_lens=window.pre_verified_lens,
             is_superseded_doc=window.is_superseded_doc,
@@ -280,14 +283,16 @@ class SectionResearchOrchestrator:
             slices = self.live_store.query_slices(
                 jurisdiction_iso=dossier.canonical_iso2,
                 slot_hint=slot.slot_id,
-                limit=4,
+                limit=6,
             )
             if not slices:
                 slices = self.live_store.query_slices(
                     jurisdiction_iso=dossier.canonical_iso2,
-                    limit=4,
+                    limit=6,
                 )
             for sl in slices:
+                if slot.allowed_source_ids and sl.source_id.upper() not in slot.allowed_source_ids:
+                    continue
                 windows.append(
                     EvidenceWindow(
                         evidence_id=sl.evidence_id,
@@ -297,12 +302,21 @@ class SectionResearchOrchestrator:
                         effective_as_of=(sl.pub_date or "N/A")[:7],
                         raw_body=sl.raw_body,
                         source_url=sl.source_url,
+                        pre_verified_source_id=sl.source_id,
                     )
                 )
 
         # 2. Tier-0 Stitched FATF MER/FUR chunks (`fatf_rag.db`)
+        fatf_allowed = (
+            not slot.allowed_lenses or JurisdictionLens.GLOBAL_MULTILATERAL in slot.allowed_lenses
+        ) and (not slot.allowed_source_ids or "FATF-MER-FUR" in slot.allowed_source_ids)
         fatf_vault = self.preflight_resolver.fatf_vault
-        if fatf_vault is not None and dossier.iso3 is not None and slot.fatf_metric is not None:
+        if (
+            fatf_allowed
+            and fatf_vault is not None
+            and dossier.iso3 is not None
+            and slot.fatf_metric is not None
+        ):
             pkt = fatf_vault.fetch_stitched_evidence_packet(
                 dossier.iso3,
                 slot.fatf_metric,
@@ -326,6 +340,7 @@ class SectionResearchOrchestrator:
                         effective_as_of=eff_date or ch.publication_date,
                         raw_body=ch.raw_body,
                         source_url=None,
+                        pre_verified_source_id="FATF-MER-FUR",
                         pre_verified_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
                         pre_verified_lens=JurisdictionLens.GLOBAL_MULTILATERAL,
                         is_superseded_doc=False,
@@ -333,8 +348,13 @@ class SectionResearchOrchestrator:
                     )
                 )
 
-        # 3. Tier-0 Multi-Vintage INCSR chapters (`incsr_vault.db`) when T2+ allowed
-        if self.incsr_store is not None and int(slot.minimum_tier) >= 2:
+        # 3. Tier-0 Multi-Vintage INCSR chapters (`incsr_vault.db`) when T2+ and US_CENTRIC allowed
+        incsr_allowed = (
+            int(slot.minimum_tier) >= 2
+            and (not slot.allowed_lenses or JurisdictionLens.US_CENTRIC in slot.allowed_lenses)
+            and (not slot.allowed_source_ids or "US-INCSR" in slot.allowed_source_ids)
+        )
+        if self.incsr_store is not None and incsr_allowed:
             for ch in self.incsr_store.query_active_chapters(dossier.parent_iso2):
                 windows.append(
                     EvidenceWindow(
@@ -345,25 +365,18 @@ class SectionResearchOrchestrator:
                         effective_as_of=str(ch.vintage_year),
                         raw_body=ch.raw_body,
                         source_url=ch.source_url,
+                        pre_verified_source_id="US-INCSR",
                     )
                 )
 
         return windows
 
-    def run_section(
+    def _run_section_with_dossier(
         self,
-        jurisdiction_code: str,
+        dossier: CountryPreflightDossier,
         spec: SubjectMapSpec,
         min_pub_date: str | None = None,
     ) -> ResolvedSectionDeliverable:
-        """
-        Execute `<country_iso> <report_section> <oldest_acceptable_pub_date>` end-to-end.
-        """
-        dossier = self.preflight_resolver.build_country_dossier(
-            jurisdiction_code,
-            min_pub_date=min_pub_date,
-        )
-
         candidates_by_slot: dict[str, list[CandidateClaim]] = {}
 
         for slot in spec.topological_slots():
@@ -407,4 +420,38 @@ class SectionResearchOrchestrator:
             dossier=dossier,
             candidates_by_slot=candidates_by_slot,
             min_pub_date=min_pub_date,
+        )
+
+    def run_section(
+        self,
+        jurisdiction_code: str,
+        spec: SubjectMapSpec,
+        min_pub_date: str | None = None,
+    ) -> ResolvedSectionDeliverable:
+        """
+        Execute `<country_iso> <report_section> <oldest_acceptable_pub_date>` end-to-end.
+        """
+        dossier = self.preflight_resolver.build_country_dossier(
+            jurisdiction_code,
+            min_pub_date=min_pub_date,
+        )
+        return self._run_section_with_dossier(dossier, spec, min_pub_date=min_pub_date)
+
+    def run_sections(
+        self,
+        jurisdiction_code: str,
+        specs: Sequence[SubjectMapSpec],
+        min_pub_date: str | None = None,
+    ) -> tuple[ResolvedSectionDeliverable, ...]:
+        """
+        Execute multiple Subject Map sections (e.g., all 8 FinCEN National Priorities or all 10
+        full-report sections) sharing a single Step-0 `CountryPreflightDossier`.
+        """
+        dossier = self.preflight_resolver.build_country_dossier(
+            jurisdiction_code,
+            min_pub_date=min_pub_date,
+        )
+        return tuple(
+            self._run_section_with_dossier(dossier, spec, min_pub_date=min_pub_date)
+            for spec in specs
         )

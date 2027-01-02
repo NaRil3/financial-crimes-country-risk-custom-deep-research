@@ -16,7 +16,20 @@ from typing import Any, Mapping
 
 import yaml
 
-from fincrime_research.models import AuthorityTier, SlotClass, SlotVerdict, TemporalMode
+from fincrime_research.models import (
+    AuthorityTier,
+    JurisdictionLens,
+    SlotClass,
+    SlotVerdict,
+    TemporalMode,
+)
+
+
+class SectionTaxonomyCategory(str, Enum):
+    """Clean-room section taxonomy classification (`UD-017`)."""
+
+    FOUNDATIONAL_CONTROL_BASELINE = "FOUNDATIONAL_CONTROL_BASELINE"
+    FINCEN_NATIONAL_PRIORITY = "FINCEN_NATIONAL_PRIORITY"
 
 
 class ResolutionMechanism(str, Enum):
@@ -56,6 +69,8 @@ class SubjectSlotSpec:
     index_id: str | None = None
     indicator_id: str | None = None
     trigger_patterns: tuple[str, ...] = ()
+    allowed_lenses: frozenset[JurisdictionLens] = frozenset()
+    allowed_source_ids: frozenset[str] = frozenset()
     depends_on: str | None = None
     activate_on_verdicts: frozenset[SlotVerdict] = frozenset({SlotVerdict.RESOLVED})
 
@@ -79,6 +94,11 @@ class SubjectMapSpec:
     purpose: str
     slots: tuple[SubjectSlotSpec, ...]
     must_not_cover: tuple[MustNotCoverFence, ...]
+    taxonomy_category: SectionTaxonomyCategory = (
+        SectionTaxonomyCategory.FOUNDATIONAL_CONTROL_BASELINE
+    )
+    fincen_priority_name: str | None = None
+    statutory_basis: str | None = None
 
     def slot_by_id(self) -> dict[str, SubjectSlotSpec]:
         return {s.slot_id: s for s in self.slots}
@@ -143,6 +163,11 @@ def _parse_slot(raw: Mapping[str, Any], required: bool) -> SubjectSlotSpec:
         else frozenset({SlotVerdict.RESOLVED})
     )
 
+    raw_lenses = raw.get("allowed_lenses") or ()
+    allowed_lenses = frozenset(JurisdictionLens(str(v).strip().upper()) for v in raw_lenses)
+    raw_sources = raw.get("allowed_source_ids") or ()
+    allowed_source_ids = frozenset(str(v).strip().upper() for v in raw_sources)
+
     return SubjectSlotSpec(
         slot_id=sid,
         description=desc,
@@ -156,6 +181,8 @@ def _parse_slot(raw: Mapping[str, Any], required: bool) -> SubjectSlotSpec:
         index_id=str(raw["index_id"]).strip() if raw.get("index_id") else None,
         indicator_id=str(raw["indicator_id"]).strip() if raw.get("indicator_id") else None,
         trigger_patterns=tuple(str(p) for p in raw.get("trigger_patterns", ())),
+        allowed_lenses=allowed_lenses,
+        allowed_source_ids=allowed_source_ids,
         depends_on=str(raw["depends_on"]).strip() if raw.get("depends_on") else None,
         activate_on_verdicts=verdicts,
     )
@@ -200,6 +227,11 @@ def load_subject_map_yaml(path_or_yaml_text: Path | str) -> SubjectMapSpec:
             )
         )
 
+    raw_cat = str(
+        doc.get("taxonomy_category", SectionTaxonomyCategory.FOUNDATIONAL_CONTROL_BASELINE.value)
+    ).strip().upper()
+    taxonomy_cat = SectionTaxonomyCategory(raw_cat)
+
     spec = SubjectMapSpec(
         section_id=str(doc["section_id"]).strip(),
         version=str(doc.get("version", "0.1")),
@@ -207,6 +239,13 @@ def load_subject_map_yaml(path_or_yaml_text: Path | str) -> SubjectMapSpec:
         purpose=str(doc.get("purpose", "")).strip(),
         slots=tuple(slots),
         must_not_cover=tuple(fences),
+        taxonomy_category=taxonomy_cat,
+        fincen_priority_name=(
+            str(doc["fincen_priority_name"]).strip() if doc.get("fincen_priority_name") else None
+        ),
+        statutory_basis=(
+            str(doc["statutory_basis"]).strip() if doc.get("statutory_basis") else None
+        ),
     )
     # Force topological DAG validation at load time
     spec.topological_slots()

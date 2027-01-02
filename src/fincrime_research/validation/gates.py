@@ -47,6 +47,8 @@ _EXPLICIT_ABSENCE_RE = re.compile(
 class ValidationFailureCode(str, Enum):
     TIER_VIOLATION = "TIER_VIOLATION"
     CLASS_MISMATCH = "CLASS_MISMATCH"
+    LENS_MISMATCH = "LENS_MISMATCH"
+    SOURCE_ID_MISMATCH = "SOURCE_ID_MISMATCH"
     MUST_NOT_COVER_VIOLATION = "MUST_NOT_COVER_VIOLATION"
     VERBATIM_MISMATCH = "VERBATIM_MISMATCH"
     NUMERIC_UNGROUNDED = "NUMERIC_UNGROUNDED"
@@ -72,6 +74,7 @@ class CandidateClaim:
     doc_date: str | None
     effective_as_of: str
     source_url: str | None = None
+    pre_verified_source_id: str | None = None
     pre_verified_tier: AuthorityTier | None = None
     pre_verified_lens: JurisdictionLens | None = None
     is_superseded_doc: bool = False
@@ -292,6 +295,7 @@ class FourGateValidator:
                 )
             resolved_tier = candidate.pre_verified_tier
             resolved_lens = candidate.pre_verified_lens or JurisdictionLens.GLOBAL_MULTILATERAL
+            resolved_source_id = candidate.pre_verified_source_id
         else:
             ga = self.ledger_store.validate_gate_a(
                 candidate.source_url or "",
@@ -315,6 +319,38 @@ class FourGateValidator:
                 )
             resolved_tier = ga.tier
             resolved_lens = ga.lens
+            resolved_source_id = candidate.pre_verified_source_id or ga.source_id
+
+        if slot.allowed_lenses and (resolved_lens is None or resolved_lens not in slot.allowed_lenses):
+            allowed_str = ", ".join(sorted(x.value for x in slot.allowed_lenses))
+            return FourGateValidationResult(
+                passed=False,
+                resolved_tier=resolved_tier,
+                resolved_lens=resolved_lens,
+                gate_badges=tuple(badges),
+                failure_code=ValidationFailureCode.LENS_MISMATCH,
+                failure_detail=(
+                    f"Source lens '{resolved_lens.value if resolved_lens else 'NONE'}' not in "
+                    f"slot allowed_lenses [{allowed_str}]."
+                ),
+            )
+
+        if slot.allowed_source_ids and (
+            resolved_source_id is None or resolved_source_id.upper() not in slot.allowed_source_ids
+        ):
+            allowed_src_str = ", ".join(sorted(slot.allowed_source_ids))
+            return FourGateValidationResult(
+                passed=False,
+                resolved_tier=resolved_tier,
+                resolved_lens=resolved_lens,
+                gate_badges=tuple(badges),
+                failure_code=ValidationFailureCode.SOURCE_ID_MISMATCH,
+                failure_detail=(
+                    f"Source ID '{resolved_source_id or 'NONE'}' not in "
+                    f"slot allowed_source_ids [{allowed_src_str}]."
+                ),
+            )
+
         badges.append(f"A:T{int(resolved_tier) if resolved_tier else '?'}")
 
         # --- Gate B: Exact Verbatim Substring & `C-03` Numeric Grounding ---

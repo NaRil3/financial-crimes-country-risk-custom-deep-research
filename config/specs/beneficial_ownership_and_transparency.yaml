@@ -1,5 +1,6 @@
 section_id: beneficial_ownership_and_transparency
-version: "0.1"
+version: "0.2"
+taxonomy_category: FOUNDATIONAL_CONTROL_BASELINE
 title: Beneficial Ownership Transparency & Corporate Misuse Risk
 purpose: >
   Resolve statutory compliance (R.24), practical effectiveness (IO.5), structured

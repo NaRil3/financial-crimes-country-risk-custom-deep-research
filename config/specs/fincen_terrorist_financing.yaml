@@ -1,0 +1,115 @@
+section_id: fincen_terrorist_financing
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Foreign and Domestic Terrorist Financing
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Foreign and Domestic Terrorist Financing (CFT)"
+purpose: >
+  Resolve criminalization of terrorist financing (R.5), targeted financial sanctions
+  without delay under UNSCR 1267/1373 (R.6), non-profit sector risk-based oversight (R.8),
+  TF investigation/preventive effectiveness (IO.9 / IO.10), GI-TOC territorial & arms
+  indicators, and U.S.-nexus FinCEN CFT Advisories, OFAC SDGT/FTO designations, and INCSR findings.
+
+must_cover:
+  - id: r5_tf_offense_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.5 (Terrorist financing offense)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.5
+
+  - id: r6_tf_sanctions_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.6 (Targeted financial sanctions related to terrorism & TF)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.6
+
+  - id: io9_tf_investigation_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.9 (Terrorist financing investigation and prosecution)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.9
+
+  - id: io10_tf_prevention_npo_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.10 (TF preventive measures, TFS asset freezing & NPO protection)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.10
+
+  - id: ocindex_arms_trafficking_score
+    description: GI-TOC Global Organized Crime Index score for Arms Trafficking market exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: arms_trafficking
+
+  - id: ocindex_territorial_integrity_resilience
+    description: GI-TOC Global Organized Crime Index resilience score for Territorial Integrity and border control
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: territorial_integrity
+
+  - id: multilateral_cft_tfs_and_npo_findings
+    description: Multilateral or domestic primary findings on TF prosecutions (IO.9), implementation without delay of UNSCR 1267/1373 asset freezes (R.6/IO.10), and NPO risk posture
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.9
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "terrorist financing"
+      - "TF"
+      - "without delay"
+      - "Conclusions on IO.9"
+      - "UNSCR"
+
+  - id: us_nexus_tf_fincen_ofac_incsr
+    description: U.S.-nexus terrorist financing & sanctions exposure (FinCEN CFT Advisories/Alerts, OFAC SDGT/FTO designations, or US State Dept INCSR Vol. II CFT commentary)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "terrorist financing"
+      - "terrorism"
+      - "SDGT"
+      - "Foreign Terrorist Organization"
+      - "Hamas"
+      - "Hizballah"
+      - "ISIS"
+
+may_cover:
+  - id: r8_npo_abuse_tc_rating
+    depends_on: io10_tf_prevention_npo_rating
+    activate_on_verdicts: [RESOLVED]
+    description: Current FATF Technical Compliance rating and trajectory for R.8 (Non-profit organizations)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.8
+
+must_not_cover:
+  - id: wmd_proliferation_financing
+    belongs_to: fincen_proliferation_financing
+    forbidden_patterns:
+      - "\\bRecommendation 7\\b"
+      - "\\bR\\.7\\b"
+      - "\\bImmediate Outcome 11\\b"
+      - "\\bIO\\.11\\b"
+      - "\\bproliferation of weapons of mass destruction\\b"

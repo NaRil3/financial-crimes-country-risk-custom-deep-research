@@ -1,5 +1,6 @@
 section_id: fiu_and_aml_supervision
-version: "0.1"
+version: "0.2"
+taxonomy_category: FOUNDATIONAL_CONTROL_BASELINE
 title: Financial Intelligence Unit & AML/CFT Supervisory Posture
 purpose: >
   Resolve FIU technical compliance (R.29), financial-intelligence effectiveness (IO.6),

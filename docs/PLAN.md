@@ -47,3 +47,10 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 - [x] `[USER]` Define Subject Map YAML DAG loader (`load_subject_map_yaml`) and multi-source section specs (`config/specs/*.yaml`) extending `must_cover` / `may_cover` / `must_not_cover` where each subject requires a validated fact claim to resolve.
 - [x] `[LLM-DERIVED]` Implement deterministic Python Validator Gates A (Authority/Lens + `must_not_cover`), B (Verbatim Substring + `C-03` Numeric Grounding), and C (Temporal/Supersession) + Gate D (`RuleBasedEntailmentGuard` + grammar-locked local 14B–32B `LocalOpenAIGrammarJudge`) and bounded `K = 3` retry state machine (`SectionResearchOrchestrator`).
 - [x] `[USER]` Compile interlocked Markdown output tables (`Table A: Section Resolution Matrix` + `Table B: Evidence Audit Ledger` + `Table C: Rejection Audit Log`) via `scripts/run_section_research.py`.
+
+---
+
+## Milestone M6: FinCEN AML/CFT National Priorities Taxonomy (`10` Subject Maps & Multi-Section Runner) — `DONE` ([Issue #7](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/7))
+- [x] `[USER]` (`UD-017`) Adopt the 8 statutory **FinCEN AML/CFT National Priorities** (`31 U.S.C. § 5318(h)(4)(A)` / AMLA § 6101) alongside the 2 Foundational AML/CFT Control Baseline sections (`fiu_and_aml_supervision` & `beneficial_ownership_and_transparency`) as the clean-room open-source report section taxonomy (`10` specs total).
+- [x] `[USER]` (`UD-017`) Pair multilateral/domestic baseline slots (`FATF`, `OECD`, `GI-TOC`, `UN`, domestic FIU/supervisors) with explicit U.S.-nexus slots (`US-FINCEN-ADV` advisories/311/9714, `US-OFAC`, `US-INCSR`) in each FinCEN Priority section.
+- [x] `[LLM-DERIVED]` (`LD-014`) Enforce optional `allowed_lenses` and `allowed_source_ids` in `SubjectSlotSpec`, Gate A, and `SectionResearchOrchestrator` window gathering, and add `fincrime_research.specs.taxonomy` + `--fincen-priorities` / `--all-sections` batch execution to `scripts/run_section_research.py`.

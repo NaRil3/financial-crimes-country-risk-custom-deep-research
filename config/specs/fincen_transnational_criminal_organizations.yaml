@@ -1,0 +1,119 @@
+section_id: fincen_transnational_criminal_organizations
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Transnational Criminal Organization (TCO) Activity
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Transnational Criminal Organization (TCO) & Professional ML Networks"
+purpose: >
+  Resolve cross-border cash-courier controls (R.32), mutual legal assistance (R.37 / IO.2),
+  proceeds confiscation (IO.8), GI-TOC Organized Crime Actor & Criminality scores, TBML /
+  environmental-resource TCO laundering typologies, and U.S.-nexus FinCEN TCO/CMLN/TBML
+  Advisories, OFAC TCO designations, and INCSR Vol. II organized-crime findings.
+
+must_cover:
+  - id: r32_cash_couriers_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.32 (Cash couriers & cross-border physical currency/BNI)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.32
+
+  - id: io2_international_cooperation_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.2 (International cooperation, MLA & extradition against TCOs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.2
+
+  - id: ocindex_overall_criminality_score
+    description: GI-TOC Global Organized Crime Index composite Criminality score
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: criminality_avg
+
+  - id: ocindex_criminal_networks_score
+    description: GI-TOC Global Organized Crime Index score for Criminal Networks
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: criminal_networks
+
+  - id: ocindex_mafia_style_groups_score
+    description: GI-TOC Global Organized Crime Index score for Mafia-Style Groups
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: mafia_style_groups
+
+  - id: ocindex_foreign_actors_score
+    description: GI-TOC Global Organized Crime Index score for Foreign Criminal Actors
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: foreign_actors
+
+  - id: multilateral_tco_tbml_and_cash_smuggling_findings
+    description: Multilateral, investigative, or domestic primary findings on cross-border bulk cash, TBML, resource/environmental TCO laundering, and MLA cooperation (R.32 / IO.2 / GFI / GI-TOC)
+    slot_class: typology
+    minimum_tier: T3
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: R.32
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY, NGO_CIVIL_SOCIETY]
+    trigger_patterns:
+      - "cross-border"
+      - "cash"
+      - "organized crime"
+      - "transnational"
+      - "trade-based"
+      - "Criterion 32"
+      - "Weighting and Conclusion"
+
+  - id: us_nexus_tco_fincen_ofac_incsr
+    description: U.S.-nexus TCO & professional money-laundering network exposure (FinCEN TCO/CMLN/TBML Advisories, OFAC TCO sanctions, or INCSR Vol. II organized-crime ML assessment)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "transnational criminal"
+      - "TCO"
+      - "trade-based money laundering"
+      - "TBML"
+      - "bulk cash"
+      - "Chinese money laundering"
+      - "free trade zone"
+
+may_cover:
+  - id: ocindex_non_renewable_resource_crimes
+    depends_on: ocindex_overall_criminality_score
+    activate_on_verdicts: [RESOLVED]
+    description: GI-TOC Global Organized Crime Index score for Non-Renewable Resource Crimes (illicit gold, oil & mineral TCOs)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: non_renewable_resource_crimes
+
+must_not_cover:
+  - id: proliferation_financing_unscr
+    belongs_to: fincen_proliferation_financing
+    forbidden_patterns:
+      - "\\bRecommendation 7\\b"
+      - "\\bR\\.7\\b"
+      - "\\bImmediate Outcome 11\\b"
+      - "\\bIO\\.11\\b"

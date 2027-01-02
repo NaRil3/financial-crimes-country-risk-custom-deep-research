@@ -29,7 +29,11 @@ from fincrime_research.ledger import (
     seed_v03_ledger,
 )
 from fincrime_research.orchestrator import SectionResearchOrchestrator
-from fincrime_research.specs import load_subject_map_yaml
+from fincrime_research.specs import (
+    load_subject_map_yaml,
+    load_taxonomy_specs,
+    resolve_section_spec_path,
+)
 from fincrime_research.validation import FourGateValidator
 from fincrime_research.vault import (
     FatfVaultClient,
@@ -54,12 +58,24 @@ def _resolve_spec_path(section_arg: str) -> Path:
 def main() -> None:
     settings = Settings.from_env(dotenv_path=REPO_ROOT / ".env")
     parser = argparse.ArgumentParser(
-        description="Run validation-first FinCrime section research (<country_iso> <section> <min_pub_date>)"
+        description="Run validation-first FinCrime section research (<country_iso> <section|FINCEN_PRIORITIES|ALL> <min_pub_date>)"
     )
-    parser.add_argument("jurisdiction", help="ISO-2 ('PA'), ISO-3 ('PAN'), subdivision ('AE-DU'), or country name")
+    parser.add_argument(
+        "--list-sections",
+        action="store_true",
+        help="List all 10 registered sections (2 Control Baselines + 8 FinCEN National Priorities) and exit",
+    )
+    parser.add_argument(
+        "jurisdiction",
+        nargs="?",
+        default="",
+        help="ISO-2 ('PA'), ISO-3 ('PAN'), subdivision ('AE-DU'), or country name",
+    )
     parser.add_argument(
         "report_section",
-        help="Section spec ID (e.g., 'beneficial_ownership_and_transparency') or path to YAML file",
+        nargs="?",
+        default="ALL",
+        help="Section ID (e.g., 'fincen_corruption'), 'FINCEN_PRIORITIES' (all 8 priorities), 'ALL' (all 10 sections), or YAML path",
     )
     parser.add_argument(
         "min_pub_date",
@@ -101,8 +117,29 @@ def main() -> None:
     )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
     args = parser.parse_args()
+    specs_dir = REPO_ROOT / "config" / "specs"
 
-    spec = load_subject_map_yaml(_resolve_spec_path(args.report_section))
+    if args.list_sections:
+        for sp in load_taxonomy_specs(specs_dir):
+            badge = (
+                f"FinCEN Priority ({sp.fincen_priority_name})"
+                if sp.fincen_priority_name
+                else "Control Baseline"
+            )
+            print(f"{sp.section_id:<44} | {badge:<52} | {len(sp.slots)} slots")
+        return
+
+    if not args.jurisdiction:
+        parser.error("jurisdiction is required unless --list-sections is specified.")
+
+    sec_token = args.report_section.strip().upper()
+    if sec_token in ("ALL", "FULL_REPORT"):
+        specs = load_taxonomy_specs(specs_dir, include_baselines=True, include_fincen_priorities=True)
+    elif sec_token in ("FINCEN_PRIORITIES", "FINCEN"):
+        specs = load_taxonomy_specs(specs_dir, include_baselines=False, include_fincen_priorities=True)
+    else:
+        specs = (load_subject_map_yaml(resolve_section_spec_path(args.report_section, specs_dir)),)
+
     seed_dir = REPO_ROOT / "data" / "seeders"
 
     with AuthorityLedgerStore(":memory:") as ledger:
@@ -133,12 +170,12 @@ def main() -> None:
                 live_store=live_store,
                 incsr_store=incsr_store,
             )
-            deliverable = orchestrator.run_section(
+            deliverables = orchestrator.run_sections(
                 args.jurisdiction,
-                spec=spec,
+                specs=specs,
                 min_pub_date=args.min_pub_date or None,
             )
-            md = deliverable.to_markdown()
+            md = "\n\n---\n\n".join(d.to_markdown() for d in deliverables)
             if args.out:
                 out_p = Path(args.out)
                 out_p.parent.mkdir(parents=True, exist_ok=True)

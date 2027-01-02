@@ -38,7 +38,7 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── universal_authority_ledger.md   # Living Master Authority Ledger (v0.3) + 24-domain recon
 │   └── inventory_escalation_queue.md   # Non-machine-readable sites queued for Chromium/human inventory
 ├── config/
-│   └── specs/                          # Multi-source Subject Map YAML section specs (must_cover / must_not_cover)
+│   └── specs/                          # 10 clean-room Subject Map YAMLs (2 Control Baselines + 8 FinCEN National Priorities)
 ├── data/
 │   └── seeders/                        # Provenance-stamped OC Index (193), Egmont FIU (186) & BIS (63) JSONs
 ├── src/fincrime_research/
@@ -48,10 +48,10 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── orchestrator.py                 # End-to-end section state machine with K=3 validation retries
 │   ├── ingestion/                      # Crawlberg/Kreuzberg snapshotter, Markdown FSMs & live_evidence.db
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
-│   ├── specs/                          # Subject Map YAML DAG loader & cycle validator
+│   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
 │   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVaultStore & IncsrVintageStore
-├── tests/                              # Deterministic pytest unit & security suite (40 tests)
+├── tests/                              # Deterministic pytest unit & security suite (43 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section> <min_pub_date>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
@@ -74,17 +74,19 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`40 tests`):
+Run the portable unit and security hardening test suite (`43 tests`):
 
 ```bash
 python3 -m pytest
 ```
 
-Run an end-to-end validation-first Country Risk Report section (`<country_iso> <report_section> <oldest_acceptable_pub_date>`):
+List or run the clean-room **10-Section FinCEN AML/CFT National Priorities** taxonomy (`31 U.S.C. § 5318(h)(4)(A)` / AMLA § 6101 — 2 Foundational Control Baselines + 8 FinCEN National Priorities):
 
 ```bash
-python3 scripts/run_section_research.py PA beneficial_ownership_and_transparency 2023-01-01
-python3 scripts/run_section_research.py USA fiu_and_aml_supervision 2024-01-01
+python3 scripts/run_section_research.py --list-sections
+python3 scripts/run_section_research.py PA fincen_corruption 2023-01-01
+python3 scripts/run_section_research.py PA FINCEN_PRIORITIES 2023-01-01
+python3 scripts/run_section_research.py USA ALL 2024-01-01
 ```
 
 Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across all 24 Universal Authority Ledger v0.3 domains:

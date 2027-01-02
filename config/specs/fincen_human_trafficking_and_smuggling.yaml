@@ -1,0 +1,103 @@
+section_id: fincen_human_trafficking_and_smuggling
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Human Trafficking and Human Smuggling
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Human Trafficking, Forced Labor & Migrant Smuggling Proceeds"
+purpose: >
+  Resolve suspicious-transaction reporting obligations (R.20), FI/MSB preventive-measure
+  effectiveness (IO.4), GI-TOC Human Trafficking, Human Smuggling & Victim Support indicators,
+  multilateral/domestic trafficking-proceeds red-flag detection, and U.S.-nexus FinCEN Human
+  Trafficking/Smuggling Advisories, OFAC designations, and INCSR Vol. II findings.
+
+must_cover:
+  - id: r20_str_reporting_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.20 (Reporting of suspicious transactions)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.20
+
+  - id: io4_preventive_measures_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.4 (Preventive measures & STR reporting across FIs, MSBs, and DNFBPs)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.4
+
+  - id: ocindex_human_trafficking_score
+    description: GI-TOC Global Organized Crime Index score for Human Trafficking market exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: human_trafficking
+
+  - id: ocindex_human_smuggling_score
+    description: GI-TOC Global Organized Crime Index score for Human Smuggling market exposure
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: human_smuggling
+
+  - id: ocindex_victim_witness_support_resilience
+    description: GI-TOC Global Organized Crime Index resilience score for Victim and Witness Support
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: victim_and_witness_support
+
+  - id: multilateral_trafficking_msb_and_str_findings
+    description: Multilateral or domestic primary findings on FI/MSB preventive controls, remittance-corridor STR reporting, and human trafficking/smuggling financial investigations (IO.4 / R.20)
+    slot_class: supervisory_effectiveness
+    minimum_tier: T2
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.4
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY, NGO_CIVIL_SOCIETY]
+    trigger_patterns:
+      - "human trafficking"
+      - "smuggling"
+      - "money value transfer"
+      - "MVTS"
+      - "suspicious transaction"
+      - "Conclusions on IO.4"
+
+  - id: us_nexus_human_trafficking_smuggling_fincen_incsr
+    description: U.S.-nexus human trafficking, forced labor & migrant smuggling financial advisories (FinCEN Human Trafficking/Smuggling Advisories, OFAC designations, or INCSR Vol. II findings)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "human trafficking"
+      - "human smuggling"
+      - "migrant smuggling"
+      - "forced labor"
+      - "sex trafficking"
+
+must_not_cover:
+  - id: wmd_proliferation_sanctions
+    belongs_to: fincen_proliferation_financing
+    forbidden_patterns:
+      - "\\bRecommendation 7\\b"
+      - "\\bR\\.7\\b"
+      - "\\bImmediate Outcome 11\\b"
+      - "\\bIO\\.11\\b"
+
+  - id: corporate_ubo_registry_design
+    belongs_to: beneficial_ownership_and_transparency
+    forbidden_patterns:
+      - "\\bRecommendation 24\\b"
+      - "\\bR\\.24\\b"
+      - "\\bImmediate Outcome 5\\b"
+      - "\\bIO\\.5\\b"

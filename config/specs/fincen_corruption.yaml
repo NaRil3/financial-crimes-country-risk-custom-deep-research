@@ -1,0 +1,116 @@
+section_id: fincen_corruption
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Corruption
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Corruption, Bribery & Kleptocracy Proceeds"
+purpose: >
+  Resolve PEP due-diligence compliance (R.12), international anti-corruption treaty
+  implementation (R.36 / UNCAC), corruption-predicate ML prosecution & asset recovery
+  effectiveness (IO.7 / IO.8), GI-TOC state-embedded actor & transparency metrics, and
+  U.S.-nexus FinCEN Kleptocracy / OFAC Global Magnitsky / INCSR corruption findings.
+
+must_cover:
+  - id: r12_pep_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.12 (Politically Exposed Persons)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.12
+
+  - id: r36_uncac_instruments_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.36 (International instruments including UNCAC)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.36
+
+  - id: io8_confiscation_recovery_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.8 (confiscation & recovery of proceeds of corruption/crime)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.8
+
+  - id: ocindex_state_embedded_actors_score
+    description: GI-TOC Global Organized Crime Index score for State-Embedded Criminal Actors
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: state_embedded_actors
+
+  - id: ocindex_gov_transparency_resilience
+    description: GI-TOC Global Organized Crime Index resilience score for Government Transparency and Accountability
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: government_transparency_and_accountability
+
+  - id: multilateral_pep_and_corruption_ml_findings
+    description: Multilateral or domestic primary findings on PEP controls (R.12), foreign/domestic bribery enforcement (OECD WGB / StAR), and corruption ML prosecutions
+    slot_class: supervisory_effectiveness
+    minimum_tier: T2
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: R.12
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "politically exposed"
+      - "PEP"
+      - "corruption"
+      - "bribery"
+      - "Criterion 12"
+      - "Weighting and Conclusion"
+
+  - id: us_nexus_corruption_fincen_ofac_incsr
+    description: U.S.-nexus corruption & kleptocracy exposure (FinCEN Advisories/311, OFAC Global Magnitsky designations, or US State Dept INCSR Vol. II corruption ML assessment)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "corruption"
+      - "kleptocracy"
+      - "bribery"
+      - "public officials"
+      - "Global Magnitsky"
+      - "senior foreign political"
+
+may_cover:
+  - id: ti_cpi_corruption_index
+    depends_on: ocindex_state_embedded_actors_score
+    activate_on_verdicts: [RESOLVED]
+    description: Transparency International Corruption Perceptions Index (CPI) score and rank when ingested into Indices Vault
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: TI-CPI
+    indicator_id: cpi_score
+
+must_not_cover:
+  - id: proliferation_wmd_sanctions
+    belongs_to: fincen_proliferation_financing
+    forbidden_patterns:
+      - "\\bRecommendation 7\\b"
+      - "\\bR\\.7\\b"
+      - "\\bImmediate Outcome 11\\b"
+      - "\\bIO\\.11\\b"
+      - "\\bweapons of mass destruction\\b"
+
+  - id: terrorist_financing_offense
+    belongs_to: fincen_terrorist_financing
+    forbidden_patterns:
+      - "\\bRecommendation 5\\b"
+      - "\\bR\\.5\\b"
+      - "\\bImmediate Outcome 9\\b"
+      - "\\bIO\\.9\\b"

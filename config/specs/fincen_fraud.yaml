@@ -1,0 +1,102 @@
+section_id: fincen_fraud
+version: "0.2"
+taxonomy_category: FINCEN_NATIONAL_PRIORITY
+fincen_priority_name: Fraud
+statutory_basis: "31 U.S.C. § 5318(h)(4)(A) / AMLA § 6101 — FinCEN AML/CFT National Priorities"
+title: "FinCEN Priority: Fraud, Scam Syndicates & Economic Crime Proceeds"
+purpose: >
+  Resolve ML predicate criminalization including fraud & tax offenses (R.3), customer
+  due-diligence obligations (R.10), fraud-proceeds ML prosecution effectiveness (IO.7),
+  GI-TOC Financial Crimes & Counterfeit Goods exposure, and U.S.-nexus FinCEN BEC/Investment
+  Scam Advisories, OFAC scam-operation sanctions, and INCSR fraud findings.
+
+must_cover:
+  - id: r3_ml_offense_predicates_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.3 (Money laundering offense & predicate crime coverage)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.3
+
+  - id: r10_cdd_tc_rating
+    description: Current FATF Technical Compliance rating and trajectory for R.10 (Customer due diligence)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: R.10
+
+  - id: io7_ml_prosecution_rating
+    description: Current FATF Effectiveness rating and trajectory for IO.7 (Money laundering investigation and prosecution across major predicates)
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: deterministic_fatf_truth
+    fatf_metric: IO.7
+
+  - id: ocindex_financial_crimes_market_score
+    description: GI-TOC Global Organized Crime Index score for Financial Crimes (fraud, embezzlement, tax evasion & scam schemes)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: financial_crimes
+
+  - id: ocindex_counterfeit_goods_score
+    description: GI-TOC Global Organized Crime Index score for Trade in Counterfeit Goods
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: GITOC-OCI
+    indicator_id: trade_in_counterfeit_goods
+
+  - id: multilateral_fraud_predicate_ml_findings
+    description: Multilateral or domestic primary findings on fraud/tax predicate ML investigations, typology prevalence, and conviction alignment under IO.7 / R.3
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    fatf_metric: IO.7
+    allowed_lenses: [GLOBAL_MULTILATERAL, DOMESTIC_PRIMARY]
+    trigger_patterns:
+      - "fraud"
+      - "predicate"
+      - "tax"
+      - "money laundering investigations"
+      - "Conclusions on IO.7"
+
+  - id: us_nexus_fraud_fincen_ofac_incsr
+    description: U.S.-nexus fraud & scam exposure (FinCEN BEC, Check, Identity, Elder, or Pig-Butchering Fraud Advisories, OFAC scam-compound sanctions, or INCSR Vol. II fraud findings)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [US_CENTRIC]
+    allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
+    trigger_patterns:
+      - "fraud"
+      - "scam"
+      - "business email compromise"
+      - "lottery"
+      - "cyber-enabled financial"
+      - "ponzi"
+
+must_not_cover:
+  - id: beneficial_ownership_registry_design
+    belongs_to: beneficial_ownership_and_transparency
+    forbidden_patterns:
+      - "\\bRecommendation 24\\b"
+      - "\\bR\\.24\\b"
+      - "\\bImmediate Outcome 5\\b"
+      - "\\bIO\\.5\\b"
+
+  - id: terrorist_financing_sanctions
+    belongs_to: fincen_terrorist_financing
+    forbidden_patterns:
+      - "\\bRecommendation 6\\b"
+      - "\\bR\\.6\\b"
+      - "\\bImmediate Outcome 9\\b"
+      - "\\bIO\\.9\\b"
