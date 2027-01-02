@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fincrime-country-risk-research"
-version = "0.3.0"
+version = "0.4.0"
 description = "Validation-first, prose-free Financial Crimes Country Risk deep research platform."
 readme = "README.md"
 license = { file = "LICENSE" }

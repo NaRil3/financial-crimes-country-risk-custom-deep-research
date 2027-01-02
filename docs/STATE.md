@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v1.6)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..022` active; `LD-001..016` `RATIFIED`, `LD-017` `PROVISIONAL` (`1` item pending user review). |
+| **Governance & Decision Segregation** | `COMPLETE (v1.7)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..023` active; `LD-001..017` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 27+ profiled domains (including `sanctionslist.fcdo.gov.uk` & `oecd-ilibrary.org`). |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **53 portable unit tests passing**, including SSRF/XML/archive guards ([`security.py`](../src/fincrime_research/security.py)), FinCEN 10-section lens isolation, Strict-OOXML CPI, WB-WGI JSON, Basel AML PDF/XLSX/CSV, OECD WGB Phase 1–4 supersession, UN/EU/UK/WB official feeds, and multi-country table bleed protection. |
@@ -36,6 +36,6 @@
 
 ## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **Provisional Implementation Default Pending User Ratification**: `LD-017` (`BASEL-AML` `CC BY-NC-ND 4.0` user-supplied PDF/CSV/XLSX boundary & `OECD-WGB` Crossref `10.1787` `CC0-1.0` 46-Party Phase 1–4 supersession cataloger). `LD-001` through `LD-016` are all `RATIFIED`.
+* **v0.4.0 Provisional Queue Cleared**: `LD-001` through `LD-017` are all `RATIFIED` (`UD-016`, `UD-019`, `UD-021`, `UD-023`).
 * **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
