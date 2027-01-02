@@ -59,7 +59,7 @@ Every source registered in the Master Ledger carries six deterministic routing a
 | `GFI` | **Global Financial Integrity** (TBML, Trade Misinvoicing / IFF Value Gaps, Wildlife/Resource Flows) | `gfintegrity.org` | `T2` | `SITEMAP_DELTA` (`wp-sitemap-posts-report-1.xml`, `APPEND_ONLY_TIMELINE`) | `NGO_CIVIL_SOCIETY` | `typology`, `risk_index` (IFF estimates) |
 | `TJN-FSI` | **Tax Justice Network** — *Financial Secrecy Index (FSI)*, *Corporate Tax Haven Index (CTHI)* & Research | `taxjustice.net`, `fsi.taxjustice.net`, `cthi.taxjustice.net` | `T2` | `SPA_TEMPLATE_OR_BULK` (FSI/CTHI bulk tables) + `SITEMAP_DELTA` (`taxjustice.net`) | `NGO_CIVIL_SOCIETY` | `risk_index`, `statutory` *(pointer/corroboration for BO & tax secrecy)* |
 | `OXPECKERS` | **Oxpeckers Investigative Environmental Journalism** & **#WildEye** (Wildlife/Environmental Crime Court & Seizure Tracker) | `oxpeckers.org`, `global.wildeye.oxpeckers.org` | `T3` | `SITEMAP_DELTA` (`oxpeckers.org/sitemap.xml`, `APPEND_ONLY_TIMELINE`) | `NGO_CIVIL_SOCIETY` | `typology`, `incident_enforcement` (environmental predicate offenses) |
-| `ENV-COMPANIONS` | *[Proposed]* **EIA** (Environmental Investigation Agency), **TRAFFIC**, **UNODC Wildlife/Forest Crime**, **Global Witness** | `eia-international.org`, `traffic.org`, `unodc.org`, `globalwitness.org` | `T2/T3` | `LIVE_CRAWLBERG` | `GLOBAL_MULTILATERAL` / `NGO_CIVIL_SOCIETY` | `typology`, `incident_enforcement` |
+| `ENV-COMPANIONS` | **EIA** (Environmental Investigation Agency), **TRAFFIC**, **UNODC Wildlife/Forest Crime**, **Global Witness** | `eia-international.org`, `traffic.org`, `unodc.org`, `globalwitness.org` | `T2/T3` | `LIVE_CRAWLBERG` | `GLOBAL_MULTILATERAL` / `NGO_CIVIL_SOCIETY` | `typology`, `incident_enforcement` |
 
 ---
 

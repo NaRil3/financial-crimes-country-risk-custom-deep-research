@@ -36,6 +36,9 @@ def test_v03_ratified_sources_present(seeded_store: AuthorityLedgerStore):
         "GFI",
         "TJN-FSI",
         "OXPECKERS",
+        "UNODC-ENV",
+        "ENV-COMPANIONS",
+        "IOSCO-DIRECTORY",
         "US-INCSR",
         "US-FINCEN-ADV",
     }

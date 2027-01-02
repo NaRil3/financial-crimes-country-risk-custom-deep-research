@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v0.8)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..015` active; `LD-001..013` tracked as `PROVISIONAL`. |
+| **Governance & Decision Segregation** | `COMPLETE (v1.0)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..016` active; `LD-001..013` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 25+ profiled domains. |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **40 portable unit tests passing (`0.62s`)**, including SSRF, XML DTD, gzip-bomb, and XLSX archive security guards ([`security.py`](../src/fincrime_research/security.py)). |
@@ -34,6 +34,7 @@
 
 ---
 
-## 3. Open User Review Queue (No Blockers, Optional Ratification)
+## 3. Open User Review Queue (No Blockers)
 
-* Review `LD-001` through `LD-006` in [`docs/DECISIONS.md`](DECISIONS.md) at any time to ratify or override provisional LLM choices (including whether to add Sanctions, OECD Bribery, Transparency International CPI, and Basel AML Index into Ledger v0.3).
+* **v0.1.0 Provisional Queue Cleared**: `LD-001` through `LD-013` were all reviewed and ratified under `UD-016` (`2027-01-01`).
+* **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
