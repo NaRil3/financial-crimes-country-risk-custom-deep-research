@@ -83,6 +83,25 @@ may_cover:
     index_id: TJN-FSI
     indicator_id: secrecy_score
 
+  - id: investigative_corporate_secrecy_and_bo_findings
+    depends_on: ocindex_financial_crimes_score
+    activate_on_verdicts: [RESOLVED]
+    description: Harvested research findings on corporate secrecy, shell-company misuse, and beneficial-ownership reform gaps (Tax Justice Network, GFI, World Bank StAR, TI, GI-TOC)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL, NGO_CIVIL_SOCIETY]
+    allowed_source_ids: [TJN-FSI, GFI, TI-CPI, WB-STAR, GITOC-OCI]
+    trigger_patterns:
+      - "beneficial ownership"
+      - "anonymous"
+      - "shell"
+      - "secrecy"
+      - "company"
+      - "corporate"
+      - "financial crime"
+
 must_not_cover:
   - id: legal_arrangements_trusts
     belongs_to: beneficial_ownership_legal_arrangements

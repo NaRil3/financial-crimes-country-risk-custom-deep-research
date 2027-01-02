@@ -133,6 +133,14 @@ class LiveEvidenceStore:
     def __exit__(self, exc_type, exc, tb) -> None:
         self.close()
 
+    def has_snapshot_for_url(self, source_url: str) -> bool:
+        """Return True if `source_url` has already been fetched (cached or negative-cached)."""
+        row = self._conn.execute(
+            "SELECT 1 FROM web_snapshots WHERE source_url = ? LIMIT 1",
+            (source_url,),
+        ).fetchone()
+        return row is not None
+
     def save_snapshot_and_slices(
         self,
         snapshot: FrozenMarkdownSnapshot,

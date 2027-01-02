@@ -209,11 +209,12 @@ class CrawlbergKreuzbergExtractor:
         self.prefer_crawlberg = prefer_crawlberg
         self._now_fn = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
         self._robots_cache: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots_transport_errors: dict[str, str] = {}
 
     def _is_allowed_by_robots(self, url: str) -> bool:
         parsed = urllib.parse.urlsplit(url)
         origin = f"{parsed.scheme}://{parsed.netloc}"
-        if origin not in self._robots_cache:
+        if origin not in self._robots_cache and origin not in self._robots_transport_errors:
             rob_res = self.fetcher(f"{origin}/robots.txt")
             if rob_res.status == 200:
                 rp = urllib.robotparser.RobotFileParser()
@@ -221,12 +222,19 @@ class CrawlbergKreuzbergExtractor:
                 self._robots_cache[origin] = rp
             elif rob_res.status == 404:
                 self._robots_cache[origin] = None
+            elif rob_res.status is None:
+                # Transport/DNS failure: still fail-closed (do not fetch target), but record
+                # as transport error rather than false-positive ROBOTS_DISALLOWED
+                self._robots_transport_errors[origin] = rob_res.error or "DNS/transport error"
+                return False
             else:
                 # Conservative: if robots.txt returns 401/403, treat automated fetch as disallowed
                 rp_deny = urllib.robotparser.RobotFileParser()
                 rp_deny.parse(["User-agent: *", "Disallow: /"])
                 self._robots_cache[origin] = rp_deny
 
+        if origin in self._robots_transport_errors:
+            return False
         rp_cached = self._robots_cache[origin]
         return True if rp_cached is None else rp_cached.can_fetch(USER_AGENT, url)
 
@@ -319,6 +327,27 @@ class CrawlbergKreuzbergExtractor:
 
         # 2. Single-pass `robots.txt` check + `kreuzberg` Rust conversion
         if not self._is_allowed_by_robots(url):
+            parsed_u = urllib.parse.urlsplit(url)
+            origin = f"{parsed_u.scheme}://{parsed_u.netloc}"
+            transport_err = self._robots_transport_errors.get(origin)
+            if transport_err is not None:
+                t_sha = hashlib.sha256(f"TRANSPORT_ERR:{url}".encode("utf-8")).hexdigest()
+                return FrozenMarkdownSnapshot(
+                    snapshot_sha256=t_sha,
+                    source_url=url,
+                    source_id=source_id,
+                    jurisdiction_iso=jurisdiction_iso,
+                    authority_tier=authority_tier,
+                    pub_date=pub_date,
+                    fetched_at=now_iso,
+                    title=None,
+                    markdown_body="",
+                    headings=(),
+                    outbound_pdf_urls=(),
+                    http_status=None,
+                    robots_disallowed=False,
+                    fetch_error=f"robots.txt unreachable: {transport_err}",
+                )
             empty_sha = hashlib.sha256(f"ROBOTS_DISALLOWED:{url}".encode("utf-8")).hexdigest()
             return FrozenMarkdownSnapshot(
                 snapshot_sha256=empty_sha,

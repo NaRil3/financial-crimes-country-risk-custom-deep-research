@@ -20,6 +20,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
+from fincrime_research.ingestion.lead_fetcher import OnDemandLeadFetcher
 from fincrime_research.ingestion.live_store import LiveEvidenceStore
 from fincrime_research.ledger.iso_matcher import extract_iso_codes_from_text
 from fincrime_research.models import AuthorityTier, JurisdictionLens
@@ -278,6 +279,7 @@ class SectionResearchOrchestrator:
         extractor: ClaimExtractor | None = None,
         live_store: LiveEvidenceStore | None = None,
         incsr_store: IncsrVintageStore | None = None,
+        lead_fetcher: OnDemandLeadFetcher | None = None,
         max_retries_per_slot: int = 3,
     ) -> None:
         self.preflight_resolver = preflight_resolver
@@ -285,6 +287,7 @@ class SectionResearchOrchestrator:
         self.extractor = extractor or DeterministicVerbatimClaimExtractor()
         self.live_store = live_store
         self.incsr_store = incsr_store
+        self.lead_fetcher = lead_fetcher
         self.max_retries_per_slot = max_retries_per_slot
         self.compiler = SectionDeliverableCompiler(
             validator=validator,
@@ -296,12 +299,48 @@ class SectionResearchOrchestrator:
         self,
         slot: SubjectSlotSpec,
         dossier: CountryPreflightDossier,
+        min_pub_date: str | None = None,
     ) -> list[EvidenceWindow]:
         windows: list[EvidenceWindow] = []
 
-        # 1. Tier-1 Live Evidence slices (most recent domestic/web/US-nexus captures checked first)
+        # 1. Tier-1 Live Evidence slices (with on-demand country lead fetch when uncached / delta-flagged)
         if self.live_store is not None:
             src_filter = tuple(sorted(slot.allowed_source_ids)) if slot.allowed_source_ids else None
+
+            if self.lead_fetcher is not None:
+                hinted = self.live_store.query_slices(
+                    jurisdiction_iso=dossier.canonical_iso2,
+                    slot_hint=slot.slot_id,
+                    source_ids=src_filter,
+                    limit=4,
+                )
+                needs_delta = bool(
+                    slot.fatf_metric and slot.fatf_metric in dossier.metrics_requiring_web_delta
+                )
+                needs_non_fatf_lead = slot.fatf_metric is None or bool(slot.allowed_source_ids)
+                has_matching_src_slice = False
+                if slot.allowed_source_ids:
+                    existing_src = self.live_store.query_slices(
+                        jurisdiction_iso=dossier.canonical_iso2,
+                        source_ids=src_filter,
+                        limit=12,
+                    )
+                    if slot.trigger_patterns and existing_src:
+                        t_rx = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+                        has_matching_src_slice = any(
+                            any(rx.search(f"{s.micro_header}\n{s.raw_body}") for rx in t_rx)
+                            for s in existing_src
+                        )
+                    else:
+                        has_matching_src_slice = bool(existing_src)
+
+                if not hinted and (needs_delta or (needs_non_fatf_lead and not has_matching_src_slice)):
+                    self.lead_fetcher.ensure_leads_fetched_for_slot(
+                        slot,
+                        dossier,
+                        min_pub_date=min_pub_date,
+                    )
+
             slices = self.live_store.query_slices(
                 jurisdiction_iso=dossier.canonical_iso2,
                 slot_hint=slot.slot_id,
@@ -321,17 +360,44 @@ class SectionResearchOrchestrator:
                     limit=24,
                 )
 
-            if slot.allowed_source_ids and slot.trigger_patterns and slices:
+            # Pre-filter live slices by Gate A (tier, slot_class, and allowed_lenses) so cached
+            # US_CENTRIC or unrelated-class slices in live_evidence.db never starve valid
+            # multilateral/FATF/domestic windows of the bounded K=3 slot retry budget.
+            gate_a_slices = []
+            for sl_cand in slices:
+                ga = self.validator.ledger_store.validate_gate_a(
+                    sl_cand.source_url,
+                    minimum_tier=slot.minimum_tier,
+                    slot_class=slot.slot_class,
+                    jurisdiction_iso=dossier.canonical_iso2,
+                )
+                if not ga.passed:
+                    continue
+                if slot.allowed_lenses and (ga.lens is None or ga.lens not in slot.allowed_lenses):
+                    continue
+                gate_a_slices.append(sl_cand)
+            slices = gate_a_slices
+
+            if slot.trigger_patterns and slices:
                 trig_res = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
 
-                def _score_slice(sl_item) -> tuple[int, str]:
+                def _hit_count(sl_item) -> int:
                     hay = f"{sl_item.micro_header}\n{sl_item.raw_body}"
-                    hits = sum(1 for rx in trig_res if rx.search(hay))
-                    return (hits, sl_item.pub_date or "")
+                    return sum(1 for rx in trig_res if rx.search(hay))
 
-                slices = [
-                    s for s in sorted(slices, key=_score_slice, reverse=True) if _score_slice(s)[0] > 0
-                ]
+                if slot.allowed_source_ids:
+                    slices = [
+                        s
+                        for s in sorted(
+                            slices,
+                            key=lambda x: (_hit_count(x), x.pub_date or ""),
+                            reverse=True,
+                        )
+                        if _hit_count(s) > 0
+                    ]
+                else:
+                    # Stable descending sort by trigger-hit count (preserves insertion order on ties)
+                    slices = sorted(slices, key=_hit_count, reverse=True)
 
             target_isos_tuple = tuple(
                 dict.fromkeys([dossier.canonical_iso2.upper(), dossier.parent_iso2.upper()])
@@ -433,7 +499,7 @@ class SectionResearchOrchestrator:
             if slot.resolution != ResolutionMechanism.VALIDATED_CLAIM:
                 continue
 
-            windows = self._gather_windows_for_slot(slot, dossier)
+            windows = self._gather_windows_for_slot(slot, dossier, min_pub_date=min_pub_date)
             attempted_candidates: list[CandidateClaim] = []
             feedback: str | None = None
             attempts = 0

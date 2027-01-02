@@ -218,7 +218,7 @@ LEDGER_SOURCES_V03: tuple[LedgerSource, ...] = (
         supersession_rule=SupersessionRule.ANNUAL_VINTAGE,
         lens=JurisdictionLens.NGO_CIVIL_SOCIETY,
         allowed_slot_classes=frozenset(
-            {SlotClass.RISK_INDEX, SlotClass.SUPERVISORY_EFFECTIVENESS}
+            {SlotClass.RISK_INDEX, SlotClass.SUPERVISORY_EFFECTIVENESS, SlotClass.TYPOLOGY}
         ),
     ),
     LedgerSource(
@@ -271,7 +271,9 @@ LEDGER_SOURCES_V03: tuple[LedgerSource, ...] = (
         ingestion_mode=IngestionMode.SPA_TEMPLATE_OR_BULK,
         supersession_rule=SupersessionRule.ANNUAL_VINTAGE,
         lens=JurisdictionLens.NGO_CIVIL_SOCIETY,
-        allowed_slot_classes=frozenset({SlotClass.RISK_INDEX, SlotClass.STATUTORY}),
+        allowed_slot_classes=frozenset(
+            {SlotClass.RISK_INDEX, SlotClass.STATUTORY, SlotClass.TYPOLOGY}
+        ),
     ),
     LedgerSource(
         source_id="OXPECKERS",

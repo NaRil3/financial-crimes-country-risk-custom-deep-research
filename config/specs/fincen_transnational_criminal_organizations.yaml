@@ -109,6 +109,27 @@ may_cover:
     index_id: GITOC-OCI
     indicator_id: non_renewable_resource_crimes
 
+  - id: investigative_tbml_iff_and_environmental_tco_typologies
+    depends_on: ocindex_overall_criminality_score
+    activate_on_verdicts: [RESOLVED]
+    description: Harvested research & investigative findings on TBML, illicit financial flows, wildlife/forestry/mineral trafficking, and TCO networks (GFI, GI-TOC Country Profile, UNODC, Oxpeckers, EIA/TRAFFIC)
+    slot_class: typology
+    minimum_tier: T3
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL, NGO_CIVIL_SOCIETY]
+    allowed_source_ids: [GFI, GITOC-OCI, GITOC-REP, UNODC-ENV, OXPECKERS, ENV-COMPANIONS]
+    trigger_patterns:
+      - "trafficking"
+      - "illicit"
+      - "trade"
+      - "wildlife"
+      - "criminal"
+      - "smuggling"
+      - "laundering"
+      - "gold"
+      - "timber"
+
 must_not_cover:
   - id: proliferation_financing_unscr
     belongs_to: fincen_proliferation_financing

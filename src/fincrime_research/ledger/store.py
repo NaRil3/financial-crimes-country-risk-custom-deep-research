@@ -150,6 +150,22 @@ class AuthorityLedgerStore:
         if self.db_path != ":memory:":
             self._conn.execute("PRAGMA journal_mode = WAL;")
         self._conn.executescript(SCHEMA_DDL)
+        self._migrate_legacy_schema()
+        self._conn.execute("PRAGMA foreign_keys = ON;")
+
+    def _migrate_legacy_schema(self) -> None:
+        """Idempotently upgrade M1 `authority_ledger.db` files missing M2 `country_authorities` columns."""
+        ca_cols = {
+            r["name"]
+            for r in self._conn.execute("PRAGMA table_info(country_authorities)").fetchall()
+        }
+        with self._conn:
+            if "homepage_url" not in ca_cols:
+                self._conn.execute(
+                    "ALTER TABLE country_authorities ADD COLUMN homepage_url TEXT NOT NULL DEFAULT ''"
+                )
+            if "status_note" not in ca_cols:
+                self._conn.execute("ALTER TABLE country_authorities ADD COLUMN status_note TEXT")
 
     def close(self) -> None:
         self._conn.close()

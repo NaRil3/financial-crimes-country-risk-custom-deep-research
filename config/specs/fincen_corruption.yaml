@@ -139,6 +139,26 @@ must_cover:
       - "human rights"
       - "sanctions"
 
+may_cover:
+  - id: cross_border_asset_recovery_and_iff_research
+    depends_on: ti_cpi_corruption_index
+    activate_on_verdicts: [RESOLVED]
+    description: Multilateral & research-institute findings on stolen asset recovery, procurement corruption, and corruption-linked illicit financial flows (World Bank StAR, GFI, Basel Governance, TI, GI-TOC)
+    slot_class: typology
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL, NGO_CIVIL_SOCIETY]
+    allowed_source_ids: [WB-STAR, GFI, BASEL-AML, TI-CPI, GITOC-OCI]
+    trigger_patterns:
+      - "corruption"
+      - "asset recovery"
+      - "bribery"
+      - "procurement"
+      - "confiscation"
+      - "illicit"
+      - "public"
+
 must_not_cover:
   - id: proliferation_wmd_sanctions
     belongs_to: fincen_proliferation_financing

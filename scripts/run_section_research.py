@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from fincrime_research.config import Settings
-from fincrime_research.ingestion import LiveEvidenceStore
+from fincrime_research.ingestion import LiveEvidenceStore, OnDemandLeadFetcher
 from fincrime_research.ledger import (
     AuthorityLedgerStore,
     bootstrap_authorities_from_fatf_vault,
@@ -85,6 +85,15 @@ def main() -> None:
         help="Oldest acceptable publication date YYYY-MM-DD (optional)",
     )
     parser.add_argument(
+        "--ledger-db",
+        default=(
+            str(settings.authority_ledger_db_path)
+            if settings.authority_ledger_db_path.is_file()
+            else ":memory:"
+        ),
+        help="Path to persistent authority_ledger.db containing harvested sitemaps (default: AUTHORITY_LEDGER_DB_PATH or :memory:)",
+    )
+    parser.add_argument(
         "--fatf-db",
         default=str(settings.fatf_rag_db_path) if settings.fatf_rag_db_path else "",
         help="Read-only path to fatf_rag.db (default: FATF_RAG_DB_PATH)",
@@ -116,6 +125,23 @@ def main() -> None:
         ),
         help="Optional path to incsr_vault.db",
     )
+    parser.add_argument(
+        "--fetch-live-leads",
+        action="store_true",
+        help="Enable bounded on-demand Crawlberg/Kreuzberg fetching of uncached country leads from authority_ledger.db into live_evidence.db",
+    )
+    parser.add_argument(
+        "--max-fetches-per-slot",
+        type=int,
+        default=2,
+        help="Maximum live HTTP fetches per unresolved slot when --fetch-live-leads is active (default: 2)",
+    )
+    parser.add_argument(
+        "--max-fetches-per-run",
+        type=int,
+        default=12,
+        help="Maximum total live HTTP fetches per CLI run when --fetch-live-leads is active (default: 12)",
+    )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
     args = parser.parse_args()
     specs_dir = REPO_ROOT / "config" / "specs"
@@ -143,7 +169,9 @@ def main() -> None:
 
     seed_dir = REPO_ROOT / "data" / "seeders"
 
-    with AuthorityLedgerStore(":memory:") as ledger:
+    live_db_target = args.live_db or (":memory:" if args.fetch_live_leads else "")
+
+    with AuthorityLedgerStore(args.ledger_db) as ledger:
         seed_v03_ledger(ledger)
         oci_data = json.loads((seed_dir / "ocindex_countries.json").read_text(encoding="utf-8"))
         register_ocindex_inventory_in_store(ledger, oci_data["countries"])
@@ -155,12 +183,23 @@ def main() -> None:
 
         fatf_vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
         idx_vault = IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None
-        live_store = LiveEvidenceStore(args.live_db) if args.live_db else None
+        live_store = LiveEvidenceStore(live_db_target) if live_db_target else None
         incsr_store = IncsrVintageStore(args.incsr_db, read_only=True) if args.incsr_db else None
 
         try:
             if fatf_vault is not None:
                 bootstrap_authorities_from_fatf_vault(ledger, fatf_vault)
+
+            lead_fetcher = (
+                OnDemandLeadFetcher(
+                    ledger_store=ledger,
+                    live_store=live_store,
+                    max_fetches_per_slot=args.max_fetches_per_slot,
+                    max_fetches_per_run=args.max_fetches_per_run,
+                )
+                if (args.fetch_live_leads and live_store is not None)
+                else None
+            )
 
             resolver = PreflightTruthResolver(
                 ledger_store=ledger,
@@ -173,6 +212,7 @@ def main() -> None:
                 validator=validator,
                 live_store=live_store,
                 incsr_store=incsr_store,
+                lead_fetcher=lead_fetcher,
             )
             deliverables = orchestrator.run_sections(
                 args.jurisdiction,

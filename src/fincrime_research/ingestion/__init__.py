@@ -5,6 +5,11 @@ from fincrime_research.ingestion.extractor import (
     FrozenMarkdownSnapshot,
     convert_bytes_to_markdown,
 )
+from fincrime_research.ingestion.lead_fetcher import (
+    CandidateLead,
+    LeadFetchSummary,
+    OnDemandLeadFetcher,
+)
 from fincrime_research.ingestion.live_store import LiveEvidenceSlice, LiveEvidenceStore
 from fincrime_research.ingestion.markdown_fsm import (
     MarkdownSliceCandidate,
@@ -34,13 +39,16 @@ from fincrime_research.ingestion.us_nexus import (
 )
 
 __all__ = [
+    "CandidateLead",
     "CrawlbergKreuzbergExtractor",
     "EU_SANCTIONSMAP_REGIME_API_URL",
     "FrozenMarkdownSnapshot",
+    "LeadFetchSummary",
     "LiveEvidenceSlice",
     "LiveEvidenceStore",
     "MarkdownSliceCandidate",
     "OfficialFeedsIngestSummary",
+    "OnDemandLeadFetcher",
     "UK_SANCTIONS_LIST_CSV_URL",
     "UN_CONSOLIDATED_XML_URL",
     "UN_LIST_TYPE_TO_ISO2",
