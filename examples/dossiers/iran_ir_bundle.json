@@ -1,8 +1,8 @@
 {
   "schema_version": "fincrime_audit_bundle.v1",
   "header": {
-    "run_id": "RUN-20270102-3f4e21c4cb-5b540a",
-    "created_at": "2027-01-02T16:55:25Z",
+    "run_id": "RUN-20270102-4f8ea80728-ad7172",
+    "created_at": "2027-01-02T17:49:35Z",
     "jurisdiction_label": "Iran (IR)",
     "dossier_title": "Unified 10-Section Financial Crimes Country Risk Dossier",
     "min_pub_date": "2023-01-01",
@@ -10,7 +10,7 @@
     "section_count": 10,
     "active_slot_count": 80,
     "unique_evidence_count": 16,
-    "deliverable_sha256": "3f4e21c4cbe6032c3a79a43caadd1cac233190806074272a513dc4f245236157"
+    "deliverable_sha256": "4f8ea8072859e84ad92faaa03ecdc683e42a75d7b1c2730a29ebfc94b75bc3e9"
   },
   "rollup_rows": [
     {
@@ -1314,7 +1314,7 @@
       "source_and_tier": "UN-SANCTIONS (`live_evidence.db`) · T1",
       "doc_date": "2027-01-02",
       "location_anchor": "[UN-SANCTIONS | UN Security Council Consolidated Sanctions Profile — IR] (L1–19)",
-      "verbatim_span": "UN Security Council Taliban sanctions regime maintains 1 active asset-freeze / targeted financial sanctions designations (0 individuals and 1 entities) linked to IR as of 2027-01-02 (sample references: TAe.014).",
+      "verbatim_span": "UN Security Council Taliban sanctions regime maintains 1 active asset-freeze / targeted financial sanctions designations (0 individuals and 1 entities) linked to IR as of 2027-01-02 (sample references: TAe.014). [...] Hong Kong Electronics has transferred millions of dollars of proliferation-related funds on behalf of...",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     },
     {
@@ -1354,7 +1354,7 @@
       "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
       "doc_date": "2026-12-18",
       "location_anchor": "[US-FINCEN-ADV | Financial Trend Analyses] (L71–94)",
-      "verbatim_span": "- [Use of Convertible Virtual Currency for Suspected Online Child Sexual Exploitation and Human Trafficking: Threat Pattern & Trend Information, January 2020 to December 2021](/system/files/shared/FTA_Human_Trafficking_FINAL508.pdf) (February 13, 2024)",
+      "verbatim_span": "- [Use of Convertible Virtual Currency for Suspected Online Child Sexual Exploitation and Human Trafficking: Threat Pattern & Trend Information, January 2020 to December 2021](/system/files/shared/FTA_Human_Trafficking_FINAL508.pdf) (February 13, 2024) [...] **Online Child Sexual Exploitation and Human Trafficking**",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     }
   ],
@@ -1475,5 +1475,5 @@
       "rationale": "Multi-source corroboration across independent authorities"
     }
   ],
-  "payload_sha256": "960b3c1b7718defe5c7a703e2294d720ac6535c9d08faab28e9fb857cce1d1cb"
+  "payload_sha256": "1645975d8de4cfdd659111b9f069fed0d2c7cb19102ea080ad3883c52b5ffb10"
 }

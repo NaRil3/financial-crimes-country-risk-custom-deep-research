@@ -1,8 +1,8 @@
 {
   "schema_version": "fincrime_audit_bundle.v1",
   "header": {
-    "run_id": "RUN-20270102-e30c8334b3-407a19",
-    "created_at": "2027-01-02T16:55:24Z",
+    "run_id": "RUN-20270102-e79ee99030-98497c",
+    "created_at": "2027-01-02T17:49:34Z",
     "jurisdiction_label": "Malta (MT)",
     "dossier_title": "Unified 10-Section Financial Crimes Country Risk Dossier",
     "min_pub_date": "2023-01-01",
@@ -10,7 +10,7 @@
     "section_count": 10,
     "active_slot_count": 81,
     "unique_evidence_count": 35,
-    "deliverable_sha256": "e30c8334b3e351ca4e77964aa00c3d5a35eedf45d0c99b804c58d9c40ce1f702"
+    "deliverable_sha256": "e79ee99030c19d4829a8193f16f2175c38bc910064528b8d65f740a89cc0d2d0"
   },
   "rollup_rows": [
     {
@@ -1547,7 +1547,7 @@
       "source_and_tier": "IMF-A4 (`live_evidence.db`) · T1",
       "doc_date": "2026-02-01",
       "location_anchor": "[IMF-A4 | Malta: 2025 Article IV Consultation-Press Release; and Staff Report (IMF Country Report 2026/029)] (L1–5)",
-      "verbatim_span": "The 2025 Article IV Consultation highlights that Malta’s economy has expanded rapidly over the past decade, with per capita income nearly doubling since 2013, supported by strong growth in tourism, online gaming, and professional services, alongside large inflows of foreign workers.",
+      "verbatim_span": "The 2025 Article IV Consultation highlights that Malta’s economy has expanded rapidly over the past decade, with per capita income nearly doubling since 2013, supported by strong growth in tourism, online gaming, and professional services, alongside large inflows of foreign workers. [...] This requires a medium‑term fiscal strategy that balances deficit reduction with targeted, pro‑growth investment, supported by improved value-added tax efficiency, stronger revenue administration, phased withdrawal of untargeted energy subsidies, and enhanced public investment management.",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     },
     {
@@ -1555,7 +1555,7 @@
       "source_and_tier": "IMF-FSAP-BCP (`live_evidence.db`) · T1",
       "doc_date": "2019-11-01",
       "location_anchor": "[IMF-FSAP-BCP | Malta: Financial Sector Assessment Program-Technical Note-Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) — FSAP AML/CFT & Financial Integrity Technical Note (IMF Country Report 2019/345)] (L1–5)",
-      "verbatim_span": "This technical note on Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) for the Malta summarizes the findings of a targeted review of several aspects of Malta’s progress in addressing AML/CFT vulnerabilities in the financial sector, specifically the banking sector.",
+      "verbatim_span": "Although important milestones have been implemented by the Financial Intelligence Analysis Unit and Malta Financial Services Authority to enhance AML/CFT supervision since mid-2017, recent AML/CFT violations raise doubts as to their capacity to effectively identify and address AML/CFT compliance breaches. [...] This technical note on Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) for the Malta summarizes the findings of a targeted review of several aspects of Malta’s progress in addressing AML/CFT vulnerabilities in the financial sector, specifically the banking sector.",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     },
     {
@@ -1622,5 +1622,5 @@
     }
   ],
   "master_inference_nodes": [],
-  "payload_sha256": "e3c0e25e5c7ad1ffdd62249f05f349f279487bd7649d396f04a2c2345225b55e"
+  "payload_sha256": "4f2342b154f8078b5f0945696708957c9e78343549049ad5669ab89db76cbeb3"
 }

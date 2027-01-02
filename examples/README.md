@@ -40,7 +40,15 @@ Every file in `examples/` is generated via [`scripts/generate_reference_examples
 
 ## Verifying & Reproducing Locally
 
-Verify cryptographic `payload_sha256` integrity and re-run the 4-country benchmark directly from the committed JSON Audit Bundles (requires zero external databases):
+Verify cryptographic `payload_sha256` + companion Markdown `deliverable_sha256` digests, `EV-*` referential closure, and Gate-B `C-03` numeric grounding across all committed artifacts (requires zero SQLite databases):
+
+```bash
+python3 scripts/verify_audit_bundle.py \
+  examples/dossiers/*_bundle.json \
+  examples/benchmarks/portfolio_benchmark_ir_mx_pa_mt.json
+```
+
+Re-compile the 4-country benchmark directly from the committed JSON Audit Bundles:
 
 ```bash
 python3 scripts/benchmark_country_portfolio.py \

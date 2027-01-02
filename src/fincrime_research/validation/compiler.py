@@ -34,6 +34,7 @@ from fincrime_research.validation.gates import (
     CandidateClaim,
     FourGateValidator,
     ValidationFailureCode,
+    normalize_whitespace,
 )
 from fincrime_research.vault import (
     CountryPreflightDossier,
@@ -105,6 +106,35 @@ class EvidenceLedgerRow:
     location_anchor: str
     verbatim_span: str
     gate_verdicts: str
+
+
+def _merge_evidence_ledger_row(
+    existing: EvidenceLedgerRow | None,
+    incoming: EvidenceLedgerRow,
+) -> EvidenceLedgerRow:
+    """
+    Preserve all distinct verbatim source spans cited under the same `evidence_id` across
+    multiple slots or sections so `Table B` / `Master Table B` retains 100% numeric and
+    textual grounding for every citing claim.
+    """
+    if existing is None:
+        return incoming
+    ex_norm = normalize_whitespace(existing.verbatim_span)
+    in_norm = normalize_whitespace(incoming.verbatim_span)
+    if not in_norm or in_norm in ex_norm:
+        return existing
+    if ex_norm in in_norm:
+        merged_span = incoming.verbatim_span
+    else:
+        merged_span = f"{existing.verbatim_span} [...] {incoming.verbatim_span}"
+    return EvidenceLedgerRow(
+        evidence_id=existing.evidence_id,
+        source_and_tier=existing.source_and_tier,
+        doc_date=existing.doc_date,
+        location_anchor=existing.location_anchor,
+        verbatim_span=merged_span,
+        gate_verdicts=existing.gate_verdicts,
+    )
 
 
 @dataclass(frozen=True)
@@ -455,8 +485,10 @@ def compile_country_dossier(
 
         raw_ev_count += len(sec.evidence_rows)
         for ev in sec.evidence_rows:
-            if ev.evidence_id not in master_ev_by_id:
-                master_ev_by_id[ev.evidence_id] = ev
+            master_ev_by_id[ev.evidence_id] = _merge_evidence_ledger_row(
+                master_ev_by_id.get(ev.evidence_id),
+                ev,
+            )
 
         for rej in sec.rejection_rows:
             rkey = (spec.section_id, rej.slot_id, rej.evidence_id, rej.failure_code)
@@ -896,13 +928,17 @@ class SectionDeliverableCompiler:
                     )
 
             for cand, tl, badges, _, _ in passing:
-                evidence_out[cand.evidence_id] = EvidenceLedgerRow(
+                inc_row = EvidenceLedgerRow(
                     evidence_id=cand.evidence_id,
                     source_and_tier=f"{cand.source_label} · {tl.split(' · ')[0]}",
                     doc_date=cand.doc_date or "N/A",
                     location_anchor=cand.location_anchor,
                     verbatim_span=cand.verbatim_span,
                     gate_verdicts=badges,
+                )
+                evidence_out[cand.evidence_id] = _merge_evidence_ledger_row(
+                    evidence_out.get(cand.evidence_id),
+                    inc_row,
                 )
 
             verdict_by_slot[slot.slot_id] = verdict

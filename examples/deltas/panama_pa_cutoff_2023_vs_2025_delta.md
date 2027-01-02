@@ -1,6 +1,6 @@
 # Country Risk Dossier Delta Report — `Panama (PA)`
 
-*Base Run: `RUN-20270102-dcb71439b2-a0cf38` (`2027-01-02T16:55:24Z`) -> Target Run: `RUN-20270102-58a567d6c8-a90bc0` (`2027-01-02T16:55:26Z`) · Digest Drift: `dcb71439b26a` -> `58a567d6c89a`*
+*Base Run: `RUN-20270102-6818ca7048-2d8e18` (`2027-01-02T17:49:33Z`) -> Target Run: `RUN-20270102-07753d0bf3-562273` (`2027-01-02T17:49:35Z`) · Digest Drift: `6818ca7048f2` -> `07753d0bf31a`*
 
 ## Table Δ0: Executive Section Drift Summary
 | Section ID | Section Title | Compared Slots | Changed | Unchanged | RISK_INCREASED | RISK_DECREASED | COVERAGE_EXPANDED | COVERAGE_REGRESSED | NEUTRAL_REFRESH |

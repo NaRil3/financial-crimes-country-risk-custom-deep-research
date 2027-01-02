@@ -1,14 +1,14 @@
 # Cross-Jurisdiction Financial Crimes Risk Benchmark (`IR`, `MX`, `PA`, `MT`)
 
-*Generated: `2027-01-02T16:55:26Z` · Benchmarked Jurisdictions (`4`): `IR`, `PA`, `MX`, `MT` · Payload SHA-256: `d7caaaf80ea7823f...`*
+*Generated: `2027-01-02T17:49:35Z` · Benchmarked Jurisdictions (`4`): `IR`, `PA`, `MX`, `MT` · Payload SHA-256: `14f190db57e5b669...`*
 
 ## Table Π0: Executive Cross-Jurisdiction Posture & Coverage Matrix
 | Rank | Jurisdiction | FATF Plenary Posture (`S2.01`) | FATF Technical (`NC/PC`) | FATF Effectiveness (`LE/ME`) | Mean Index Risk (`0–100`) | Sanctions / Nexus Authorities | Verdicts (`RES/ABS/CONT/GAP`) | Unique EVs | Run / Digest |
 | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `#1` | **Iran (IR)** | `BLACK_LIST (Countermeasures)` (`EV-WEB-FATF-MER-FUR_d482cbc4baf7`) | `N/A` | `N/A` | `77.9 / 100` | `4 / 5` | `16/0/0/64` | `16` | `RUN-20270102-3f4e21c4cb-5b540a` (`3f4e21c4`) |
-| `#2` | **Panama (PA)** | `NOT_LISTED (exited 2023-10-27)` (`EV-WEB-FATF-MER-FUR_644df7358894`) | `1/16` (PC: R.24) | `9/11` (LE: IO.1,IO.5,IO.6; ME: IO.2,IO.3,IO.4,IO.7) | `53.7 / 100` | `2 / 5` | `39/0/0/43` | `37` | `RUN-20270102-dcb71439b2-a0cf38` (`dcb71439`) |
-| `#3` | **Mexico (MX)** | `NOT_LISTED` (`EV-WEB-FATF-MER-FUR_f74e88bcbcb0`) | `7/16` (PC: R.1,R.2,R.8,R.15) | `8/11` (LE: IO.4,IO.5,IO.7,IO.8; ME: IO.1,IO.3,IO.10,IO.11) | `64.8 / 100` | `1 / 5` | `41/0/0/40` | `40` | `RUN-20270102-8febecfb96-8cc53b` (`8febecfb`) |
-| `#4` | **Malta (MT)** | `NOT_LISTED (exited 2022-06-17)` (`EV-WEB-FATF-MER-FUR_823818ee55bd`) | `0/16` *(all LC/C)* | `9/11` (LE: IO.3,IO.7,IO.8; ME: IO.1,IO.4,IO.5,IO.6) | `38.5 / 100` | `1 / 5` | `39/0/0/42` | `35` | `RUN-20270102-e30c8334b3-407a19` (`e30c8334`) |
+| `#1` | **Iran (IR)** | `BLACK_LIST (Countermeasures)` (`EV-WEB-FATF-MER-FUR_d482cbc4baf7`) | `N/A` | `N/A` | `77.9 / 100` | `4 / 5` | `16/0/0/64` | `16` | `RUN-20270102-4f8ea80728-ad7172` (`4f8ea807`) |
+| `#2` | **Panama (PA)** | `NOT_LISTED (exited 2023-10-27)` (`EV-WEB-FATF-MER-FUR_644df7358894`) | `1/16` (PC: R.24) | `9/11` (LE: IO.1,IO.5,IO.6; ME: IO.2,IO.3,IO.4,IO.7) | `53.7 / 100` | `2 / 5` | `39/0/0/43` | `37` | `RUN-20270102-6818ca7048-2d8e18` (`6818ca70`) |
+| `#3` | **Mexico (MX)** | `NOT_LISTED` (`EV-WEB-FATF-MER-FUR_f74e88bcbcb0`) | `7/16` (PC: R.1,R.2,R.8,R.15) | `8/11` (LE: IO.4,IO.5,IO.7,IO.8; ME: IO.1,IO.3,IO.10,IO.11) | `64.8 / 100` | `1 / 5` | `41/0/0/40` | `40` | `RUN-20270102-8febecfb96-78b57b` (`8febecfb`) |
+| `#4` | **Malta (MT)** | `NOT_LISTED (exited 2022-06-17)` (`EV-WEB-FATF-MER-FUR_823818ee55bd`) | `0/16` *(all LC/C)* | `9/11` (LE: IO.3,IO.7,IO.8; ME: IO.1,IO.4,IO.5,IO.6) | `38.5 / 100` | `1 / 5` | `39/0/0/42` | `35` | `RUN-20270102-e79ee99030-98497c` (`e79ee990`) |
 
 ## Table ΠA: Sovereign & Multilateral Sanctions / Special Measures Matrix
 | Jurisdiction | FATF Plenary (`S2.01`) | UNSC Consolidated | US OFAC | US FinCEN Adv / 311 | EU Sanctions | UK Sanctions (UKSL) |

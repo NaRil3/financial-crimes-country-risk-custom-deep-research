@@ -1,7 +1,7 @@
 {
   "schema_version": "fincrime_portfolio_benchmark.v1",
   "benchmark_title": "Cross-Jurisdiction Financial Crimes Risk Benchmark (`IR`, `MX`, `PA`, `MT`)",
-  "generated_at": "2027-01-02T16:55:26Z",
+  "generated_at": "2027-01-02T17:49:35Z",
   "jurisdiction_count": 4,
   "indicator_catalog": [
     {
@@ -72,9 +72,9 @@
       "rank": 1,
       "jurisdiction_iso": "IR",
       "jurisdiction_label": "Iran (IR)",
-      "run_id": "RUN-20270102-3f4e21c4cb-5b540a",
+      "run_id": "RUN-20270102-4f8ea80728-ad7172",
       "min_pub_date": "2023-01-01",
-      "deliverable_sha256": "3f4e21c4cbe6032c3a79a43caadd1cac233190806074272a513dc4f245236157",
+      "deliverable_sha256": "4f8ea8072859e84ad92faaa03ecdc683e42a75d7b1c2730a29ebfc94b75bc3e9",
       "fatf_monitoring_status": "HIGH_RISK_CALL_FOR_ACTION",
       "fatf_monitoring_severity": 3,
       "fatf_monitoring_display": "BLACK_LIST (Countermeasures)",
@@ -229,9 +229,9 @@
       "rank": 2,
       "jurisdiction_iso": "PA",
       "jurisdiction_label": "Panama (PA)",
-      "run_id": "RUN-20270102-dcb71439b2-a0cf38",
+      "run_id": "RUN-20270102-6818ca7048-2d8e18",
       "min_pub_date": "2023-01-01",
-      "deliverable_sha256": "dcb71439b26a291add733c1a02ccd6150b22c30fd7ec454397e17c9c03325e6c",
+      "deliverable_sha256": "6818ca7048f298244f94edf7fff1f510238410a6223350054f6020691684df14",
       "fatf_monitoring_status": "NOT_LISTED",
       "fatf_monitoring_severity": 0,
       "fatf_monitoring_display": "NOT_LISTED (exited 2023-10-27)",
@@ -399,7 +399,7 @@
       "rank": 3,
       "jurisdiction_iso": "MX",
       "jurisdiction_label": "Mexico (MX)",
-      "run_id": "RUN-20270102-8febecfb96-8cc53b",
+      "run_id": "RUN-20270102-8febecfb96-78b57b",
       "min_pub_date": "2023-01-01",
       "deliverable_sha256": "8febecfb9699dfcd97a76e6989c938058058d3df6b6269ec4d7d07cce6d581f3",
       "fatf_monitoring_status": "NOT_LISTED",
@@ -574,9 +574,9 @@
       "rank": 4,
       "jurisdiction_iso": "MT",
       "jurisdiction_label": "Malta (MT)",
-      "run_id": "RUN-20270102-e30c8334b3-407a19",
+      "run_id": "RUN-20270102-e79ee99030-98497c",
       "min_pub_date": "2023-01-01",
-      "deliverable_sha256": "e30c8334b3e351ca4e77964aa00c3d5a35eedf45d0c99b804c58d9c40ce1f702",
+      "deliverable_sha256": "e79ee99030c19d4829a8193f16f2175c38bc910064528b8d65f740a89cc0d2d0",
       "fatf_monitoring_status": "NOT_LISTED",
       "fatf_monitoring_severity": 0,
       "fatf_monitoring_display": "NOT_LISTED (exited 2022-06-17)",
@@ -739,5 +739,5 @@
       }
     }
   ],
-  "payload_sha256": "d7caaaf80ea7823fe3dba81f4a4bea44ed4ce65deb0b59b8bc5da937717597d2"
+  "payload_sha256": "14f190db57e5b669e2ad50d25329363ea8c62c8f028cdd89013c5c097451c002"
 }

@@ -18,6 +18,15 @@ from fincrime_research.validation.audit_spine import (
     AuditSpineStore,
     PersistedAtomicClaim,
 )
+from fincrime_research.validation.bundle_verifier import (
+    VERIFICATION_REPORT_SCHEMA_VERSION,
+    BundleVerificationReport,
+    VerificationControlResult,
+    VerificationViolation,
+    verify_artifact_batch,
+    verify_json_artifact_dict,
+    verify_json_artifact_file,
+)
 from fincrime_research.validation.compiler import (
     DossierProvenanceEdge,
     DossierRejectionAuditRow,
@@ -73,6 +82,7 @@ __all__ = [
     "AuditBundleSnapshot",
     "AuditRunRecord",
     "AuditSpineStore",
+    "BundleVerificationReport",
     "CandidateClaim",
     "DossierDiffDeliverable",
     "DossierProvenanceEdge",
@@ -102,7 +112,10 @@ __all__ = [
     "SectionRollupRow",
     "SlotChangeKind",
     "SlotRiskDeltaRow",
+    "VERIFICATION_REPORT_SCHEMA_VERSION",
     "ValidationFailureCode",
+    "VerificationControlResult",
+    "VerificationViolation",
     "are_claims_contradictory",
     "audit_bundle_from_dict",
     "benchmark_audit_bundles",
@@ -122,6 +135,9 @@ __all__ = [
     "normalize_index_score_to_risk_0_100",
     "normalize_whitespace",
     "parse_evidence_ids_display",
+    "verify_artifact_batch",
     "verify_audit_bundle_dict",
+    "verify_json_artifact_dict",
+    "verify_json_artifact_file",
     "verify_portfolio_benchmark_dict",
 ]

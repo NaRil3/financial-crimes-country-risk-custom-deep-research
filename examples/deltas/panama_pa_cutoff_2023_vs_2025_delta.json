@@ -6,18 +6,18 @@
   "changed_slot_count": 1,
   "unchanged_slot_count": 81,
   "base_run": {
-    "run_id": "RUN-20270102-dcb71439b2-a0cf38",
-    "created_at": "2027-01-02T16:55:24Z",
+    "run_id": "RUN-20270102-6818ca7048-2d8e18",
+    "created_at": "2027-01-02T17:49:33Z",
     "min_pub_date": "2023-01-01",
     "llm_mode": "offline",
-    "deliverable_sha256": "dcb71439b26a291add733c1a02ccd6150b22c30fd7ec454397e17c9c03325e6c"
+    "deliverable_sha256": "6818ca7048f298244f94edf7fff1f510238410a6223350054f6020691684df14"
   },
   "target_run": {
-    "run_id": "RUN-20270102-58a567d6c8-a90bc0",
-    "created_at": "2027-01-02T16:55:26Z",
+    "run_id": "RUN-20270102-07753d0bf3-562273",
+    "created_at": "2027-01-02T17:49:35Z",
     "min_pub_date": "2025-01-01",
     "llm_mode": "offline",
-    "deliverable_sha256": "58a567d6c89ab3f367d247841980ba3046b871522b66bc97d57248bd72a04f2c"
+    "deliverable_sha256": "07753d0bf31a3932343b148484297c6b355ce1bd51415417bbac3a86e642f18b"
   },
   "section_summaries": [
     {

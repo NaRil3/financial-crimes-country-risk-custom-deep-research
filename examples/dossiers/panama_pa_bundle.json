@@ -1,8 +1,8 @@
 {
   "schema_version": "fincrime_audit_bundle.v1",
   "header": {
-    "run_id": "RUN-20270102-dcb71439b2-a0cf38",
-    "created_at": "2027-01-02T16:55:24Z",
+    "run_id": "RUN-20270102-6818ca7048-2d8e18",
+    "created_at": "2027-01-02T17:49:33Z",
     "jurisdiction_label": "Panama (PA)",
     "dossier_title": "Unified 10-Section Financial Crimes Country Risk Dossier",
     "min_pub_date": "2023-01-01",
@@ -10,7 +10,7 @@
     "section_count": 10,
     "active_slot_count": 82,
     "unique_evidence_count": 37,
-    "deliverable_sha256": "dcb71439b26a291add733c1a02ccd6150b22c30fd7ec454397e17c9c03325e6c"
+    "deliverable_sha256": "6818ca7048f298244f94edf7fff1f510238410a6223350054f6020691684df14"
   },
   "rollup_rows": [
     {
@@ -1561,7 +1561,7 @@
       "source_and_tier": "IMF-A4 (`live_evidence.db`) · T1",
       "doc_date": "2026-12-01",
       "location_anchor": "[IMF-A4 | Panama: 2026 Article IV Consultation-Press Release and Staff Report (IMF Country Report 2026/324)] (L1–5)",
-      "verbatim_span": "During 2000-2017, Panama experienced one of the fastest episodes of income convergence in Latin America, but the pace of growth has slowed since then.",
+      "verbatim_span": "During 2000-2017, Panama experienced one of the fastest episodes of income convergence in Latin America, but the pace of growth has slowed since then. [...] At the same time, declining tax revenues, expenditure rigidities, and persistent fiscal deficits over the past decade have contributed to rising public debt and reduced fiscal space, underscoring the importance of sustaining the ongoing fiscal adjustment.",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     },
     {
@@ -1569,7 +1569,7 @@
       "source_and_tier": "IMF-FSAP-BCP (`live_evidence.db`) · T1",
       "doc_date": "2024-07-01",
       "location_anchor": "[IMF-FSAP-BCP | Panama: Financial Sector Assessment Program - Technical Note on Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) — FSAP AML/CFT & Financial Integrity Technical Note (IMF Country Report 2024/234)] (L1–5)",
-      "verbatim_span": "This paper explains a technical note on Anti-Money Laundering and Combating the Financing of Terrorism in Panama.",
+      "verbatim_span": "This paper explains a technical note on Anti-Money Laundering and Combating the Financing of Terrorism in Panama. [...] The authorities should enact legislation addressing virtual assets and virtual asset service providers that complies with Financial Action Task Force Recommendation 15 and international best practices.",
       "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
     },
     {
@@ -1676,5 +1676,5 @@
       "rationale": "Multi-source corroboration across independent authorities"
     }
   ],
-  "payload_sha256": "4e95df4259b11598effb42bcb4c3a369ac7a65cba176ce0a8759ca458ac9b4a3"
+  "payload_sha256": "8e568c6616ba74697bb018bd00184ae5c6c8f29d0286dc33f0baa4ed655e0602"
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "fincrime_audit_bundle.v1",
   "header": {
-    "run_id": "RUN-20270102-8febecfb96-8cc53b",
-    "created_at": "2027-01-02T16:55:25Z",
+    "run_id": "RUN-20270102-8febecfb96-78b57b",
+    "created_at": "2027-01-02T17:49:34Z",
     "jurisdiction_label": "Mexico (MX)",
     "dossier_title": "Unified 10-Section Financial Crimes Country Risk Dossier",
     "min_pub_date": "2023-01-01",
@@ -1651,5 +1651,5 @@
     }
   ],
   "master_inference_nodes": [],
-  "payload_sha256": "dfb292defa8435cc67b502826b8e060b62bcccba700117890870123f6bc340e7"
+  "payload_sha256": "e600a72ece2ef395690e4bd608d510cfb535bb642f90d0b3864d622cc463e00d"
 }

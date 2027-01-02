@@ -25,6 +25,13 @@ dependencies = [
   "PyYAML>=6.0",
 ]
 
+[project.scripts]
+fincrime-research = "fincrime_research.cli:run_research_main"
+fincrime-diff = "fincrime_research.cli:diff_dossiers_main"
+fincrime-benchmark = "fincrime_research.cli:benchmark_portfolio_main"
+fincrime-verify = "fincrime_research.cli:verify_bundle_main"
+fincrime-preflight = "fincrime_research.cli:inspect_preflight_main"
+
 [project.optional-dependencies]
 extraction = [
   "kreuzberg>=4.0",

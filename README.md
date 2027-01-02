@@ -43,6 +43,7 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   └── seeders/                        # OC Index, Egmont FIU, BIS, CC0 IOSCO (157), FATF Plenary (215), OECD (266) & IMF (814) JSONs
 ├── examples/                           # Published clean-room 10-section Dossiers, SHA-256 JSON Bundles, Delta & 4-Country Benchmark
 ├── src/fincrime_research/
+│   ├── cli.py                          # Installable console entrypoints (fincrime-research/diff/benchmark/verify/preflight)
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
 │   ├── security.py                     # HTTP/HTTPS SSRF, XML DTD, gzip-bomb & XLSX archive guards
@@ -50,13 +51,14 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── ingestion/                      # Crawlberg/Kreuzberg, OnDemandLeadFetcher, US-Nexus, UN/EU/UK/WB feeds & FSMs
 │   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex, OECD WGB, IMF & Seeders
 │   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
-│   ├── validation/                     # 4-Gate Validator, Rollup, AuditSpineStore, JSON Bundles, Risk Diffs & Portfolio Benchmarks
+│   ├── validation/                     # 4-Gate Validator, Rollup, AuditSpineStore, JSON Bundles, Verifier, Diffs & Benchmarks
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/Basel/TJN) & INCSR
-├── tests/                              # Deterministic pytest unit & security suite (73 tests)
+├── tests/                              # Deterministic pytest unit & security suite (76 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section & unified 10-section dossier runner (--audit-db / --out-json)
 │   ├── diff_country_dossiers.py        # Run-to-run Country Dossier Risk Delta Matrix & JSON Audit Bundle exporter CLI
 │   ├── benchmark_country_portfolio.py  # Multi-country Portfolio Risk Benchmark Matrix (Table Π0–ΠC) & JSON CLI
+│   ├── verify_audit_bundle.py          # Zero-database offline cryptographic & Gate-B C-03 MRM bundle verifier CLI
 │   ├── generate_reference_examples.py  # Reproducible Apache-2.0 clean-room generator for examples/ showcase
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
 │   ├── ingest_indices_vault.py         # Multi-vintage GI-TOC, TI CPI, World Bank WGI, Basel AML & TJN SQLite ingester
@@ -83,9 +85,10 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`73 tests`):
+Install the package (exposing `fincrime-research`, `fincrime-diff`, `fincrime-benchmark`, `fincrime-verify`, and `fincrime-preflight`) and run the portable unit and security hardening test suite (`76 tests`):
 
 ```bash
+pip install -e .
 python3 -m pytest
 ```
 
@@ -98,6 +101,7 @@ python3 scripts/run_section_research.py MX FINCEN_PRIORITIES 2023-01-01 --fetch-
 python3 scripts/run_section_research.py MT ALL 2024-01-01 --llm-mode extract-and-judge --audit-db audit_spine.db --out-json mt_dossier.json
 python3 scripts/diff_country_dossiers.py --audit-db audit_spine.db --jurisdiction MT
 python3 scripts/benchmark_country_portfolio.py --bundle-jsons examples/dossiers/*_bundle.json
+python3 scripts/verify_audit_bundle.py examples/dossiers/*_bundle.json examples/benchmarks/*.json
 ```
 
 Inspect real pre-compiled 10-section Country Risk Dossiers (`IR`, `MX`, `PA`, `MT`), `SHA-256`-attested JSON Audit Bundles, a Run-to-Run Country Risk Delta Report, and the 4-Jurisdiction Portfolio Risk Benchmark directly in [`examples/`](examples/README.md) (including [`examples/benchmarks/portfolio_benchmark_ir_mx_pa_mt.md`](examples/benchmarks/portfolio_benchmark_ir_mx_pa_mt.md)).
