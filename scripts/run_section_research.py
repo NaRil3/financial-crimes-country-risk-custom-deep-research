@@ -26,6 +26,7 @@ from fincrime_research.ledger import (
     register_ocindex_inventory_in_store,
     seed_bis_central_bank_snapshot,
     seed_egmont_fiu_snapshot,
+    seed_oecd_wgb_snapshot,
     seed_v03_ledger,
 )
 from fincrime_research.orchestrator import SectionResearchOrchestrator
@@ -148,6 +149,9 @@ def main() -> None:
         register_ocindex_inventory_in_store(ledger, oci_data["countries"])
         seed_egmont_fiu_snapshot(ledger, seed_dir / "egmont_fiu_roster.json")
         seed_bis_central_bank_snapshot(ledger, seed_dir / "bis_central_banks.json")
+        oecd_json = seed_dir / "oecd_wgb_evaluations.json"
+        if oecd_json.is_file():
+            seed_oecd_wgb_snapshot(ledger, oecd_json)
 
         fatf_vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
         idx_vault = IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None

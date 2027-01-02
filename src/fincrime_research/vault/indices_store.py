@@ -18,7 +18,9 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import sqlite3
+import subprocess  # nosec B404 - used exclusively for fixed-argv pdftotext layout extraction
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
@@ -27,7 +29,11 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 from fincrime_research.ledger.harvester import SinglePassFetcher, urllib_single_pass_fetch
-from fincrime_research.ledger.iso_matcher import ISO3_TO_ISO2, resolve_jurisdiction_codes
+from fincrime_research.ledger.iso_matcher import (
+    ISO3_TO_ISO2,
+    resolve_country_label_to_iso,
+    resolve_jurisdiction_codes,
+)
 from fincrime_research.ledger.ocindex import OCINDEX_BULK_XLSX_URL
 from fincrime_research.security import (
     normalize_ooxml_member_path,
@@ -69,6 +75,121 @@ WB_WGI_INDICATORS: dict[str, tuple[str, str, str]] = {
         "GOVERNANCE_ESTIMATE",
     ),
 }
+
+# Canonical Basel AML Index (`BASEL-AML`, 0.0–10.0, HIGHER_IS_HIGHER_RISK) indicators:
+# Public Edition PDF/tables expose `overall_risk`; Expert/Public tabular exports also expose
+# up to 5 institutional risk domains.
+BASEL_AML_INDICATORS: dict[str, tuple[str, str]] = {
+    "overall_risk": ("Basel AML Index Overall Risk Score (0-10)", "COMPOSITE_AML_RISK"),
+    "aml_cft_cpf_framework": (
+        "Quality of AML/CFT/CPF Framework (0-10)",
+        "DOMAIN_AML_FRAMEWORK",
+    ),
+    "corruption_and_fraud_risks": (
+        "Corruption and Fraud / Bribery Risks (0-10)",
+        "DOMAIN_CORRUPTION_FRAUD",
+    ),
+    "financial_transparency_and_standards": (
+        "Financial Transparency and Standards (0-10)",
+        "DOMAIN_FINANCIAL_TRANSPARENCY",
+    ),
+    "public_transparency_and_accountability": (
+        "Public Transparency and Accountability (0-10)",
+        "DOMAIN_PUBLIC_TRANSPARENCY",
+    ),
+    "political_and_legal_risks": (
+        "Political and Legal Risks (0-10)",
+        "DOMAIN_POLITICAL_LEGAL",
+    ),
+}
+
+_BASEL_PDF_ENTRY_RE = re.compile(
+    r"(?<!\d)(\d{1,3})\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s.,'’()-]+?)\s+(\d\.\d{2})"
+    r"(?:\s+[↗↘—○])?(?=\s{2,}\d{1,3}\s+|\s*$)"
+)
+
+
+def _match_basel_header_to_indicator(header_raw: str) -> str | None:
+    hl = re.sub(r"\s+", " ", header_raw.lower()).strip()
+    if hl in {"score", "overall score", "overall risk score", "overall_risk", "basel aml score"} or (
+        "overall" in hl and "score" in hl
+    ):
+        return "overall_risk"
+    if "aml" in hl and ("framework" in hl or "quality" in hl):
+        return "aml_cft_cpf_framework"
+    if "corruption" in hl and ("fraud" in hl or "bribery" in hl or "risk" in hl):
+        return "corruption_and_fraud_risks"
+    if "financial" in hl and "transparency" in hl:
+        return "financial_transparency_and_standards"
+    if "public" in hl and ("transparency" in hl or "accountability" in hl):
+        return "public_transparency_and_accountability"
+    if "political" in hl and ("legal" in hl or "risk" in hl):
+        return "political_and_legal_risks"
+    return None
+
+
+def parse_basel_aml_public_ranking_text(
+    layout_text: str,
+    *,
+    vintage_year: int | None = None,
+) -> tuple[int, list[tuple[int, str, str, str | None, float, str]]]:
+    """
+    Deterministically parse a `pdftotext -layout` extraction of a Basel AML Index Public Edition
+    PDF report containing the *Scores and rankings* 2-column table.
+
+    Returns `(detected_year, [(rank, raw_country, iso2, iso3, score, cell_anchor), ...])`.
+    Raises `ValueError` if no *Scores and rankings* table is present (e.g., 2026+ *Beyond the score*
+    narrative PDFs where full jurisdiction rankings moved to tabular/online exports).
+    """
+    resolved_year = vintage_year
+    if resolved_year is None:
+        ym = re.search(r"Basel\s+AML\s+Index\s+(20\d{2})", layout_text[:6000], re.IGNORECASE)
+        if ym:
+            resolved_year = int(ym.group(1))
+        else:
+            raise ValueError(
+                "Could not auto-detect Basel AML Index vintage year from PDF text; pass vintage_year explicitly."
+            )
+
+    pages = layout_text.split("\x0c")
+    extracted: list[tuple[int, str, str, str | None, float, str]] = []
+    seen_isos: set[str] = set()
+
+    for page_no, page_text in enumerate(pages, start=1):
+        if (
+            "Scores and rankings" not in page_text
+            or "Ranking" not in page_text
+            or "Country" not in page_text
+            or "Score" not in page_text
+        ):
+            continue
+        for line_no, line in enumerate(page_text.splitlines(), start=1):
+            for match in _BASEL_PDF_ENTRY_RE.finditer(line):
+                rank_val = int(match.group(1))
+                cname = re.sub(r"\s+", " ", match.group(2)).strip()
+                score_val = round(float(match.group(3)), 4)
+                iso2 = resolve_country_label_to_iso(cname)
+                if not iso2:
+                    try:
+                        _, iso2, _ = resolve_jurisdiction_codes(cname)
+                    except ValueError:
+                        continue
+                _, canonical_iso2, iso3 = resolve_jurisdiction_codes(iso2)
+                if canonical_iso2 in seen_isos:
+                    continue
+                seen_isos.add(canonical_iso2)
+                anchor = f"Scores and rankings p.{page_no}:L{line_no} (Rank {rank_val})"
+                extracted.append((rank_val, cname, canonical_iso2, iso3, score_val, anchor))
+
+    if not extracted:
+        raise ValueError(
+            "No 'Scores and rankings' jurisdiction table found in Basel AML Index PDF. "
+            "Note: Starting with the 2026 'Beyond the score' narrative report, full jurisdiction "
+            "rankings are distributed via Basel AML Index CSV/XLSX exports (--basel-aml-csv / --basel-aml-xlsx)."
+        )
+
+    extracted.sort(key=lambda r: (r[0], r[2]))
+    return resolved_year, extracted
 
 
 def _xml_local_tag(elem: ET.Element) -> str:
@@ -830,6 +951,303 @@ class IndicesVaultStore:
                 )
 
         return self.upsert_observations("WB-WGI", batch)
+
+    def ingest_basel_aml_public_ranking_text(
+        self,
+        layout_text: str,
+        *,
+        source_sha256: str,
+        vintage_year: int | None = None,
+        source_url: str = "https://index.baselgovernance.org/ranking",
+    ) -> int:
+        """Ingest parsed Basel AML Index Public Edition *Scores and rankings* text into `BASEL-AML`."""
+        yr, rows = parse_basel_aml_public_ranking_text(layout_text, vintage_year=vintage_year)
+        total_ranked = len(rows)
+        ind_label, ind_cat = BASEL_AML_INDICATORS["overall_risk"]
+        batch: list[tuple] = []
+        for rank_val, cname, iso2, iso3, score_val, anchor in rows:
+            obs_id = f"BASEL-AML:{iso2}:{yr}:overall_risk"
+            batch.append(
+                (
+                    obs_id,
+                    "BASEL-AML",
+                    iso2,
+                    iso3,
+                    cname,
+                    yr,
+                    "overall_risk",
+                    ind_label,
+                    ind_cat,
+                    RiskPolarity.HIGHER_IS_HIGHER_RISK.value,
+                    score_val,
+                    rank_val,
+                    total_ranked,
+                    source_url,
+                    source_sha256,
+                    anchor,
+                )
+            )
+        return self.upsert_observations("BASEL-AML", batch)
+
+    def ingest_basel_aml_public_pdf(
+        self,
+        pdf_path: Path | str,
+        *,
+        vintage_year: int | None = None,
+        source_url: str = "https://index.baselgovernance.org/ranking",
+    ) -> int:
+        """
+        Extract layout-preserved text from a user-supplied Basel AML Index Public Edition PDF
+        (`CC BY-NC-ND 4.0` — kept out of the Apache-2.0 Git repository per `UD-009` / `LD-017`)
+        using `pdftotext -layout` and ingest all ranked jurisdictions into `BASEL-AML`.
+        """
+        path = Path(pdf_path)
+        raw_bytes = path.read_bytes()
+        sha256 = hashlib.sha256(raw_bytes).hexdigest()
+
+        pdftotext_bin = shutil.which("pdftotext")
+        if not pdftotext_bin:
+            raise RuntimeError(
+                "System 'pdftotext' (poppler-utils) is required for layout-accurate Basel AML PDF table parsing; "
+                "alternatively convert the table to CSV and use ingest_basel_aml_tabular()."
+            )
+        proc = subprocess.run(  # nosec B603 - fixed binary resolved via shutil.which, no shell
+            [pdftotext_bin, "-layout", str(path), "-"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return self.ingest_basel_aml_public_ranking_text(
+            proc.stdout,
+            source_sha256=sha256,
+            vintage_year=vintage_year,
+            source_url=source_url,
+        )
+
+    def ingest_basel_aml_tabular(
+        self,
+        file_path: Path | str,
+        *,
+        vintage_year: int | None = None,
+        source_url: str = "https://index.baselgovernance.org/ranking",
+    ) -> int:
+        """
+        Ingest a user-supplied Basel AML Index `.csv` or `.xlsx` file (Public or Expert Edition),
+        supporting `overall_risk` plus any of the 5 institutional risk domain columns on the
+        `0.0–10.0` (`HIGHER_IS_HIGHER_RISK`) scale.
+        """
+        path = Path(file_path)
+        raw_bytes = path.read_bytes()
+        sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        suffix = path.suffix.lower()
+
+        # Normalize rows into: list of (sheet_or_src, row_idx, dict[col_idx, (anchor_ref, str_val)])
+        structured_tables: list[tuple[str, list[dict[int, tuple[str, str]]]]] = []
+
+        if suffix == ".xlsx":
+            with zipfile.ZipFile(path, "r") as zf:
+                shared_strings: list[str] = []
+                if "xl/sharedStrings.xml" in zf.namelist():
+                    sst_root = safe_xml_fromstring(safe_zip_read(zf, "xl/sharedStrings.xml"))
+                    for si in sst_root:
+                        if _xml_local_tag(si) == "si":
+                            shared_strings.append(
+                                "".join(
+                                    el.text or "" for el in si.iter() if _xml_local_tag(el) == "t"
+                                )
+                            )
+                wb_root = safe_xml_fromstring(safe_zip_read(zf, "xl/workbook.xml"))
+                rels_root = safe_xml_fromstring(safe_zip_read(zf, "xl/_rels/workbook.xml.rels"))
+                rid_to_target = {
+                    rel.attrib["Id"]: normalize_ooxml_member_path(rel.attrib["Target"])
+                    for rel in rels_root
+                    if "Id" in rel.attrib and "Target" in rel.attrib
+                }
+                for el in wb_root.iter():
+                    if _xml_local_tag(el) != "sheet":
+                        continue
+                    sh_name = el.attrib.get("name", "")
+                    rid = next(
+                        (v for k, v in el.attrib.items() if k.endswith("}id") or k == "id"),
+                        "",
+                    )
+                    target = rid_to_target.get(rid, "")
+                    if not (sh_name and target and target in zf.namelist()):
+                        continue
+                    sheet_root = safe_xml_fromstring(safe_zip_read(zf, target))
+                    sheet_rows: list[dict[int, tuple[str, str]]] = []
+                    for row_el in sheet_root.iter():
+                        if _xml_local_tag(row_el) != "row":
+                            continue
+                        rcells: dict[int, tuple[str, str]] = {}
+                        for cell in row_el:
+                            if _xml_local_tag(cell) != "c":
+                                continue
+                            ref = cell.attrib.get("r", "")
+                            col_letters = "".join(ch for ch in ref if ch.isalpha())
+                            if not col_letters:
+                                continue
+                            c_idx = _col_letters_to_index(col_letters)
+                            c_type = cell.attrib.get("t", "")
+                            v_el = next((x for x in cell if _xml_local_tag(x) == "v"), None)
+                            if c_type == "s" and v_el is not None and v_el.text is not None:
+                                val = shared_strings[int(v_el.text)].strip()
+                            elif c_type == "inlineStr":
+                                val = "".join(
+                                    x.text or "" for x in cell.iter() if _xml_local_tag(x) == "t"
+                                ).strip()
+                            elif v_el is not None and v_el.text is not None:
+                                val = v_el.text.strip()
+                            else:
+                                val = ""
+                            rcells[c_idx] = (f"{sh_name}!{ref}", val)
+                        if rcells:
+                            sheet_rows.append(rcells)
+                    if sheet_rows:
+                        structured_tables.append((sh_name, sheet_rows))
+        else:
+            text = raw_bytes.decode("utf-8-sig", errors="replace")
+            csv_rows_raw = list(csv.reader(text.splitlines()))
+            csv_rows: list[dict[int, tuple[str, str]]] = []
+            for r_num, row_vals in enumerate(csv_rows_raw, start=1):
+                rcells = {
+                    c_idx: (f"row {r_num}, col {c_idx + 1}", val.strip())
+                    for c_idx, val in enumerate(row_vals)
+                    if val.strip()
+                }
+                if rcells:
+                    csv_rows.append(rcells)
+            if csv_rows:
+                structured_tables.append(("csv", csv_rows))
+
+        parsed_rows: list[tuple[str, str | None, str, int, str, float, int | None, str]] = []
+        for tbl_name, rows in structured_tables:
+            col_country: int | None = None
+            col_iso: int | None = None
+            col_year: int | None = None
+            col_rank: int | None = None
+            ind_cols: dict[int, str] = {}
+
+            sheet_yr_match = re.search(r"(20\d{2})", tbl_name)
+            sheet_default_yr = int(sheet_yr_match.group(1)) if sheet_yr_match else vintage_year
+
+            for rcells in rows:
+                if col_country is None and col_iso is None:
+                    low_vals = {i: v.lower() for i, (_, v) in rcells.items()}
+                    has_country = any(
+                        k in v for v in low_vals.values() for k in ("country", "jurisdiction")
+                    )
+                    has_ind = any(
+                        _match_basel_header_to_indicator(v) is not None for (_, v) in rcells.values()
+                    )
+                    if has_country and has_ind:
+                        for idx, (_, raw_h) in rcells.items():
+                            hl = raw_h.lower().strip()
+                            if hl in {"iso", "iso2", "iso3", "country code", "code"}:
+                                col_iso = idx
+                            elif "country" in hl or "jurisdiction" in hl:
+                                col_country = idx
+                            elif hl in {"year", "edition", "vintage"}:
+                                col_year = idx
+                            elif hl in {"rank", "ranking"}:
+                                col_rank = idx
+                            else:
+                                matched_ind = _match_basel_header_to_indicator(raw_h)
+                                if matched_ind is not None:
+                                    ind_cols[idx] = matched_ind
+                    continue
+
+                raw_c = rcells.get(col_country, ("", ""))[1] if col_country is not None else ""
+                raw_iso = rcells.get(col_iso, ("", ""))[1] if col_iso is not None else ""
+                if not raw_c and not raw_iso:
+                    continue
+
+                resolved: tuple[str, str, str | None] | None = None
+                for tok in (raw_iso, raw_c):
+                    if not tok:
+                        continue
+                    iso_guess = resolve_country_label_to_iso(tok) or tok
+                    try:
+                        resolved = resolve_jurisdiction_codes(iso_guess)
+                        break
+                    except ValueError:
+                        continue
+                if resolved is None:
+                    continue
+                _, iso2, iso3 = resolved
+
+                yr_val = sheet_default_yr
+                if col_year is not None and col_year in rcells:
+                    raw_yr = rcells[col_year][1]
+                    ym = re.search(r"(20\d{2})", raw_yr)
+                    if ym:
+                        yr_val = int(ym.group(1))
+                if yr_val is None:
+                    raise ValueError(
+                        "Basel AML tabular file has no year/edition column; pass --basel-aml-year / vintage_year."
+                    )
+
+                rk_val: int | None = None
+                if col_rank is not None and col_rank in rcells:
+                    try:
+                        rk_val = int(float(rcells[col_rank][1]))
+                    except ValueError:
+                        rk_val = None
+
+                for c_idx, ind_id in ind_cols.items():
+                    if c_idx not in rcells:
+                        continue
+                    anchor_ref, raw_num = rcells[c_idx]
+                    try:
+                        num_val = round(float(raw_num), 4)
+                    except ValueError:
+                        continue
+                    parsed_rows.append(
+                        (
+                            iso2,
+                            iso3,
+                            raw_c or iso2,
+                            yr_val,
+                            ind_id,
+                            num_val,
+                            rk_val if ind_id == "overall_risk" else None,
+                            anchor_ref,
+                        )
+                    )
+
+        if not parsed_rows:
+            raise ValueError(f"No valid Basel AML Index observations parsed from {path}")
+
+        overall_totals_by_yr: dict[int, int] = {}
+        for _, _, _, yr_v, ind_id, _, _, _ in parsed_rows:
+            if ind_id == "overall_risk":
+                overall_totals_by_yr[yr_v] = overall_totals_by_yr.get(yr_v, 0) + 1
+
+        batch: list[tuple] = []
+        for iso2, iso3, cname, yr_v, ind_id, num_val, rk_val, anchor in parsed_rows:
+            ind_label, ind_cat = BASEL_AML_INDICATORS[ind_id]
+            obs_id = f"BASEL-AML:{iso2}:{yr_v}:{ind_id}"
+            batch.append(
+                (
+                    obs_id,
+                    "BASEL-AML",
+                    iso2,
+                    iso3,
+                    cname,
+                    yr_v,
+                    ind_id,
+                    ind_label,
+                    ind_cat,
+                    RiskPolarity.HIGHER_IS_HIGHER_RISK.value,
+                    num_val,
+                    rk_val,
+                    overall_totals_by_yr.get(yr_v) if ind_id == "overall_risk" else None,
+                    source_url,
+                    sha256,
+                    anchor,
+                )
+            )
+        return self.upsert_observations("BASEL-AML", batch)
 
     def ingest_worldbank_wgi_api(
         self,

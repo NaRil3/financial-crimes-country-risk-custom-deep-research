@@ -87,6 +87,23 @@ must_cover:
       - "Criterion 12"
       - "Weighting and Conclusion"
 
+  - id: oecd_wgb_foreign_bribery_monitoring_phase
+    description: OECD Working Group on Bribery (Anti-Bribery Convention) active Phase 1-4 country monitoring cycle, main evaluation DOI, and follow-up status (for Convention Parties)
+    slot_class: supervisory_effectiveness
+    minimum_tier: T1
+    temporal_mode: IN_FORCE_VERIFIED
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL]
+    allowed_source_ids: [OECD-WGB]
+    trigger_patterns:
+      - "Working Group on Bribery"
+      - "Anti-Bribery Convention"
+      - "Phase 1"
+      - "Phase 2"
+      - "Phase 3"
+      - "Phase 4"
+      - "foreign bribery"
+
   - id: multilateral_allied_anticorruption_sanctions
     description: Active UN Security Council, European Union, or UK Global Anti-Corruption / Human Rights / misappropriation financial sanctions designations
     slot_class: sanctions_designation

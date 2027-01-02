@@ -40,22 +40,23 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 ├── config/
 │   └── specs/                          # 10 clean-room Subject Map YAMLs (2 Control Baselines + 8 FinCEN National Priorities)
 ├── data/
-│   └── seeders/                        # Provenance-stamped OC Index (193), Egmont FIU (186) & BIS (63) JSONs
+│   └── seeders/                        # OC Index (193), Egmont FIU (186), BIS (63) & CC0 OECD WGB (46 Parties / 266 evals) JSONs
 ├── src/fincrime_research/
 │   ├── config.py                       # Environment-driven portable Settings
 │   ├── models.py                       # Typed Audit Spine & Authority Ledger enums/dataclasses
 │   ├── security.py                     # HTTP/HTTPS SSRF, XML DTD, gzip-bomb & XLSX archive guards
 │   ├── orchestrator.py                 # End-to-end section state machine with K=3 validation retries
 │   ├── ingestion/                      # Crawlberg/Kreuzberg, US-Nexus, UN/EU/UK/WB official feeds, FSMs & live_evidence.db
-│   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex & Seeders
+│   ├── ledger/                         # SQLite Ledger v0.3, Gate A, ISO matcher, Harvester, OCIndex, OECD WGB & Seeders
 │   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
 │   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
-│   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/TJN) & INCSR
-├── tests/                              # Deterministic pytest unit & security suite (50 tests)
+│   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/Basel/TJN) & INCSR
+├── tests/                              # Deterministic pytest unit & security suite (53 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section|FINCEN_PRIORITIES|ALL>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
-│   ├── ingest_indices_vault.py         # Multi-vintage GI-TOC, TI CPI, World Bank WGI & TJN SQLite ingester
+│   ├── ingest_indices_vault.py         # Multi-vintage GI-TOC, TI CPI, World Bank WGI, Basel AML & TJN SQLite ingester
+│   ├── catalog_oecd_bribery.py         # Crossref 10.1787 CC0 OECD WGB Phase 1-4 cataloger & report ingester
 │   ├── ingest_us_nexus_feeds.py        # Single-pass FinCEN Advisories/311 & OFAC Sanctions Program ingester
 │   ├── ingest_official_feeds.py        # Deterministic UN, EU & UK Sanctions feeds + World Bank WDS v3 ingester
 │   ├── ingest_incsr_vintage.py         # Multi-vintage US State Dept INCSR chapter ingester (UD-003)
@@ -76,7 +77,7 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`50 tests`):
+Run the portable unit and security hardening test suite (`53 tests`):
 
 ```bash
 python3 -m pytest

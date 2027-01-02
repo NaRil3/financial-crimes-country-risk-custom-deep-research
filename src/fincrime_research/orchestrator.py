@@ -350,6 +350,7 @@ class SectionResearchOrchestrator:
                         raw_body=sl.raw_body,
                         source_url=sl.source_url,
                         pre_verified_source_id=sl.source_id,
+                        post_cutoff_verified=(sl.source_id == "OECD-WGB"),
                         target_jurisdiction_isos=target_isos_tuple,
                         is_multi_jurisdiction_window=is_multi,
                     )

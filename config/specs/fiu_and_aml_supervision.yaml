@@ -80,6 +80,18 @@ must_cover:
       - "financial sector"
       - "supervis"
 
+may_cover:
+  - id: basel_aml_overall_risk_score
+    depends_on: ocindex_aml_resilience_score
+    activate_on_verdicts: [RESOLVED]
+    description: Basel AML Index Overall Risk Score (0-10, higher is higher risk) when a licensed Public PDF or CSV/XLSX dataset is loaded
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: BASEL-AML
+    indicator_id: overall_risk
+
 must_not_cover:
   - id: terrorist_financing_prosecutions
     belongs_to: tf_investigation_prosecution

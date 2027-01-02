@@ -95,6 +95,27 @@ def main() -> None:
         default="",
         help="Path to user-supplied licensed Tax Justice Network CTHI CSV (country, year, haven_score[, rank])",
     )
+    parser.add_argument(
+        "--basel-aml-pdf",
+        default="",
+        help="Path to user-downloaded Basel AML Index Public Edition PDF containing 'Scores and rankings' table",
+    )
+    parser.add_argument(
+        "--basel-aml-csv",
+        default="",
+        help="Path to user-supplied Basel AML Index CSV export (Public or Expert multi-domain table)",
+    )
+    parser.add_argument(
+        "--basel-aml-xlsx",
+        default="",
+        help="Path to user-supplied Basel AML Index XLSX export (Public or Expert multi-domain workbook)",
+    )
+    parser.add_argument(
+        "--basel-aml-year",
+        type=int,
+        default=0,
+        help="Optional vintage year override for --basel-aml-pdf / --basel-aml-csv / --basel-aml-xlsx",
+    )
     args = parser.parse_args()
 
     with IndicesVaultStore(args.db) as store:
@@ -157,6 +178,19 @@ def main() -> None:
                 },
             )
             _print_index_counts(store, "TJN-CTHI", args.db)
+
+        basel_yr = args.basel_aml_year if args.basel_aml_year > 0 else None
+        if args.basel_aml_pdf:
+            store.ingest_basel_aml_public_pdf(args.basel_aml_pdf, vintage_year=basel_yr)
+            _print_index_counts(store, "BASEL-AML", args.db)
+
+        if args.basel_aml_csv:
+            store.ingest_basel_aml_tabular(args.basel_aml_csv, vintage_year=basel_yr)
+            _print_index_counts(store, "BASEL-AML", args.db)
+
+        if args.basel_aml_xlsx:
+            store.ingest_basel_aml_tabular(args.basel_aml_xlsx, vintage_year=basel_yr)
+            _print_index_counts(store, "BASEL-AML", args.db)
 
 
 if __name__ == "__main__":
