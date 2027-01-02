@@ -239,6 +239,7 @@ class FourGateValidationResult:
     gate_badges: tuple[str, ...]
     failure_code: ValidationFailureCode | None = None
     failure_detail: str | None = None
+    resolved_source_id: str | None = None
 
 
 def normalize_whitespace(text: str) -> str:
@@ -481,4 +482,5 @@ class FourGateValidator:
             resolved_tier=resolved_tier,
             resolved_lens=resolved_lens,
             gate_badges=tuple(badges),
+            resolved_source_id=resolved_source_id,
         )

@@ -1,0 +1,1760 @@
+{
+  "source_id": "FATF-MER-FUR",
+  "plenary_date": "2026-10-30",
+  "official_mirror_api": "https://www.gov.uk/api/content/government/publications/money-laundering-advisory-notice-high-risk-third-countries--2/money-laundering-advisory-notice-high-risk-third-countries--2",
+  "canonical_url": "https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html",
+  "generated_date": "2027-01-02",
+  "black_list_count": 3,
+  "grey_list_count": 18,
+  "suspended_count": 1,
+  "black_list_isos": [
+    "IR",
+    "KP",
+    "MM"
+  ],
+  "grey_list_isos": [
+    "AO",
+    "BA",
+    "BO",
+    "CM",
+    "HT",
+    "IQ",
+    "KE",
+    "KW",
+    "LA",
+    "LB",
+    "NP",
+    "PG",
+    "SS",
+    "SY",
+    "VE",
+    "VG",
+    "VN",
+    "YE"
+  ],
+  "suspended_isos": [
+    "RU"
+  ],
+  "jurisdictions": [
+    {
+      "jurisdiction_iso2": "AD",
+      "country_name": "Andorra",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AE",
+      "country_name": "United Arab Emirates",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-02-23",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-02-23."
+    },
+    {
+      "jurisdiction_iso2": "AF",
+      "country_name": "Afghanistan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AG",
+      "country_name": "Antigua And Barbuda",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AI",
+      "country_name": "Anguilla",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AL",
+      "country_name": "Albania",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-10-27",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-10-27."
+    },
+    {
+      "jurisdiction_iso2": "AM",
+      "country_name": "Armenia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AO",
+      "country_name": "Angola",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "AR",
+      "country_name": "Argentina",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AT",
+      "country_name": "Austria",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AU",
+      "country_name": "Australia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AW",
+      "country_name": "Aruba",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "AZ",
+      "country_name": "Azerbaijan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BA",
+      "country_name": "Bosnia and Herzegovina",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "BB",
+      "country_name": "Barbados",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-02-23",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-02-23."
+    },
+    {
+      "jurisdiction_iso2": "BD",
+      "country_name": "Bangladesh",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BE",
+      "country_name": "Belgium",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BF",
+      "country_name": "Burkina Faso",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-10-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-10-24."
+    },
+    {
+      "jurisdiction_iso2": "BG",
+      "country_name": "Bulgaria",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BH",
+      "country_name": "Bahrain",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BI",
+      "country_name": "Burundi",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BJ",
+      "country_name": "Benin",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BM",
+      "country_name": "Bermuda",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BN",
+      "country_name": "Brunei",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BO",
+      "country_name": "Bolivia",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "BR",
+      "country_name": "Brazil",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BS",
+      "country_name": "Bahamas",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BT",
+      "country_name": "Bhutan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BW",
+      "country_name": "Botswana",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BY",
+      "country_name": "Belarus",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "BZ",
+      "country_name": "Belize",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CA",
+      "country_name": "Canada",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CD",
+      "country_name": "Dr Congo",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CF",
+      "country_name": "Central African Republic",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CG",
+      "country_name": "Congo",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CH",
+      "country_name": "Swiss",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CI",
+      "country_name": "Ivory Coast",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CK",
+      "country_name": "Cook Islands",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CL",
+      "country_name": "Chile",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CM",
+      "country_name": "Cameroon",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "CN",
+      "country_name": "China",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CO",
+      "country_name": "Colombia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CR",
+      "country_name": "Costa Rica",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CU",
+      "country_name": "Cuba",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CV",
+      "country_name": "Cabo Verde",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CW",
+      "country_name": "Curacao",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CY",
+      "country_name": "Cyprus",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "CZ",
+      "country_name": "Czechia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DE",
+      "country_name": "Germany",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DJ",
+      "country_name": "Djibouti",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DK",
+      "country_name": "Denmark",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DM",
+      "country_name": "Dominica",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DO",
+      "country_name": "Dominican Republic",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "DZ",
+      "country_name": "Algeria",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "EC",
+      "country_name": "Ecuador",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "EE",
+      "country_name": "Estonia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "EG",
+      "country_name": "Egypt",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ER",
+      "country_name": "Eritrea",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ES",
+      "country_name": "Spain",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ET",
+      "country_name": "Ethiopia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "FI",
+      "country_name": "Finland",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "FJ",
+      "country_name": "Fiji",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "FM",
+      "country_name": "Micronesia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "FO",
+      "country_name": "Faroe Islands",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "FR",
+      "country_name": "France",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GA",
+      "country_name": "Gabon",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GB",
+      "country_name": "Great Britain",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GD",
+      "country_name": "Grenada",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GE",
+      "country_name": "Georgia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GG",
+      "country_name": "Guernsey",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GH",
+      "country_name": "Ghana",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GI",
+      "country_name": "Gibraltar",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-02-23",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-02-23."
+    },
+    {
+      "jurisdiction_iso2": "GM",
+      "country_name": "Gambia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GN",
+      "country_name": "Guinea",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GQ",
+      "country_name": "Equatorial Guinea",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GR",
+      "country_name": "Greece",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GT",
+      "country_name": "Guatemala",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GW",
+      "country_name": "Guinea Bissau",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "GY",
+      "country_name": "Guyana",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "HK",
+      "country_name": "Hong Kong",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "HN",
+      "country_name": "Honduras",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "HR",
+      "country_name": "Croatia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-06-13",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-06-13."
+    },
+    {
+      "jurisdiction_iso2": "HT",
+      "country_name": "Haiti",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "HU",
+      "country_name": "Hungary",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ID",
+      "country_name": "Indonesia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IE",
+      "country_name": "Ireland",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IL",
+      "country_name": "Israel",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IM",
+      "country_name": "Isle Of Man",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IN",
+      "country_name": "India",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IQ",
+      "country_name": "Iraq",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "IR",
+      "country_name": "Iran",
+      "monitoring_status": "HIGH_RISK_CALL_FOR_ACTION",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF High-Risk Jurisdictions Subject to a Call for Action ('Black List') as of the 2026-10-30 FATF Plenary (subject to a FATF call for countermeasures to protect the international financial system)."
+    },
+    {
+      "jurisdiction_iso2": "IS",
+      "country_name": "Iceland",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "IT",
+      "country_name": "Italy",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "JE",
+      "country_name": "Jersey",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "JM",
+      "country_name": "Jamaica",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-06-28",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-06-28."
+    },
+    {
+      "jurisdiction_iso2": "JO",
+      "country_name": "Jordan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-10-27",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-10-27."
+    },
+    {
+      "jurisdiction_iso2": "JP",
+      "country_name": "Japan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KE",
+      "country_name": "Kenya",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "KG",
+      "country_name": "Kyrgyzstan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KH",
+      "country_name": "Cambodia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-02-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-02-24."
+    },
+    {
+      "jurisdiction_iso2": "KI",
+      "country_name": "Kiribati",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KM",
+      "country_name": "Comoros",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KN",
+      "country_name": "St Kitts And Nevis",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KP",
+      "country_name": "Democratic People’s Republic of Korea",
+      "monitoring_status": "HIGH_RISK_CALL_FOR_ACTION",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF High-Risk Jurisdictions Subject to a Call for Action ('Black List') as of the 2026-10-30 FATF Plenary (subject to a FATF call for countermeasures to protect the international financial system)."
+    },
+    {
+      "jurisdiction_iso2": "KR",
+      "country_name": "South Korea",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "KW",
+      "country_name": "Kuwait",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "KY",
+      "country_name": "Cayman",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-10-27",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-10-27."
+    },
+    {
+      "jurisdiction_iso2": "KZ",
+      "country_name": "Kazakhstan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LA",
+      "country_name": "Lao PDR",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "LB",
+      "country_name": "Lebanon",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "LC",
+      "country_name": "St Lucia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LI",
+      "country_name": "Liechtenstein",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LK",
+      "country_name": "Sri Lanka",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LR",
+      "country_name": "Liberia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LS",
+      "country_name": "Lesotho",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LT",
+      "country_name": "Lithuania",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LU",
+      "country_name": "Luxembourg",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LV",
+      "country_name": "Latvia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "LY",
+      "country_name": "Libya",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MA",
+      "country_name": "Morocco",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-02-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-02-24."
+    },
+    {
+      "jurisdiction_iso2": "MC",
+      "country_name": "Monaco",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MD",
+      "country_name": "Moldova",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ME",
+      "country_name": "Montenegro",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MG",
+      "country_name": "Madagascar",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MH",
+      "country_name": "Marshall Islands",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MK",
+      "country_name": "Macedonia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ML",
+      "country_name": "Mali",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-06-13",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-06-13."
+    },
+    {
+      "jurisdiction_iso2": "MM",
+      "country_name": "Myanmar",
+      "monitoring_status": "HIGH_RISK_CALL_FOR_ACTION",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF High-Risk Jurisdictions Subject to a Call for Action ('Black List') as of the 2026-10-30 FATF Plenary (subject to a FATF call for enhanced due diligence measures proportionate to risks)."
+    },
+    {
+      "jurisdiction_iso2": "MN",
+      "country_name": "Mongolia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MO",
+      "country_name": "Macao",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MR",
+      "country_name": "Mauritania",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MS",
+      "country_name": "Montserrat",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MT",
+      "country_name": "Malta",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2022-06-17",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2022-06-17."
+    },
+    {
+      "jurisdiction_iso2": "MU",
+      "country_name": "Mauritius",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MV",
+      "country_name": "Maldives",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MW",
+      "country_name": "Malawi",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MX",
+      "country_name": "Mexico",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MY",
+      "country_name": "Malaysia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "MZ",
+      "country_name": "Mozambique",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-10-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-10-24."
+    },
+    {
+      "jurisdiction_iso2": "NA",
+      "country_name": "Namibia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NE",
+      "country_name": "Niger",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NG",
+      "country_name": "Nigeria",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-10-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-10-24."
+    },
+    {
+      "jurisdiction_iso2": "NI",
+      "country_name": "Nicaragua",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2022-10-21",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2022-10-21."
+    },
+    {
+      "jurisdiction_iso2": "NL",
+      "country_name": "Netherlands",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NO",
+      "country_name": "Norway",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NP",
+      "country_name": "Nepal",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "NR",
+      "country_name": "Nauru",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NU",
+      "country_name": "Niue",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "NZ",
+      "country_name": "New Zealand",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "OM",
+      "country_name": "Oman",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PA",
+      "country_name": "Panama",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2023-10-27",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2023-10-27."
+    },
+    {
+      "jurisdiction_iso2": "PE",
+      "country_name": "Peru",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PG",
+      "country_name": "Papua New Guinea",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "PH",
+      "country_name": "Philippines",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-02-21",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-02-21."
+    },
+    {
+      "jurisdiction_iso2": "PK",
+      "country_name": "Pakistan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2022-10-21",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2022-10-21."
+    },
+    {
+      "jurisdiction_iso2": "PL",
+      "country_name": "Poland",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PS",
+      "country_name": "Palestine",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PT",
+      "country_name": "Portugal",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PW",
+      "country_name": "Palau",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "PY",
+      "country_name": "Paraguay",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "QA",
+      "country_name": "Qatar",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "RO",
+      "country_name": "Romania",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "RS",
+      "country_name": "Serbia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "RU",
+      "country_name": "Russia",
+      "monitoring_status": "MEMBERSHIP_SUSPENDED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "FATF membership of Russia (RU) remains suspended as reaffirmed at the 2026-10-30 FATF Plenary (not listed on Jurisdictions under Increased Monitoring or Call for Action lists)."
+    },
+    {
+      "jurisdiction_iso2": "RW",
+      "country_name": "Rwanda",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SA",
+      "country_name": "Saudi Arabia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SB",
+      "country_name": "Solomon Islands",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SC",
+      "country_name": "Seychelles",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SD",
+      "country_name": "Sudan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SE",
+      "country_name": "Sweden",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SG",
+      "country_name": "Singapore",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SI",
+      "country_name": "Slovenia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SK",
+      "country_name": "Slovakia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SL",
+      "country_name": "Sierra Leone",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SM",
+      "country_name": "San Marino",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SN",
+      "country_name": "Senegal",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-10-25",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-10-25."
+    },
+    {
+      "jurisdiction_iso2": "SO",
+      "country_name": "Somalia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SR",
+      "country_name": "Suriname",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SS",
+      "country_name": "South Sudan",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "ST",
+      "country_name": "Sao Tome And Principe",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SV",
+      "country_name": "El Salvador",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SX",
+      "country_name": "Sint Maarten",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "SY",
+      "country_name": "Syria",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "SZ",
+      "country_name": "Eswatini",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TC",
+      "country_name": "Turks And Caicos",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TD",
+      "country_name": "Chad",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TG",
+      "country_name": "Togo",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TH",
+      "country_name": "Thailand",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TJ",
+      "country_name": "Tajikistan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TL",
+      "country_name": "East Timor",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TM",
+      "country_name": "Turkmenistan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TN",
+      "country_name": "Tunisia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TO",
+      "country_name": "Tonga",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TR",
+      "country_name": "Turkey",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-06-28",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-06-28."
+    },
+    {
+      "jurisdiction_iso2": "TT",
+      "country_name": "Trinidad And Tobago",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TV",
+      "country_name": "Tuvalu",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TW",
+      "country_name": "Taiwan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "TZ",
+      "country_name": "Tanzania",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-06-13",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-06-13."
+    },
+    {
+      "jurisdiction_iso2": "UA",
+      "country_name": "Ukraine",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "UG",
+      "country_name": "Uganda",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2024-02-23",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2024-02-23."
+    },
+    {
+      "jurisdiction_iso2": "US",
+      "country_name": "United States",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "UY",
+      "country_name": "Uruguay",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "UZ",
+      "country_name": "Uzbekistan",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "VA",
+      "country_name": "Vatican",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "VC",
+      "country_name": "St Vincent And The Grenadines",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "VE",
+      "country_name": "Venezuela",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "VG",
+      "country_name": "British Virgin Islands",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "VN",
+      "country_name": "Vietnam",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "VU",
+      "country_name": "Vanuatu",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "WS",
+      "country_name": "Samoa",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "XK",
+      "country_name": "Kosovo",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "YE",
+      "country_name": "Yemen",
+      "monitoring_status": "INCREASED_MONITORING",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Listed on FATF Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary, working with FATF/FSRBs to address strategic AML/CFT/CPF deficiencies."
+    },
+    {
+      "jurisdiction_iso2": "ZA",
+      "country_name": "South Africa",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2025-10-24",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2025-10-24."
+    },
+    {
+      "jurisdiction_iso2": "ZM",
+      "country_name": "Zambia",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": null,
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary."
+    },
+    {
+      "jurisdiction_iso2": "ZW",
+      "country_name": "Zimbabwe",
+      "monitoring_status": "NOT_LISTED",
+      "plenary_date": "2026-10-30",
+      "last_grey_list_exit_date": "2022-03-04",
+      "summary_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary; previously exited FATF Jurisdictions under Increased Monitoring ('Grey List') on 2022-03-04."
+    }
+  ]
+}

@@ -58,6 +58,82 @@ _SENTENCE_SPLIT_RE = re.compile(
     r"(?<!\bNo\.)(?<!\bVol\.)(?<!\bArt\.)(?<!\bSec\.)(?<!\bFig\.)(?<!\bvs\.)(?<=[.!?])\s+|\n+"
 )
 
+# Flattened PDF rating-matrix rows (e.g. "Financial intelligence Low Moderate Moderate Moderate Low Low")
+_FLATTENED_RATING_ROW_RE = re.compile(
+    r"\b(?:Low|Moderate|Substantial|High|ME|LE|SE|HE|LC|PC|NC)\b"
+    r"(?:\s+\b(?:Low|Moderate|Substantial|High|ME|LE|SE|HE|LC|PC|NC)\b){2,}"
+)
+_META_CONCLUSION_TRIGGER_RE = re.compile(
+    r"^(?:Conclusions?\s+on\b|Weighting\s+and\s+Conclusion\b|Criterion\s+\d+\b)",
+    re.IGNORECASE,
+)
+
+
+def _compile_trigger_regex(pattern: str) -> re.Pattern[str]:
+    """
+    Compile a slot `trigger_patterns` entry safely: enforce word boundaries (`\\b...\\b`) on
+    short tokens (`<= 5` chars) and all-uppercase acronyms (`STR`, `SAR`, `PEP`, `TF`, `PF`, `NPWMD`)
+    so `'STR'` never matches `'infrastructure'` while stem prefixes like `'supervis'` still match.
+    """
+    p = pattern.strip()
+    esc = re.escape(p)
+    if (len(p) <= 5 or p.isupper()) and re.fullmatch(r"[A-Za-z0-9_-]+", p):
+        return re.compile(rf"\b{esc}\b", re.IGNORECASE)
+    return re.compile(esc, re.IGNORECASE)
+
+
+def _slice_substantive_rank(source_url: str | None) -> int:
+    """
+    Rank substantive full-report slices (`2`) ahead of CC0 Crossref executive-summary slices (`1`),
+    and both ahead of bibliographic `#catalog-profile` posture fallbacks (`0`).
+    """
+    u = (source_url or "").lower()
+    if u.endswith("#catalog-profile"):
+        return 0
+    if u.endswith("#crossref-abstract"):
+        return 1
+    return 2
+
+
+def _is_flattened_rating_table_noise(seg: str) -> bool:
+    """Detect non-pipe flattened PDF rating-box or unformatted numeric-grid lines lacking prose structure."""
+    s = seg.strip()
+    if not s or s.startswith("|"):
+        return False
+    if _FLATTENED_RATING_ROW_RE.search(s):
+        return True
+    tokens = s.split()
+    if len(tokens) >= 12:
+        num_tokens = sum(1 for tok in tokens if re.fullmatch(r"[\d,./%-]+", tok))
+        if num_tokens >= 8 and (num_tokens / len(tokens)) >= 0.28:
+            return True
+    return False
+
+
+def _build_fatf_fts5_query(trigger_patterns: Sequence[str]) -> str | None:
+    """
+    Compile non-structural slot `trigger_patterns` into a sanitized SQLite FTS5 boolean `OR`
+    phrase query (`bm25(chunks_fts)`), excluding structural conclusion markers already handled
+    by `conclusion_chunk_id`.
+    """
+    terms: list[str] = []
+    seen: set[str] = set()
+    for raw in trigger_patterns:
+        t = raw.strip()
+        if not t or _META_CONCLUSION_TRIGGER_RE.search(t):
+            continue
+        # Keep alphanumeric & space tokens only so FTS5 operators/punctuation never raise OperationalError
+        cleaned = re.sub(r"[^A-Za-z0-9]+", " ", t).strip()
+        if len(cleaned) < 2:
+            continue
+        low = cleaned.lower()
+        if low not in seen:
+            seen.add(low)
+            terms.append(f'"{cleaned}"')
+    if not terms:
+        return None
+    return " OR ".join(terms)
+
 
 @dataclass(frozen=True)
 class EvidenceWindow:
@@ -115,13 +191,13 @@ class DeterministicVerbatimClaimExtractor:
             for f in must_not_cover
             for p in f.forbidden_patterns
         ]
-        trigger_res = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+        trigger_res = [_compile_trigger_regex(t) for t in slot.trigger_patterns]
 
         segments = [seg.strip() for seg in _SENTENCE_SPLIT_RE.split(text) if len(seg.strip()) >= 35]
         if not segments:
             segments = [text]
 
-        scored: list[tuple[int, int, str]] = []
+        scored: list[tuple[int, int, int, str]] = []
         target_isos = set(window.target_jurisdiction_isos)
         header_isos = (
             set(extract_iso_codes_from_text(window.location_anchor))
@@ -132,6 +208,8 @@ class DeterministicVerbatimClaimExtractor:
 
         for idx, seg in enumerate(segments):
             if seg.startswith("#") or re.fullmatch(r"\|[\s:-]+\|", seg):
+                continue
+            if _is_flattened_rating_table_noise(seg):
                 continue
             if any(fr.search(seg) for fr in forbidden_res):
                 continue
@@ -146,13 +224,18 @@ class DeterministicVerbatimClaimExtractor:
             hits = sum(1 for tr in trigger_res if tr.search(seg))
             if slot.allowed_source_ids and trigger_res and (hits + header_hits) == 0:
                 continue
-            scored.append((hits, -idx, seg))
+            is_prose_or_pipe = (
+                1
+                if (seg.startswith("|") or bool(re.search(r"[.!?;:][\"')\]]*$", seg)))
+                else 0
+            )
+            scored.append((hits, is_prose_or_pipe, -idx, seg))
 
         if not scored:
             return None
 
         scored.sort(reverse=True)
-        best_span = scored[0][2]
+        best_span = scored[0][3]
 
         return CandidateClaim(
             slot_id=slot.slot_id,
@@ -319,7 +402,10 @@ class SectionResearchOrchestrator:
         dossier: CountryPreflightDossier,
         min_pub_date: str | None = None,
     ) -> list[EvidenceWindow]:
-        windows: list[EvidenceWindow] = []
+        live_windows: list[EvidenceWindow] = []
+        hinted_or_delta_live_windows: list[EvidenceWindow] = []
+        fatf_windows: list[EvidenceWindow] = []
+        incsr_windows: list[EvidenceWindow] = []
 
         # 1. Tier-1 Live Evidence slices (with on-demand country lead fetch when uncached / delta-flagged)
         if self.live_store is not None:
@@ -338,13 +424,17 @@ class SectionResearchOrchestrator:
                 needs_non_fatf_lead = slot.fatf_metric is None or bool(slot.allowed_source_ids)
                 has_matching_src_slice = False
                 if slot.allowed_source_ids:
-                    existing_src = self.live_store.query_slices(
-                        jurisdiction_iso=dossier.canonical_iso2,
-                        source_ids=src_filter,
-                        limit=12,
-                    )
+                    existing_src = [
+                        s
+                        for s in self.live_store.query_slices(
+                            jurisdiction_iso=dossier.canonical_iso2,
+                            source_ids=src_filter,
+                            limit=16,
+                        )
+                        if _slice_substantive_rank(s.source_url) >= 2
+                    ]
                     if slot.trigger_patterns and existing_src:
-                        t_rx = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+                        t_rx = [_compile_trigger_regex(t) for t in slot.trigger_patterns]
                         has_matching_src_slice = any(
                             any(rx.search(f"{s.micro_header}\n{s.raw_body}") for rx in t_rx)
                             for s in existing_src
@@ -397,7 +487,7 @@ class SectionResearchOrchestrator:
             slices = gate_a_slices
 
             if slot.trigger_patterns and slices:
-                trig_res = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+                trig_res = [_compile_trigger_regex(t) for t in slot.trigger_patterns]
 
                 def _hit_count(sl_item) -> int:
                     hay = f"{sl_item.micro_header}\n{sl_item.raw_body}"
@@ -408,7 +498,11 @@ class SectionResearchOrchestrator:
                         s
                         for s in sorted(
                             slices,
-                            key=lambda x: (_hit_count(x), x.pub_date or ""),
+                            key=lambda x: (
+                                _slice_substantive_rank(x.source_url),
+                                _hit_count(x),
+                                x.pub_date or "",
+                            ),
                             reverse=True,
                         )
                         if s.slot_hint == slot.slot_id or _hit_count(s) > 0
@@ -416,12 +510,23 @@ class SectionResearchOrchestrator:
                 else:
                     # Require at least one trigger-pattern hit on unhinted live slices so
                     # unrelated cached snapshots (e.g. sanctions counts on an R.24 BO slot)
-                    # never preempt thematic Tier-0 FATF chunks.
+                    # never preempt thematic Tier-0 FATF chunks, and rank full reports ahead
+                    # of #crossref-abstract and #catalog-profile fallbacks.
                     slices = [
                         s
-                        for s in sorted(slices, key=_hit_count, reverse=True)
+                        for s in sorted(
+                            slices,
+                            key=lambda x: (_slice_substantive_rank(x.source_url), _hit_count(x)),
+                            reverse=True,
+                        )
                         if s.slot_hint == slot.slot_id or _hit_count(s) > 0
                     ]
+            elif slices:
+                slices = sorted(
+                    slices,
+                    key=lambda x: _slice_substantive_rank(x.source_url),
+                    reverse=True,
+                )
 
             target_isos_tuple = tuple(
                 dict.fromkeys([dossier.canonical_iso2.upper(), dossier.parent_iso2.upper()])
@@ -430,23 +535,32 @@ class SectionResearchOrchestrator:
                 is_multi = sl.jurisdiction_iso is None or (
                     sl.jurisdiction_iso.upper() not in target_isos_tuple
                 )
-                windows.append(
-                    EvidenceWindow(
-                        evidence_id=sl.evidence_id,
-                        source_label=f"{sl.source_id} (`live_evidence.db`)",
-                        location_anchor=f"{sl.micro_header} (L{sl.md_line_start}–{sl.md_line_end})",
-                        doc_date=sl.pub_date,
-                        effective_as_of=(sl.pub_date or "N/A")[:7],
-                        raw_body=sl.raw_body,
-                        source_url=sl.source_url,
-                        pre_verified_source_id=sl.source_id,
-                        post_cutoff_verified=(
-                            sl.source_id in {"OECD-WGB", "IMF-FSAP-BCP", "IMF-A4"}
-                        ),
-                        target_jurisdiction_isos=target_isos_tuple,
-                        is_multi_jurisdiction_window=is_multi,
-                    )
+                win_obj = EvidenceWindow(
+                    evidence_id=sl.evidence_id,
+                    source_label=f"{sl.source_id} (`live_evidence.db`)",
+                    location_anchor=f"{sl.micro_header} (L{sl.md_line_start}–{sl.md_line_end})",
+                    doc_date=sl.pub_date,
+                    effective_as_of=(sl.pub_date or "N/A")[:7],
+                    raw_body=sl.raw_body,
+                    source_url=sl.source_url,
+                    pre_verified_source_id=sl.source_id,
+                    post_cutoff_verified=(
+                        sl.source_id in {"OECD-WGB", "IMF-FSAP-BCP", "IMF-A4"}
+                    ),
+                    target_jurisdiction_isos=target_isos_tuple,
+                    is_multi_jurisdiction_window=is_multi,
                 )
+                is_explicit_hint = sl.slot_hint == slot.slot_id
+                is_delta_override = bool(
+                    slot.fatf_metric
+                    and slot.fatf_metric in dossier.metrics_requiring_web_delta
+                    and dossier.fatf_high_water_mark_date
+                    and (sl.pub_date or "") > dossier.fatf_high_water_mark_date
+                )
+                if is_explicit_hint or is_delta_override:
+                    hinted_or_delta_live_windows.append(win_obj)
+                else:
+                    live_windows.append(win_obj)
 
         # 2. Tier-0 Stitched FATF MER/FUR chunks (`fatf_rag.db`)
         fatf_allowed = (
@@ -459,21 +573,35 @@ class SectionResearchOrchestrator:
             and dossier.iso3 is not None
             and slot.fatf_metric is not None
         ):
+            fts_q = _build_fatf_fts5_query(slot.trigger_patterns)
             pkt = fatf_vault.fetch_stitched_evidence_packet(
                 dossier.iso3,
                 slot.fatf_metric,
                 sub_criterion_filter=slot.sub_criterion,
+                fts_query=fts_q,
                 max_primary_chunks=3,
             )
+            if not pkt.chunks and fts_q is not None:
+                pkt = fatf_vault.fetch_stitched_evidence_packet(
+                    dossier.iso3,
+                    slot.fatf_metric,
+                    sub_criterion_filter=slot.sub_criterion,
+                    fts_query=None,
+                    max_primary_chunks=3,
+                )
             in_sync = pkt.truth is not None and pkt.truth.sync_status == "IN_SYNC"
             eff_date = pkt.truth.last_updated_date if pkt.truth else None
-            # Prioritize conclusion chunk first for concise assessor deficiency summaries
-            ordered_chunks = sorted(
-                pkt.chunks,
-                key=lambda c: (0 if c.is_conclusion_anchor else 1),
-            )
+            # When BM25 FTS5 matched thematic chunks, preserve BM25 order first (with conclusion
+            # anchor immediately following); otherwise place conclusion anchor first.
+            if fts_q is not None and any(not c.is_conclusion_anchor for c in pkt.chunks):
+                ordered_chunks = list(pkt.chunks)
+            else:
+                ordered_chunks = sorted(
+                    pkt.chunks,
+                    key=lambda c: (0 if c.is_conclusion_anchor else 1),
+                )
             for ch in ordered_chunks:
-                windows.append(
+                fatf_windows.append(
                     EvidenceWindow(
                         evidence_id=ch.evidence_id,
                         source_label=f"{ch.assessing_body} {ch.report_type} (`fatf_rag.db`)",
@@ -498,7 +626,7 @@ class SectionResearchOrchestrator:
         )
         if self.incsr_store is not None and incsr_allowed:
             for ch in self.incsr_store.query_active_chapters(dossier.parent_iso2):
-                windows.append(
+                incsr_windows.append(
                     EvidenceWindow(
                         evidence_id=ch.evidence_id,
                         source_label=f"US-INCSR {ch.vintage_year}",
@@ -511,7 +639,12 @@ class SectionResearchOrchestrator:
                     )
                 )
 
-        return windows
+        # On FATF-metric-keyed slots without explicit source pinning, Tier-0 FATF chunks lead
+        # (unless an explicit slot_hint or post-high-water-mark delta slice overrides), while
+        # Tier-1 live_windows follow as corroborating / contesting secondary authorities.
+        if slot.fatf_metric is not None and not slot.allowed_source_ids:
+            return hinted_or_delta_live_windows + fatf_windows + live_windows + incsr_windows
+        return hinted_or_delta_live_windows + live_windows + fatf_windows + incsr_windows
 
     def _run_section_with_dossier(
         self,

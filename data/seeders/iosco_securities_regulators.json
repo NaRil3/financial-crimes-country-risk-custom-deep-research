@@ -1,0 +1,1109 @@
+{
+  "source_id": "IOSCO-DIRECTORY",
+  "license": "CC0-1.0 (Wikidata Structured Directory Metadata — Q1502826 / Q105062392 / Q1752939)",
+  "canonical_url": "https://www.iosco.org/v2/about/?subSection=directory&subSection1=ordinary",
+  "generated_date": "2027-01-02",
+  "jurisdiction_count": 42,
+  "regulator_count": 157,
+  "regulators": [
+    {
+      "country": "Australia",
+      "iso2": "AU",
+      "regulator_name": "Australian Securities & Investments Commission",
+      "url": "http://www.asic.gov.au/",
+      "wikidata_qid": "Q4056092"
+    },
+    {
+      "country": "Australia",
+      "iso2": "AU",
+      "regulator_name": "Australian Transaction Reports and Analysis Centre",
+      "url": "http://www.austrac.gov.au/",
+      "wikidata_qid": "Q4056102"
+    },
+    {
+      "country": "Bangladesh",
+      "iso2": "BD",
+      "regulator_name": "Bangladesh Bank",
+      "url": "http://www.bangladesh-bank.org",
+      "wikidata_qid": "Q806532"
+    },
+    {
+      "country": "Belgium",
+      "iso2": "BE",
+      "regulator_name": "Financial Services and Markets Authority",
+      "url": "http://www.fsma.be",
+      "wikidata_qid": "Q1416207"
+    },
+    {
+      "country": "Belize",
+      "iso2": "BZ",
+      "regulator_name": "International Financial Services Commission",
+      "url": "http://www.ifsc.gov.bz/",
+      "wikidata_qid": "Q22905851"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Alberta Securities Commission",
+      "url": "https://www.asc.ca/",
+      "wikidata_qid": "Q4711814"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Autorité des marchés financiers",
+      "url": "http://www.lautorite.qc.ca",
+      "wikidata_qid": "Q2872797"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "British Columbia Securities Commission",
+      "url": "https://www.bcsc.bc.ca/",
+      "wikidata_qid": "Q4969759"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Canadian Securities Administrators",
+      "url": "https://www.securities-administrators.ca/",
+      "wikidata_qid": "Q5030548"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Chambre de l'assurance de dommages",
+      "url": "https://chad.ca",
+      "wikidata_qid": "Q28494454"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Financial Consumer Agency of Canada",
+      "url": "http://www.sinformercestpayant.gc.ca/",
+      "wikidata_qid": "Q2826603"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Financial Transactions and Reports Analysis Centre of Canada",
+      "url": "http://www.fintrac-canafe.gc.ca",
+      "wikidata_qid": "Q5449682"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Investment Industry Regulatory Organization of Canada",
+      "url": "http://www.iiroc.ca/",
+      "wikidata_qid": "Q16987312"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Office of the Superintendent of Financial Institutions",
+      "url": "https://www.osfi-bsif.gc.ca/Fra/Pages/default.aspx",
+      "wikidata_qid": "Q7079419"
+    },
+    {
+      "country": "Canada",
+      "iso2": "CA",
+      "regulator_name": "Ontario Securities Commission",
+      "url": "https://www.osc.ca/en",
+      "wikidata_qid": "Q2986586"
+    },
+    {
+      "country": "Switzerland",
+      "iso2": "CH",
+      "regulator_name": "SIX Group",
+      "url": "https://www.six-group.com",
+      "wikidata_qid": "Q2206278"
+    },
+    {
+      "country": "Switzerland",
+      "iso2": "CH",
+      "regulator_name": "Swiss Financial Market Supervisory Authority",
+      "url": "http://www.finma.ch",
+      "wikidata_qid": "Q681362"
+    },
+    {
+      "country": "People's Republic of China",
+      "iso2": "CN",
+      "regulator_name": "China Banking Regulatory Commission",
+      "url": "http://www.cbrc.gov.cn/english/home/jsp/index.jsp",
+      "wikidata_qid": "Q1073219"
+    },
+    {
+      "country": "People's Republic of China",
+      "iso2": "CN",
+      "regulator_name": "China Securities Regulatory Commission",
+      "url": "http://www.csrc.gov.cn/",
+      "wikidata_qid": "Q642889"
+    },
+    {
+      "country": "Cyprus",
+      "iso2": "CY",
+      "regulator_name": "Cyprus Securities and Exchange Commission",
+      "url": "http://www.cysec.gov.cy/",
+      "wikidata_qid": "Q570231"
+    },
+    {
+      "country": "Germany",
+      "iso2": "DE",
+      "regulator_name": "Federal Financial Supervisory Authority",
+      "url": "https://www.bafin.de/",
+      "wikidata_qid": "Q314211"
+    },
+    {
+      "country": "Denmark",
+      "iso2": "DK",
+      "regulator_name": "Danish Financial Supervisory Authority",
+      "url": "https://www.finanstilsynet.dk/",
+      "wikidata_qid": "Q3437062"
+    },
+    {
+      "country": "Egypt",
+      "iso2": "EG",
+      "regulator_name": "Egyptian Financial Supervisory Authority",
+      "url": "https://fra.gov.eg/",
+      "wikidata_qid": "Q5348408"
+    },
+    {
+      "country": "Spain",
+      "iso2": "ES",
+      "regulator_name": "Comptroller General of the State",
+      "url": "http://www.igae.pap.hacienda.gob.es/sitios/igae/en-GB/Paginas/inicio.aspx",
+      "wikidata_qid": "Q16579506"
+    },
+    {
+      "country": "Spain",
+      "iso2": "ES",
+      "regulator_name": "National Securities Market Commission",
+      "url": "https://www.cnmv.es",
+      "wikidata_qid": "Q4894522"
+    },
+    {
+      "country": "France",
+      "iso2": "FR",
+      "regulator_name": "Autorité des marchés financiers",
+      "url": "https://www.amf-france.org/",
+      "wikidata_qid": "Q788606"
+    },
+    {
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "regulator_name": "Financial Conduct Authority",
+      "url": "https://www.fca.org.uk/",
+      "wikidata_qid": "Q5449586"
+    },
+    {
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "regulator_name": "Financial Reporting Council",
+      "url": "https://www.frc.org.uk",
+      "wikidata_qid": "Q5449639"
+    },
+    {
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "regulator_name": "Panel on Takeovers and Mergers",
+      "url": "https://www.thetakeoverpanel.org.uk/",
+      "wikidata_qid": "Q7130827"
+    },
+    {
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "regulator_name": "Prudential Regulation Authority",
+      "url": "https://www.bankofengland.co.uk/prudential-regulation",
+      "wikidata_qid": "Q7252987"
+    },
+    {
+      "country": "Georgia",
+      "iso2": "GE",
+      "regulator_name": "National Bank of Georgia",
+      "url": "https://nbg.gov.ge/",
+      "wikidata_qid": "Q2667495"
+    },
+    {
+      "country": "Indonesia",
+      "iso2": "ID",
+      "regulator_name": "Indonesian Financial Services Authority",
+      "url": "https://ojk.go.id/",
+      "wikidata_qid": "Q17051470"
+    },
+    {
+      "country": "India",
+      "iso2": "IN",
+      "regulator_name": "Banks Board Bureau",
+      "url": "http://banksboardbureau.org.in/",
+      "wikidata_qid": "Q25589641"
+    },
+    {
+      "country": "India",
+      "iso2": "IN",
+      "regulator_name": "Financial Stability and Development Council",
+      "url": "http://www.finmin.nic.in",
+      "wikidata_qid": "Q4426305"
+    },
+    {
+      "country": "India",
+      "iso2": "IN",
+      "regulator_name": "Forward Markets Commission",
+      "url": "http://www.fmc.gov.in",
+      "wikidata_qid": "Q8564863"
+    },
+    {
+      "country": "India",
+      "iso2": "IN",
+      "regulator_name": "Securities and Exchange Board of India",
+      "url": "http://www.sebi.gov.in/",
+      "wikidata_qid": "Q2615692"
+    },
+    {
+      "country": "Italy",
+      "iso2": "IT",
+      "regulator_name": "The Italian Companies and Stock Exchange Commission",
+      "url": "http://www.consob.it/",
+      "wikidata_qid": "Q1115638"
+    },
+    {
+      "country": "Japan",
+      "iso2": "JP",
+      "regulator_name": "Financial Services Agency",
+      "url": "https://www.fsa.go.jp/",
+      "wikidata_qid": "Q615316"
+    },
+    {
+      "country": "South Korea",
+      "iso2": "KR",
+      "regulator_name": "Financial Services Commission",
+      "url": "http://www.fsc.go.kr/",
+      "wikidata_qid": "Q624674"
+    },
+    {
+      "country": "Liechtenstein",
+      "iso2": "LI",
+      "regulator_name": "Financial Market Authority",
+      "url": "http://www.fma-li.li",
+      "wikidata_qid": "Q1270586"
+    },
+    {
+      "country": "Luxembourg",
+      "iso2": "LU",
+      "regulator_name": "Commission de Surveillance du Secteur Financier",
+      "url": "http://www.cssf.lu/",
+      "wikidata_qid": "Q202750"
+    },
+    {
+      "country": "Mongolia",
+      "iso2": "MN",
+      "regulator_name": "Financial Regulatory Commission of Mongolia",
+      "url": "https://www.frc.mn/#/home",
+      "wikidata_qid": "Q25632924"
+    },
+    {
+      "country": "Malta",
+      "iso2": "MT",
+      "regulator_name": "Malta Financial Service Authority",
+      "url": "http://www.mfsa.com.mt",
+      "wikidata_qid": "Q4279484"
+    },
+    {
+      "country": "Malta",
+      "iso2": "MT",
+      "regulator_name": "Malta Stock Exchange",
+      "url": "https://www.borzamalta.com.mt",
+      "wikidata_qid": "Q2922440"
+    },
+    {
+      "country": "Mexico",
+      "iso2": "MX",
+      "regulator_name": "Comisión Nacional Bancaria y de Valores",
+      "url": "http://www.cnbv.gob.mx/",
+      "wikidata_qid": "Q5779137"
+    },
+    {
+      "country": "Malaysia",
+      "iso2": "MY",
+      "regulator_name": "Securities Commission Malaysia",
+      "url": "https://www.sc.com.my/",
+      "wikidata_qid": "Q7444145"
+    },
+    {
+      "country": "Nigeria",
+      "iso2": "NG",
+      "regulator_name": "Security and exchange commission abuja",
+      "url": "https://sec.gov.ng/",
+      "wikidata_qid": "Q115020768"
+    },
+    {
+      "country": "Netherlands",
+      "iso2": "NL",
+      "regulator_name": "Dutch Authority for the Financial Markets",
+      "url": "https://www.afm.nl/en/professionals/registers",
+      "wikidata_qid": "Q6999143"
+    },
+    {
+      "country": "New Zealand",
+      "iso2": "NZ",
+      "regulator_name": "Financial Markets Authority",
+      "url": "https://www.fma.govt.nz/",
+      "wikidata_qid": "Q5449620"
+    },
+    {
+      "country": "New Zealand",
+      "iso2": "NZ",
+      "regulator_name": "Reserve Bank of New Zealand",
+      "url": "https://www.rbnz.govt.nz/",
+      "wikidata_qid": "Q1494550"
+    },
+    {
+      "country": "Pakistan",
+      "iso2": "PK",
+      "regulator_name": "Securities and Exchange Commission of Pakistan",
+      "url": "http://www.secp.gov.pk",
+      "wikidata_qid": "Q17018130"
+    },
+    {
+      "country": "Poland",
+      "iso2": "PL",
+      "regulator_name": "Financial Supervision Authority",
+      "url": "http://www.knf.gov.pl/",
+      "wikidata_qid": "Q773485"
+    },
+    {
+      "country": "Portugal",
+      "iso2": "PT",
+      "regulator_name": "Securities Market Commission",
+      "url": "http://www.cmvm.pt/",
+      "wikidata_qid": "Q7232685"
+    },
+    {
+      "country": "Qatar",
+      "iso2": "QA",
+      "regulator_name": "Qatar Financial Centre Regulatory Authority",
+      "url": "https://www.qfcra.com/",
+      "wikidata_qid": "Q120186972"
+    },
+    {
+      "country": "Romania",
+      "iso2": "RO",
+      "regulator_name": "National Bank of Romania",
+      "url": "http://www.bnr.ro/",
+      "wikidata_qid": "Q967861"
+    },
+    {
+      "country": "Romania",
+      "iso2": "RO",
+      "regulator_name": "Romanian Financial Supervisory Authority",
+      "url": "https://www.asfromania.ro/",
+      "wikidata_qid": "Q18537588"
+    },
+    {
+      "country": "Sweden",
+      "iso2": "SE",
+      "regulator_name": "Financial Supervisory Authority",
+      "url": "https://www.fi.se",
+      "wikidata_qid": "Q5449671"
+    },
+    {
+      "country": "Singapore",
+      "iso2": "SG",
+      "regulator_name": "Monetary Authority of Singapore",
+      "url": "http://www.mas.gov.sg/",
+      "wikidata_qid": "Q2661296"
+    },
+    {
+      "country": "Slovenia",
+      "iso2": "SI",
+      "regulator_name": "Securities Market Agency",
+      "url": "https://www.a-tvp.si/eng",
+      "wikidata_qid": "Q125845315"
+    },
+    {
+      "country": "Syria",
+      "iso2": "SY",
+      "regulator_name": "Syrian Commission on Financial Markets and Securities",
+      "url": "https://www.scfms.sy",
+      "wikidata_qid": "Q119939123"
+    },
+    {
+      "country": "Ukraine",
+      "iso2": "UA",
+      "regulator_name": "Ministry of Finance of Ukraine",
+      "url": "http://www.mof.gov.ua",
+      "wikidata_qid": "Q4294799"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Advisory Council on Historic Preservation",
+      "url": "https://www.achp.gov/",
+      "wikidata_qid": "Q4686857"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "AmeriCorps",
+      "url": "http://www.nationalservice.gov",
+      "wikidata_qid": "Q4234215"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "AmeriCorps Seniors",
+      "url": "https://americorps.gov/serve/americorps-seniors",
+      "wikidata_qid": "Q7450665"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "American Battle Monuments Commission",
+      "url": "https://www.abmc.gov",
+      "wikidata_qid": "Q463527"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Appalachian Regional Commission",
+      "url": "https://www.arc.gov/",
+      "wikidata_qid": "Q4780854"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Barry M. Goldwater Scholarship",
+      "url": "https://goldwaterscholarship.gov/",
+      "wikidata_qid": "Q4864452"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "California Department of Financial Protection and Innovation",
+      "url": "http://www.dbo.ca.gov/",
+      "wikidata_qid": "Q16850544"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Central Intelligence Agency",
+      "url": "https://www.cia.gov",
+      "wikidata_qid": "Q37230"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Christopher Columbus Fellowship Foundation",
+      "url": "https://www.christophercolumbusfoundation.gov/",
+      "wikidata_qid": "Q30271179"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Commission on Security and Cooperation in Europe",
+      "url": "https://www.csce.gov",
+      "wikidata_qid": "Q5152740"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/",
+      "wikidata_qid": "Q1091543"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Council of Economic Advisers",
+      "url": "https://wh.gov/cea",
+      "wikidata_qid": "Q1137023"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Defense Nuclear Facilities Safety Board",
+      "url": "https://www.dnfsb.gov/",
+      "wikidata_qid": "Q5251405"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Delta Regional Authority",
+      "url": "http://www.dra.gov/",
+      "wikidata_qid": "Q5254732"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Denali Commission",
+      "url": "https://www.denali.gov/",
+      "wikidata_qid": "Q51692350"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Election Assistance Commission",
+      "url": "http://www.eac.gov/",
+      "wikidata_qid": "Q860051"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Equal Employment Opportunity Commission",
+      "url": "https://www.eeoc.gov/",
+      "wikidata_qid": "Q3673184"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Export-Import Bank of the United States",
+      "url": "https://www.exim.gov/",
+      "wikidata_qid": "Q1384697"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Farm Credit Administration",
+      "url": "https://www.fca.gov/",
+      "wikidata_qid": "Q5435482"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Communications Commission",
+      "url": "https://www.fcc.gov/",
+      "wikidata_qid": "Q128831"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Deposit Insurance Corporation",
+      "url": "http://www.fdic.gov",
+      "wikidata_qid": "Q1345065"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Election Commission",
+      "url": "https://www.fec.gov/",
+      "wikidata_qid": "Q2705072"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Energy Regulatory Commission",
+      "url": "http://www.ferc.fed.us/",
+      "wikidata_qid": "Q3067862"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Financial Institutions Examination Council",
+      "url": "http://www.ffiec.gov",
+      "wikidata_qid": "Q3740862"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Housing Finance Agency",
+      "url": "http://www.fhfa.gov/",
+      "wikidata_qid": "Q5440255"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Labor Relations Authority",
+      "url": "https://www.flra.gov/",
+      "wikidata_qid": "Q5440273"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Maritime Commission",
+      "url": "http://www.fmc.gov/",
+      "wikidata_qid": "Q5440283"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Mediation and Conciliation Service",
+      "url": "https://www.fmcs.gov/",
+      "wikidata_qid": "Q5440288"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Mine Safety and Health Review Commission",
+      "url": "https://www.fmshrc.gov/",
+      "wikidata_qid": "Q5440297"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Reserve System",
+      "url": "https://www.federalreserve.gov/",
+      "wikidata_qid": "Q53536"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Retirement Thrift Investment Board",
+      "url": "http://www.frtib.gov/",
+      "wikidata_qid": "Q16836482"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Federal Trade Commission",
+      "url": "https://www.ftc.gov/",
+      "wikidata_qid": "Q786713"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Financial Crimes Enforcement Network",
+      "url": "https://www.fincen.gov",
+      "wikidata_qid": "Q5449587"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "General Services Administration",
+      "url": "https://www.gsa.gov/",
+      "wikidata_qid": "Q1501657"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Harry S. Truman Scholarship Foundation",
+      "url": "https://www.truman.gov/",
+      "wikidata_qid": "Q128681028"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Institute of Museum and Library Services",
+      "url": "https://www.imls.gov/",
+      "wikidata_qid": "Q6040649"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Inter-American Foundation",
+      "url": "http://www.iaf.gov/",
+      "wikidata_qid": "Q601265"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "James Madison Memorial Fellowship Foundation",
+      "url": "http://www.jamesmadison.gov",
+      "wikidata_qid": "Q6138775"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Marine Mammal Commission",
+      "url": "http://www.mmc.gov/",
+      "wikidata_qid": "Q30296816"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Massachusetts Division of Banks",
+      "url": "https://www.mass.gov/orgs/division-of-banks",
+      "wikidata_qid": "Q117062745"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Medicare Payment Advisory Commission",
+      "url": "http://www.medpac.gov/",
+      "wikidata_qid": "Q6806637"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Millennium Challenge Corporation",
+      "url": "https://www.mcc.gov/",
+      "wikidata_qid": "Q1425405"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Missouri Division of Credit Unions",
+      "url": "https://cu.mo.gov/",
+      "wikidata_qid": "Q115679004"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Missouri Division of Finance",
+      "url": "https://finance.mo.gov/",
+      "wikidata_qid": "Q114892642"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Municipal Securities Rulemaking Board",
+      "url": "http://www.msrb.org/",
+      "wikidata_qid": "Q6936275"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Aeronautics and Space Administration",
+      "url": "https://www.nasa.gov/",
+      "wikidata_qid": "Q23548"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Archives and Records Administration",
+      "url": "https://www.archives.gov/",
+      "wikidata_qid": "Q518155"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Capital Planning Commission",
+      "url": "https://www.ncpc.gov/",
+      "wikidata_qid": "Q6971257"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Commission on Military, National, and Public Service",
+      "url": "http://www.inspire2serve.gov",
+      "wikidata_qid": "Q55641209"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Credit Union Administration",
+      "url": "https://www.ncua.gov/",
+      "wikidata_qid": "Q949761"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Endowment for the Arts",
+      "url": "http://www.nea.gov/",
+      "wikidata_qid": "Q1967116"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Endowment for the Humanities",
+      "url": "http://www.neh.fed.us/",
+      "wikidata_qid": "Q478050"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Labor Relations Board",
+      "url": "https://www.nlrb.gov/",
+      "wikidata_qid": "Q3024155"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Mediation Board",
+      "url": "http://www.nmb.gov/",
+      "wikidata_qid": "Q6974287"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Science Foundation",
+      "url": "https://nsf.gov",
+      "wikidata_qid": "Q304878"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "National Transportation Safety Board",
+      "url": "https://www.ntsb.gov",
+      "wikidata_qid": "Q1053145"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "New Jersey Department of Banking and Insurance",
+      "url": "https://www.state.nj.us/dobi",
+      "wikidata_qid": "Q7009174"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "North Carolina Office of the Commissioner of Banks",
+      "url": "https://nccob.nc.gov/",
+      "wikidata_qid": "Q117421855"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Northern Border Regional Commission",
+      "url": "https://www.nbrc.gov/",
+      "wikidata_qid": "Q98461250"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/",
+      "wikidata_qid": "Q1320326"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Nuclear Waste Technical Review Board",
+      "url": "https://www.nwtrb.gov/",
+      "wikidata_qid": "Q16908643"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Occupational Safety and Health Review Commission",
+      "url": "https://www.oshrc.gov/",
+      "wikidata_qid": "Q7075792"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Office of Navajo and Hopi Indian Relocation",
+      "url": "https://www.onhir.gov/",
+      "wikidata_qid": "Q29075515"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Pandemic Response Accountability Committee",
+      "url": "https://www.pandemicoversight.gov/",
+      "wikidata_qid": "Q89805767"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Postal Regulatory Commission",
+      "url": "https://www.prc.gov/",
+      "wikidata_qid": "Q7233991"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Selective Service System",
+      "url": "https://www.sss.gov/",
+      "wikidata_qid": "Q1750391"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Small Business Administration",
+      "url": "http://www.sba.gov/",
+      "wikidata_qid": "Q495354"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Social Security Administration",
+      "url": "https://www.ssa.gov",
+      "wikidata_qid": "Q2824618"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Southeast Crescent Regional Commission",
+      "url": "https://scrc.gov/",
+      "wikidata_qid": "Q110536125"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Surface Transportation Board",
+      "url": "https://www.stb.dot.gov",
+      "wikidata_qid": "Q2368496"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "Tennessee Valley Authority",
+      "url": "https://www.tva.com/",
+      "wikidata_qid": "Q1367577"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "U.S. AbilityOne Commission",
+      "url": "https://www.abilityone.gov/",
+      "wikidata_qid": "Q50199727"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "U.S. Agency for Global Media",
+      "url": "https://www.usagm.gov",
+      "wikidata_qid": "Q922454"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "U.S. Chemical Safety and Hazard Investigation Board",
+      "url": "https://www.csb.gov/",
+      "wikidata_qid": "Q2466264"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Access Board",
+      "url": "http://www.access-board.gov/",
+      "wikidata_qid": "Q7889197"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States African Development Foundation",
+      "url": "http://www.usadf.gov/",
+      "wikidata_qid": "Q4689748"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Agency for International Development",
+      "url": "https://usaid.gov",
+      "wikidata_qid": "Q217072"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Arctic Research Commission",
+      "url": "http://www.arctic.gov/",
+      "wikidata_qid": "Q7889426"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Commission of Fine Arts",
+      "url": "https://www.cfa.gov/",
+      "wikidata_qid": "Q2986557"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Commission on Civil Rights",
+      "url": "https://www.usccr.gov/",
+      "wikidata_qid": "Q7889639"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Commodity Futures Trading Commission",
+      "url": "https://www.cftc.gov",
+      "wikidata_qid": "Q611748"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/",
+      "wikidata_qid": "Q2995379"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Department of the Treasury",
+      "url": "https://home.treasury.gov/",
+      "wikidata_qid": "Q648666"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Environmental Protection Agency",
+      "url": "https://epa.gov/",
+      "wikidata_qid": "Q460173"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Interagency Council on Homelessness",
+      "url": "https://www.usich.gov/",
+      "wikidata_qid": "Q7890693"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States International Development Finance Corporation",
+      "url": "https://www.dfc.gov/",
+      "wikidata_qid": "Q60748766"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Merit Systems Protection Board",
+      "url": "https://www.mspb.gov/",
+      "wikidata_qid": "Q7890747"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Office of Government Ethics",
+      "url": "https://www.oge.gov/",
+      "wikidata_qid": "Q10752171"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Office of Special Counsel",
+      "url": "https://www.osc.gov/",
+      "wikidata_qid": "Q7890849"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Postal Service",
+      "url": "https://www.usps.com/",
+      "wikidata_qid": "Q668687"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Securities and Exchange Commission",
+      "url": "http://www.sec.gov/",
+      "wikidata_qid": "Q953944"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States Trade and Development Agency",
+      "url": "https://www.ustda.gov/",
+      "wikidata_qid": "Q2077698"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "United States–China Economic and Security Review Commission",
+      "url": "https://www.uscc.gov/",
+      "wikidata_qid": "Q7889184"
+    },
+    {
+      "country": "United States",
+      "iso2": "US",
+      "regulator_name": "West Virginia Division of Financial Institutions",
+      "url": "https://dfi.wv.gov/",
+      "wikidata_qid": "Q130383997"
+    },
+    {
+      "country": "Uzbekistan",
+      "iso2": "UZ",
+      "regulator_name": "National Agency of Perspective Projects",
+      "url": "https://napp.uz/",
+      "wikidata_qid": "Q125486380"
+    },
+    {
+      "country": "British Virgin Islands",
+      "iso2": "VG",
+      "regulator_name": "British Virgin Islands Financial Services Commission",
+      "url": "http://www.bvifsc.vg",
+      "wikidata_qid": "Q4971202"
+    }
+  ]
+}

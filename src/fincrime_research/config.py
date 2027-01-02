@@ -30,6 +30,7 @@ class Settings:
     indices_vault_db_path: Path
     incsr_vault_db_path: Path
     live_evidence_db_path: Path
+    audit_spine_db_path: Path
     local_llm_base_url: str
     local_llm_model: str
 
@@ -61,6 +62,9 @@ class Settings:
             ),
             live_evidence_db_path=Path(
                 merged.get("LIVE_EVIDENCE_DB_PATH", "./data/live_evidence.db")
+            ),
+            audit_spine_db_path=Path(
+                merged.get("AUDIT_SPINE_DB_PATH", "./data/audit_spine.db")
             ),
             local_llm_base_url=merged.get("LOCAL_LLM_BASE_URL", "http://127.0.0.1:8080/v1"),
             local_llm_model=merged.get("LOCAL_LLM_MODEL", "qwen2.5-14b-instruct"),

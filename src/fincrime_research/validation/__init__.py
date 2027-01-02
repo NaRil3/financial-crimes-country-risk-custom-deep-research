@@ -1,5 +1,10 @@
 """4-Gate Validation Engine and Interlocked Markdown Table Compiler (`UD-001`, `UD-002`, Milestone M5)."""
 
+from fincrime_research.validation.audit_spine import (
+    AuditRunRecord,
+    AuditSpineStore,
+    PersistedAtomicClaim,
+)
 from fincrime_research.validation.compiler import (
     DossierProvenanceEdge,
     DossierRejectionAuditRow,
@@ -27,6 +32,8 @@ from fincrime_research.validation.gates import (
 )
 
 __all__ = [
+    "AuditRunRecord",
+    "AuditSpineStore",
     "CandidateClaim",
     "DossierProvenanceEdge",
     "DossierRejectionAuditRow",
@@ -37,6 +44,7 @@ __all__ = [
     "GateDEntailmentJudge",
     "GateDResult",
     "LocalOpenAIGrammarJudge",
+    "PersistedAtomicClaim",
     "RejectionAuditRow",
     "ResolvedCountryDossierDeliverable",
     "ResolvedSectionDeliverable",

@@ -667,3 +667,83 @@ class AuthorityLedgerStore:
             )
             for r in rows
         ]
+
+    def get_country_authority(self, authority_id: str) -> CountryAuthorityRecord | None:
+        """Fetch a single seeded `CountryAuthorityRecord` by `authority_id` (used for `vouches_authority` edges)."""
+        r = self._conn.execute(
+            """
+            SELECT authority_id, jurisdiction_iso, role, agency_name, domain,
+                   homepage_url, tier, vouched_by_source_id, vouched_evidence_ref, status_note
+            FROM country_authorities
+            WHERE authority_id = ?
+            """,
+            (authority_id,),
+        ).fetchone()
+        if r is None:
+            return None
+        return CountryAuthorityRecord(
+            authority_id=r["authority_id"],
+            jurisdiction_iso=r["jurisdiction_iso"],
+            role=CountryAuthorityRole(r["role"]),
+            agency_name=r["agency_name"],
+            domain=r["domain"],
+            homepage_url=r["homepage_url"],
+            tier=AuthorityTier(r["tier"]),
+            vouched_by_source_id=r["vouched_by_source_id"],
+            vouched_evidence_ref=r["vouched_evidence_ref"],
+            status_note=r["status_note"],
+        )
+
+    def mark_inventory_items_resolved(
+        self,
+        source_id: str,
+        domain: str | None = None,
+        resolution_note: str | None = None,
+    ) -> int:
+        """
+        Mark matching `manual_inventory_queue` rows `resolved = 1` in SQLite so the database
+        queue remains synchronized with `docs/inventory_escalation_queue.md` (`UD-012`, `UD-028`).
+        """
+        with self._conn:
+            if domain is not None:
+                norm_dom = normalize_host(domain)
+                if resolution_note:
+                    cur = self._conn.execute(
+                        """
+                        UPDATE manual_inventory_queue
+                        SET resolved = 1,
+                            detail = ?
+                        WHERE source_id = ? AND domain = ?
+                        """,
+                        (resolution_note, source_id, norm_dom),
+                    )
+                else:
+                    cur = self._conn.execute(
+                        """
+                        UPDATE manual_inventory_queue
+                        SET resolved = 1
+                        WHERE source_id = ? AND domain = ?
+                        """,
+                        (source_id, norm_dom),
+                    )
+            else:
+                if resolution_note:
+                    cur = self._conn.execute(
+                        """
+                        UPDATE manual_inventory_queue
+                        SET resolved = 1,
+                            detail = ?
+                        WHERE source_id = ?
+                        """,
+                        (resolution_note, source_id),
+                    )
+                else:
+                    cur = self._conn.execute(
+                        """
+                        UPDATE manual_inventory_queue
+                        SET resolved = 1
+                        WHERE source_id = ?
+                        """,
+                        (source_id,),
+                    )
+            return int(cur.rowcount or 0)

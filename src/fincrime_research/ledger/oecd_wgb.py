@@ -498,7 +498,7 @@ def ingest_oecd_wgb_catalog_snapshots(
 
         snap = extractor.snapshot_from_markdown(
             markdown_body="\n".join(lines),
-            source_url=highest_rec.canonical_url,
+            source_url=f"{highest_rec.canonical_url}#catalog-profile",
             source_id="OECD-WGB",
             authority_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
             jurisdiction_iso=iso2,

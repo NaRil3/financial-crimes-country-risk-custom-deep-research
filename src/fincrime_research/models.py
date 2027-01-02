@@ -73,6 +73,7 @@ class ProvenanceRelation(str, Enum):
     CONTRADICTS = "contradicts"
     SUPERSEDES = "supersedes"
     VOUCHES_AUTHORITY = "vouches_authority"
+    CITES_UPSTREAM = "cites_upstream"
 
 
 class LlmExecutionMode(str, Enum):
@@ -92,6 +93,21 @@ class ProvenanceEdge:
     relation: ProvenanceRelation
     to_evidence_id: str
     detail: str
+
+
+@dataclass(frozen=True)
+class InferenceNode:
+    """
+    Audit Spine multi-source synthesis node (`docs/architecture.md` §2.4):
+    `InferenceNode([Claim A, Claim B] -> Derived Verdict / Claim C)`.
+    """
+
+    inference_id: str
+    slot_id: str
+    input_evidence_ids: tuple[str, ...]
+    derived_verdict: SlotVerdict
+    derived_claim: str
+    rationale: str
 
 
 class GateAFailureCode(str, Enum):

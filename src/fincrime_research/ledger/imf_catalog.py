@@ -29,6 +29,7 @@ Capabilities:
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import urllib.parse
@@ -68,7 +69,7 @@ _CONSULTATION_YEAR_RE = re.compile(r"\b(20\d{2})\s+Article\s+IV\b", re.IGNORECAS
 
 @dataclass(frozen=True)
 class ImfCountryReportRecord:
-    """Single IMF Staff Country Report (`IMF-A4` or `IMF-FSAP-BCP`) metadata record."""
+    """Single IMF Staff Country Report (`IMF-A4` or `IMF-FSAP-BCP`) metadata & CC0 abstract record."""
 
     report_id: str
     source_id: str  # IMF-A4 | IMF-FSAP-BCP
@@ -83,6 +84,19 @@ class ImfCountryReportRecord:
     title: str
     is_superseded: bool = False
     supersedes_report_id: str | None = None
+    abstract: str = ""
+
+
+def _clean_jats_abstract(raw_abstract: object) -> str:
+    """Strip JATS/HTML markup from Crossref CC0-1.0 `<jats:p>` abstract fields cleanly."""
+    if not raw_abstract or not isinstance(raw_abstract, str):
+        return ""
+    unescaped = html.unescape(raw_abstract)
+    no_tags = re.sub(r"<[^>]+>", " ", unescaped)
+    cleaned = re.sub(r"\s+", " ", no_tags).strip()
+    # Strip leading 'Abstract' label if present
+    cleaned = re.sub(r"^Abstract[:\s-]+", "", cleaned, flags=re.IGNORECASE).strip()
+    return cleaned
 
 
 def _extract_pub_date(item: dict) -> tuple[str, int]:
@@ -290,6 +304,7 @@ def reconcile_imf_supersession(
                     title=rec.title,
                     is_superseded=(idx < last_idx),
                     supersedes_report_id=prev_id,
+                    abstract=rec.abstract if idx == last_idx else "",
                 )
             )
 
@@ -351,6 +366,7 @@ def parse_imf_crossref_items(
             doi=doi,
             canonical_url=canonical_url,
             title=full_title,
+            abstract=_clean_jats_abstract(it.get("abstract")),
         )
 
     return reconcile_imf_supersession(
@@ -384,7 +400,7 @@ def fetch_imf_crossref_catalog(
             f"?filter=from-pub-date:{urllib.parse.quote(from_pub_date)}"
             f"&rows={rows_per_page}"
             f"&cursor={cur_enc}"
-            f"&select=DOI,type,title,subtitle,published,published-online,published-print,resource"
+            f"&select=DOI,type,title,subtitle,abstract,published,published-online,published-print,resource"
         )
         res = active_fetcher(url)
         if res.status != 200 or not res.body:
@@ -553,7 +569,7 @@ def ingest_imf_catalog_snapshots(
 
         snap = extractor.snapshot_from_markdown(
             markdown_body="\n".join(lines),
-            source_url=latest.canonical_url,
+            source_url=f"{latest.canonical_url}#catalog-profile",
             source_id="IMF-A4",
             authority_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
             jurisdiction_iso=iso2,
@@ -566,6 +582,31 @@ def ingest_imf_catalog_snapshots(
         )
         snap_count += 1
         slice_count += len(saved)
+
+        for r_act in active:
+            if len(r_act.abstract) >= 60:
+                abs_lines = [
+                    f"# {r_act.title} (IMF Country Report {r_act.report_number})",
+                    "",
+                    f"## IMF Article IV Staff Report Executive Summary ({r_act.pub_date}, DOI {r_act.doi})",
+                    "",
+                    r_act.abstract,
+                ]
+                abs_snap = extractor.snapshot_from_markdown(
+                    markdown_body="\n".join(abs_lines),
+                    source_url=f"{r_act.canonical_url}#crossref-abstract",
+                    source_id="IMF-A4",
+                    authority_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
+                    jurisdiction_iso=iso2,
+                    pub_date=r_act.pub_date,
+                )
+                abs_saved = live_store.save_snapshot_and_slices(
+                    abs_snap,
+                    slice_us_nexus_snapshot(abs_snap),
+                    auto_tag_text_jurisdictions=False,
+                )
+                snap_count += 1
+                slice_count += len(abs_saved)
 
     # 2. IMF-FSAP-BCP per-jurisdiction FSAP, FSSA, Basel Core Principles & Financial Integrity posture
     kind_labels = {
@@ -630,7 +671,7 @@ def ingest_imf_catalog_snapshots(
 
         snap = extractor.snapshot_from_markdown(
             markdown_body="\n".join(lines),
-            source_url=latest.canonical_url,
+            source_url=f"{latest.canonical_url}#catalog-profile",
             source_id="IMF-FSAP-BCP",
             authority_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
             jurisdiction_iso=iso2,
@@ -643,6 +684,32 @@ def ingest_imf_catalog_snapshots(
         )
         snap_count += 1
         slice_count += len(saved)
+
+        for r_act in active:
+            if len(r_act.abstract) >= 60:
+                deliverable_lbl = kind_labels.get(r_act.report_kind, r_act.report_kind)
+                abs_lines = [
+                    f"# {r_act.title} — {deliverable_lbl} (IMF Country Report {r_act.report_number})",
+                    "",
+                    f"## IMF Financial Sector Assessment Program (FSAP) Executive Summary ({r_act.pub_date}, DOI {r_act.doi})",
+                    "",
+                    r_act.abstract,
+                ]
+                abs_snap = extractor.snapshot_from_markdown(
+                    markdown_body="\n".join(abs_lines),
+                    source_url=f"{r_act.canonical_url}#crossref-abstract",
+                    source_id="IMF-FSAP-BCP",
+                    authority_tier=AuthorityTier.T1_STATUTORY_SUPRANATIONAL,
+                    jurisdiction_iso=iso2,
+                    pub_date=r_act.pub_date,
+                )
+                abs_saved = live_store.save_snapshot_and_slices(
+                    abs_snap,
+                    slice_us_nexus_snapshot(abs_snap),
+                    auto_tag_text_jurisdictions=False,
+                )
+                snap_count += 1
+                slice_count += len(abs_saved)
 
     return snap_count, slice_count
 

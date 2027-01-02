@@ -18,6 +18,7 @@ from typing import Mapping, Sequence
 
 from fincrime_research.models import (
     AuthorityTier,
+    InferenceNode,
     JurisdictionLens,
     ProvenanceEdge,
     ProvenanceRelation,
@@ -122,6 +123,7 @@ class ResolvedSectionDeliverable:
     evidence_rows: tuple[EvidenceLedgerRow, ...]
     rejection_rows: tuple[RejectionAuditRow, ...]
     provenance_edges: tuple[ProvenanceEdge, ...] = ()
+    inference_nodes: tuple[InferenceNode, ...] = ()
 
     def to_markdown(self) -> str:
         """Render interlocked prose-free Markdown tables (`UD-002`)."""
@@ -250,6 +252,7 @@ class ResolvedCountryDossierDeliverable:
     master_evidence_rows: tuple[EvidenceLedgerRow, ...]
     master_rejection_rows: tuple[DossierRejectionAuditRow, ...] = ()
     master_provenance_edges: tuple[DossierProvenanceEdge, ...] = ()
+    master_inference_nodes: tuple[InferenceNode, ...] = ()
 
     def to_markdown(self) -> str:
         """Render unified prose-free multi-section Markdown dossier (`UD-001`, `UD-002`, `UD-026`)."""
@@ -415,6 +418,7 @@ def compile_country_dossier(
 
     edge_refs_by_key: dict[tuple[str, ProvenanceRelation, str], list[str]] = {}
     edge_detail_by_key: dict[tuple[str, ProvenanceRelation, str], str] = {}
+    master_inferences: dict[str, InferenceNode] = {}
 
     for idx, sec in enumerate(section_deliverables, start=1):
         spec = sec.section_spec
@@ -477,6 +481,9 @@ def compile_country_dossier(
             elif ref_label not in edge_refs_by_key[ekey]:
                 edge_refs_by_key[ekey].append(ref_label)
 
+        for inf in sec.inference_nodes:
+            master_inferences[inf.inference_id] = inf
+
     master_edges = tuple(
         DossierProvenanceEdge(
             slot_refs=tuple(refs),
@@ -498,6 +505,7 @@ def compile_country_dossier(
         master_evidence_rows=tuple(master_ev_by_id.values()),
         master_rejection_rows=tuple(master_rejections),
         master_provenance_edges=master_edges,
+        master_inference_nodes=tuple(master_inferences.values()),
     )
 
 
@@ -722,6 +730,7 @@ class SectionDeliverableCompiler:
         evidence_out: dict[str, EvidenceLedgerRow] = {}
         rejections: list[RejectionAuditRow] = []
         provenance_out: list[ProvenanceEdge] = []
+        inference_out: list[InferenceNode] = []
         verdict_by_slot: dict[str, SlotVerdict] = {}
 
         for slot in spec.topological_slots():
@@ -746,7 +755,7 @@ class SectionDeliverableCompiler:
 
             # `validated_claim`: evaluate candidates through the 4-Gate Validator
             slot_candidates = cand_map.get(slot.slot_id, ())
-            passing: list[tuple[CandidateClaim, str, str]] = []
+            passing: list[tuple[CandidateClaim, str, str, str | None, JurisdictionLens | None]] = []
 
             for cand in slot_candidates:
                 res = self.validator.validate(
@@ -759,7 +768,9 @@ class SectionDeliverableCompiler:
                 if res.passed:
                     tl = _format_tier_lens(res.resolved_tier, res.resolved_lens)
                     badges = " · ".join(res.gate_badges)
-                    passing.append((cand, tl, badges))
+                    passing.append(
+                        (cand, tl, badges, res.resolved_source_id, res.resolved_lens)
+                    )
                 elif res.failure_code is not None:
                     rejections.append(
                         RejectionAuditRow(
@@ -786,7 +797,7 @@ class SectionDeliverableCompiler:
                 continue
 
             # Deduplicate identical evidence_ids while preserving order
-            unique_passing: list[tuple[CandidateClaim, str, str]] = []
+            unique_passing: list[tuple[CandidateClaim, str, str, str | None, JurisdictionLens | None]] = []
             seen_ev_ids: set[str] = set()
             for item in passing:
                 if item[0].evidence_id not in seen_ev_ids:
@@ -794,10 +805,33 @@ class SectionDeliverableCompiler:
                     unique_passing.append(item)
             passing = unique_passing
 
-            primary_cand, primary_tl, _ = passing[0]
+            # Emit `vouches_authority` edges whenever a passing claim came from a seeded domestic regulator
+            for cand, _, _, res_src_id, res_lens in passing:
+                if res_lens == JurisdictionLens.DOMESTIC_PRIMARY and res_src_id:
+                    auth = self.validator.ledger_store.get_country_authority(res_src_id)
+                    if auth is not None and auth.vouched_by_source_id:
+                        voucher_ref = (
+                            auth.vouched_evidence_ref
+                            if (auth.vouched_evidence_ref and auth.vouched_evidence_ref.startswith("EV-"))
+                            else f"EV-VOUCHER-{auth.vouched_by_source_id}:{auth.jurisdiction_iso}"
+                        )
+                        provenance_out.append(
+                            ProvenanceEdge(
+                                slot_id=slot.slot_id,
+                                from_evidence_id=voucher_ref,
+                                relation=ProvenanceRelation.VOUCHES_AUTHORITY,
+                                to_evidence_id=cand.evidence_id,
+                                detail=(
+                                    f"{auth.vouched_by_source_id} vouches domestic Tier-{int(auth.tier)} "
+                                    f"authority '{auth.agency_name}' ({auth.domain})"
+                                ),
+                            )
+                        )
+
+            primary_cand, primary_tl, _, _, _ = passing[0]
             has_contradiction = False
 
-            for sec_cand, _, _ in passing[1:]:
+            for sec_cand, _, _, _, _ in passing[1:]:
                 is_contra, reason = are_claims_contradictory(primary_cand, sec_cand)
                 if is_contra:
                     has_contradiction = True
@@ -824,7 +858,7 @@ class SectionDeliverableCompiler:
             if has_contradiction:
                 verdict = SlotVerdict.CONTESTED
                 merged_claim = " | VS | ".join(
-                    f"[{c.evidence_id}] {c.fact_claim.strip()}" for c, _, _ in passing
+                    f"[{c.evidence_id}] {c.fact_claim.strip()}" for c, _, _, _, _ in passing
                 )
             elif primary_cand.claim_polarity.upper() == "PROVEN_ABSENCE":
                 verdict = SlotVerdict.PROVEN_ABSENCE
@@ -833,7 +867,35 @@ class SectionDeliverableCompiler:
                 verdict = SlotVerdict.RESOLVED
                 merged_claim = primary_cand.fact_claim
 
-            for cand, tl, badges in passing:
+            if len(passing) >= 2:
+                inf_id = f"INF-{spec.section_id}:{slot.slot_id}"
+                inf_rationale = (
+                    "Multi-source contradiction preserved across conflicting authorities"
+                    if has_contradiction
+                    else "Multi-source corroboration across independent authorities"
+                )
+                inference_out.append(
+                    InferenceNode(
+                        inference_id=inf_id,
+                        slot_id=slot.slot_id,
+                        input_evidence_ids=tuple(c.evidence_id for c, _, _, _, _ in passing),
+                        derived_verdict=verdict,
+                        derived_claim=merged_claim,
+                        rationale=inf_rationale,
+                    )
+                )
+                for cand, _, _, _, _ in passing:
+                    provenance_out.append(
+                        ProvenanceEdge(
+                            slot_id=slot.slot_id,
+                            from_evidence_id=inf_id,
+                            relation=ProvenanceRelation.CITES_UPSTREAM,
+                            to_evidence_id=cand.evidence_id,
+                            detail=inf_rationale,
+                        )
+                    )
+
+            for cand, tl, badges, _, _ in passing:
                 evidence_out[cand.evidence_id] = EvidenceLedgerRow(
                     evidence_id=cand.evidence_id,
                     source_and_tier=f"{cand.source_label} · {tl.split(' · ')[0]}",
@@ -852,7 +914,9 @@ class SectionDeliverableCompiler:
                     effective_as_of=primary_cand.effective_as_of,
                     tier_and_lens=primary_tl,
                     verdict=verdict,
-                    evidence_ids_display=", ".join(f"`{c.evidence_id}`" for c, _, _ in passing),
+                    evidence_ids_display=", ".join(
+                        f"`{c.evidence_id}`" for c, _, _, _, _ in passing
+                    ),
                 )
             )
 
@@ -864,4 +928,5 @@ class SectionDeliverableCompiler:
             evidence_rows=tuple(evidence_out.values()),
             rejection_rows=tuple(rejections),
             provenance_edges=tuple(provenance_out),
+            inference_nodes=tuple(inference_out),
         )

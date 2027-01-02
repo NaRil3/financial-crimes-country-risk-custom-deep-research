@@ -19,6 +19,9 @@ from fincrime_research.ledger import (
     register_ocindex_inventory_in_store,
     seed_bis_central_bank_snapshot,
     seed_egmont_fiu_snapshot,
+    seed_imf_snapshot,
+    seed_investigative_feeds_snapshot,
+    seed_iosco_securities_snapshot,
     seed_oecd_wgb_snapshot,
     seed_v03_ledger,
 )
@@ -49,13 +52,23 @@ def main() -> None:
 
         egmont_rep = seed_egmont_fiu_snapshot(store, seed_dir / "egmont_fiu_roster.json")
         bis_rep = seed_bis_central_bank_snapshot(store, seed_dir / "bis_central_banks.json")
+        iosco_json = seed_dir / "iosco_securities_regulators.json"
+        iosco_rep = seed_iosco_securities_snapshot(store, iosco_json) if iosco_json.is_file() else None
         oecd_json = seed_dir / "oecd_wgb_evaluations.json"
         oecd_urls = seed_oecd_wgb_snapshot(store, oecd_json) if oecd_json.is_file() else 0
+        imf_json = seed_dir / "imf_country_reports.json"
+        imf_urls = seed_imf_snapshot(store, imf_json) if imf_json.is_file() else 0
+        inv_json = seed_dir / "investigative_feeds_catalog.json"
+        inv_urls = seed_investigative_feeds_snapshot(store, inv_json) if inv_json.is_file() else 0
 
         print(f"Master Ledger sources seeded: {src_count}")
         print(f"GITOC-OCI (ocindex.net) URLs cataloged: {oci_urls} (across {len(oci_payload['countries'])} countries)")
         if oecd_urls:
             print(f"OECD-WGB (Phase 1-4 evaluations) URLs cataloged: {oecd_urls}")
+        if imf_urls:
+            print(f"IMF-A4 / IMF-FSAP-BCP URLs cataloged: {imf_urls}")
+        if inv_urls:
+            print(f"OXPECKERS / GITOC-REP ISO URLs cataloged: {inv_urls}")
         print(
             f"Egmont FIUs: {egmont_rep.seeded_count}/{egmont_rep.total_rows} seeded | "
             f"{egmont_rep.escalated_count} escalated for fatf_rag.db R.29 fallback"
@@ -64,6 +77,11 @@ def main() -> None:
             f"BIS Central Banks: {bis_rep.seeded_count}/{bis_rep.total_rows} seeded | "
             f"{bis_rep.escalated_count} escalated"
         )
+        if iosco_rep is not None:
+            print(
+                f"IOSCO / Securities Regulators: {iosco_rep.seeded_count}/{iosco_rep.total_rows} seeded | "
+                f"{iosco_rep.escalated_count} escalated"
+            )
 
 
 if __name__ == "__main__":

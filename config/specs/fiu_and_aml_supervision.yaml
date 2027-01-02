@@ -8,6 +8,21 @@ purpose: >
   supervisory examination findings without prose synthesis.
 
 must_cover:
+  - id: fatf_monitoring_status
+    description: Current FATF Plenary High-Risk ('Black List' Call for Action) and Jurisdictions under Increased Monitoring ('Grey List') status and exit history
+    slot_class: compliance_rating
+    minimum_tier: T1
+    temporal_mode: STRICT_RECENCY
+    resolution: validated_claim
+    allowed_lenses: [GLOBAL_MULTILATERAL]
+    allowed_source_ids: [FATF-MER-FUR]
+    trigger_patterns:
+      - "Increased Monitoring"
+      - "Call for Action"
+      - "FATF Plenary"
+      - "Grey List"
+      - "Black List"
+
   - id: r29_fiu_tc_rating
     description: Current FATF Technical Compliance rating and trajectory for R.29 (Financial Intelligence Units)
     slot_class: compliance_rating

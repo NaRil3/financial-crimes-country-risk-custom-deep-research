@@ -23,10 +23,14 @@ from fincrime_research.ingestion import LiveEvidenceStore, OnDemandLeadFetcher
 from fincrime_research.ledger import (
     AuthorityLedgerStore,
     bootstrap_authorities_from_fatf_vault,
+    ingest_fatf_monitoring_snapshots,
+    load_fatf_monitoring_snapshot_json,
     register_ocindex_inventory_in_store,
     seed_bis_central_bank_snapshot,
     seed_egmont_fiu_snapshot,
     seed_imf_snapshot,
+    seed_investigative_feeds_snapshot,
+    seed_iosco_securities_snapshot,
     seed_oecd_wgb_snapshot,
     seed_v03_ledger,
 )
@@ -37,7 +41,7 @@ from fincrime_research.specs import (
     load_taxonomy_specs,
     resolve_section_spec_path,
 )
-from fincrime_research.validation import compile_country_dossier
+from fincrime_research.validation import AuditSpineStore, compile_country_dossier
 from fincrime_research.vault import (
     FatfVaultClient,
     IncsrVintageStore,
@@ -171,6 +175,15 @@ def main() -> None:
         action="store_true",
         help="Disable unified Country Risk Dossier rollup + Master Evidence deduplication on multi-section runs",
     )
+    parser.add_argument(
+        "--audit-db",
+        default=(
+            str(settings.audit_spine_db_path)
+            if settings.audit_spine_db_path.is_file()
+            else ""
+        ),
+        help="Optional SQLite Audit Spine path to persist immutable run, claim, rejection & provenance records",
+    )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
     args = parser.parse_args()
     specs_dir = REPO_ROOT / "config" / "specs"
@@ -197,8 +210,11 @@ def main() -> None:
         specs = (load_subject_map_yaml(resolve_section_spec_path(args.report_section, specs_dir)),)
 
     seed_dir = REPO_ROOT / "data" / "seeders"
+    fatf_mon_json = seed_dir / "fatf_monitoring_status.json"
 
-    live_db_target = args.live_db or (":memory:" if args.fetch_live_leads else "")
+    live_db_target = args.live_db or (
+        ":memory:" if (args.fetch_live_leads or fatf_mon_json.is_file()) else ""
+    )
 
     with AuthorityLedgerStore(args.ledger_db) as ledger:
         seed_v03_ledger(ledger)
@@ -206,21 +222,36 @@ def main() -> None:
         register_ocindex_inventory_in_store(ledger, oci_data["countries"])
         seed_egmont_fiu_snapshot(ledger, seed_dir / "egmont_fiu_roster.json")
         seed_bis_central_bank_snapshot(ledger, seed_dir / "bis_central_banks.json")
+        iosco_json = seed_dir / "iosco_securities_regulators.json"
+        if iosco_json.is_file():
+            seed_iosco_securities_snapshot(ledger, iosco_json)
         oecd_json = seed_dir / "oecd_wgb_evaluations.json"
         if oecd_json.is_file():
             seed_oecd_wgb_snapshot(ledger, oecd_json)
         imf_json = seed_dir / "imf_country_reports.json"
         if imf_json.is_file():
             seed_imf_snapshot(ledger, imf_json)
+        inv_json = seed_dir / "investigative_feeds_catalog.json"
+        if inv_json.is_file():
+            seed_investigative_feeds_snapshot(ledger, inv_json)
 
         fatf_vault = FatfVaultClient(args.fatf_db, read_only=True) if args.fatf_db else None
         idx_vault = IndicesVaultStore(args.indices_db, read_only=True) if args.indices_db else None
         live_store = LiveEvidenceStore(live_db_target) if live_db_target else None
         incsr_store = IncsrVintageStore(args.incsr_db, read_only=True) if args.incsr_db else None
+        audit_store = AuditSpineStore(args.audit_db) if args.audit_db else None
 
         try:
             if fatf_vault is not None:
                 bootstrap_authorities_from_fatf_vault(ledger, fatf_vault)
+            if (
+                live_store is not None
+                and fatf_mon_json.is_file()
+                and not live_store.query_slices(slot_hint="fatf_monitoring_status", limit=1)
+            ):
+                ingest_fatf_monitoring_snapshots(
+                    live_store, load_fatf_monitoring_snapshot_json(fatf_mon_json)
+                )
 
             lead_fetcher = (
                 OnDemandLeadFetcher(
@@ -264,8 +295,30 @@ def main() -> None:
                     min_pub_date=args.min_pub_date or None,
                 )
                 md = dossier_deliv.to_markdown()
+                if audit_store is not None:
+                    audit_store.record_dossier_run(
+                        dossier_deliv,
+                        llm_mode=args.llm_mode,
+                        markdown_override=md,
+                    )
             else:
                 md = "\n\n---\n\n".join(d.to_markdown() for d in deliverables)
+                if audit_store is not None:
+                    if len(deliverables) == 1:
+                        audit_store.record_section_run(
+                            deliverables[0],
+                            min_pub_date=args.min_pub_date or None,
+                            llm_mode=args.llm_mode,
+                        )
+                    else:
+                        audit_store.record_dossier_run(
+                            compile_country_dossier(
+                                deliverables,
+                                min_pub_date=args.min_pub_date or None,
+                            ),
+                            llm_mode=args.llm_mode,
+                            markdown_override=md,
+                        )
             if args.out:
                 out_p = Path(args.out)
                 out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -280,6 +333,8 @@ def main() -> None:
                 live_store.close()
             if incsr_store is not None:
                 incsr_store.close()
+            if audit_store is not None:
+                audit_store.close()
 
 
 if __name__ == "__main__":
