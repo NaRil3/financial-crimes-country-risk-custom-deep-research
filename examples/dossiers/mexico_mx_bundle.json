@@ -1,0 +1,1655 @@
+{
+  "schema_version": "fincrime_audit_bundle.v1",
+  "header": {
+    "run_id": "RUN-20270102-8febecfb96-8cc53b",
+    "created_at": "2027-01-02T16:55:25Z",
+    "jurisdiction_label": "Mexico (MX)",
+    "dossier_title": "Unified 10-Section Financial Crimes Country Risk Dossier",
+    "min_pub_date": "2023-01-01",
+    "llm_mode": "offline",
+    "section_count": 10,
+    "active_slot_count": 81,
+    "unique_evidence_count": 40,
+    "deliverable_sha256": "8febecfb9699dfcd97a76e6989c938058058d3df6b6269ec4d7d07cce6d581f3"
+  },
+  "rollup_rows": [
+    {
+      "section_index": 1,
+      "section_id": "fiu_and_aml_supervision",
+      "section_title": "Financial Intelligence Unit & AML/CFT Supervisory Posture",
+      "taxonomy_badge": "Control Baseline",
+      "active_slots": 10,
+      "resolved_count": 7,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 3,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 7
+    },
+    {
+      "section_index": 2,
+      "section_id": "beneficial_ownership_and_transparency",
+      "section_title": "Beneficial Ownership Transparency & Corporate Misuse Risk",
+      "taxonomy_badge": "Control Baseline",
+      "active_slots": 5,
+      "resolved_count": 2,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 3,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 2
+    },
+    {
+      "section_index": 3,
+      "section_id": "fincen_corruption",
+      "section_title": "FinCEN Priority: Corruption, Bribery & Kleptocracy Proceeds",
+      "taxonomy_badge": "FinCEN Priority: Corruption",
+      "active_slots": 11,
+      "resolved_count": 6,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 5,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 6
+    },
+    {
+      "section_index": 4,
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "section_title": "FinCEN Priority: Cybercrime, Ransomware & Virtual Asset (VASP) Risk",
+      "taxonomy_badge": "FinCEN Priority: Cybercrime (including Cybersecurity and Virtual Currency)",
+      "active_slots": 6,
+      "resolved_count": 3,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 3,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 3
+    },
+    {
+      "section_index": 5,
+      "section_id": "fincen_terrorist_financing",
+      "section_title": "FinCEN Priority: Foreign and Domestic Terrorist Financing (CFT)",
+      "taxonomy_badge": "FinCEN Priority: Foreign and Domestic Terrorist Financing",
+      "active_slots": 11,
+      "resolved_count": 7,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 4,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 7
+    },
+    {
+      "section_index": 6,
+      "section_id": "fincen_fraud",
+      "section_title": "FinCEN Priority: Fraud, Scam Syndicates & Economic Crime Proceeds",
+      "taxonomy_badge": "FinCEN Priority: Fraud",
+      "active_slots": 8,
+      "resolved_count": 5,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 3,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 5
+    },
+    {
+      "section_index": 7,
+      "section_id": "fincen_transnational_criminal_organizations",
+      "section_title": "FinCEN Priority: Transnational Criminal Organization (TCO) & Professional ML Networks",
+      "taxonomy_badge": "FinCEN Priority: Transnational Criminal Organization (TCO) Activity",
+      "active_slots": 8,
+      "resolved_count": 3,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 5,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 3
+    },
+    {
+      "section_index": 8,
+      "section_id": "fincen_drug_trafficking_organizations",
+      "section_title": "FinCEN Priority: Drug Trafficking Organizations (DTOs), Synthetic Opioids & Precursors",
+      "taxonomy_badge": "FinCEN Priority: Drug Trafficking Organization (DTO) Activity",
+      "active_slots": 7,
+      "resolved_count": 3,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 4,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 3
+    },
+    {
+      "section_index": 9,
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "section_title": "FinCEN Priority: Human Trafficking, Forced Labor & Migrant Smuggling Proceeds",
+      "taxonomy_badge": "FinCEN Priority: Human Trafficking and Human Smuggling",
+      "active_slots": 7,
+      "resolved_count": 2,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 5,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 2
+    },
+    {
+      "section_index": 10,
+      "section_id": "fincen_proliferation_financing",
+      "section_title": "FinCEN Priority: WMD Proliferation Financing (CPF) & Dual-Use Export Evasion",
+      "taxonomy_badge": "FinCEN Priority: Proliferation Financing",
+      "active_slots": 8,
+      "resolved_count": 3,
+      "proven_absence_count": 0,
+      "contested_count": 0,
+      "unpublished_gap_count": 5,
+      "web_delta_flag_count": 0,
+      "unique_evidence_count": 3
+    }
+  ],
+  "atomic_claims": [
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "slot_id": "domestic_bo_supervision_posture",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Domestic FIU or company-registry beneficial-ownership supervision and penalty posture",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "slot_id": "io5_effectiveness_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.5 (legal persons & arrangements)",
+      "validated_fact_claim": "Rated LE on IO.5 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.5`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.5"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "slot_id": "ocindex_financial_crimes_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Financial Crimes market exposure",
+      "validated_fact_claim": "No GITOC-OCI 'financial_crimes' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "slot_id": "r24_principal_deficiencies",
+      "claim_class": "statutory",
+      "required_subject": "Principal technical deficiencies and beneficial-ownership verification gaps under R.24",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "slot_id": "r24_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.24 (legal persons)",
+      "validated_fact_claim": "Rated PC on R.24 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.24`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.24"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "io8_confiscation_recovery_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.8 (confiscation & recovery of proceeds of corruption/crime)",
+      "validated_fact_claim": "Rated LE on IO.8 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.8`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.8"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "multilateral_allied_anticorruption_sanctions",
+      "claim_class": "sanctions_designation",
+      "required_subject": "Active UN Security Council, European Union, or UK Global Anti-Corruption / Human Rights / misappropriation financial sanctions designations",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "multilateral_pep_and_corruption_ml_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on PEP controls (R.12), foreign/domestic bribery enforcement (OECD WGB / StAR), and corruption ML prosecutions",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "ocindex_gov_transparency_resilience",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for Government Transparency and Accountability",
+      "validated_fact_claim": "No GITOC-OCI 'government_transparency_and_accountability' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "ocindex_state_embedded_actors_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for State-Embedded Criminal Actors",
+      "validated_fact_claim": "No GITOC-OCI 'state_embedded_actors' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "oecd_wgb_foreign_bribery_monitoring_phase",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "OECD Working Group on Bribery (Anti-Bribery Convention) active Phase 1-4 country monitoring cycle, main evaluation DOI, and follow-up status (for Convention Parties)",
+      "validated_fact_claim": "Mexico (MX) is a Party to the OECD Anti-Bribery Convention evaluated by the OECD Working Group on Bribery at Phase 4 (superseding earlier Phase 1, Phase 2, Phase 3 monitoring cycles), anchored by 'Implementing the OECD Anti-Bribery Convention Phase 4 Report: Mexico' (published 2018-10-10, DOI 10.1787/1f003c23-en) with 1 active follow-up/addendum evaluation(s) through 2021-03-24.",
+      "effective_as_of": "2021-03",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-OECD-WGB_adde90e28fa7`",
+      "cited_evidence_ids": [
+        "EV-WEB-OECD-WGB_adde90e28fa7"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "r12_pep_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.12 (Politically Exposed Persons)",
+      "validated_fact_claim": "Rated LC on R.12 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.12`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.12"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "r36_uncac_instruments_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.36 (International instruments including UNCAC)",
+      "validated_fact_claim": "Rated LC on R.36 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.36`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.36"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "ti_cpi_corruption_index",
+      "claim_class": "risk_index",
+      "required_subject": "Transparency International Corruption Perceptions Index (CPI) score, rank, and multi-year trajectory",
+      "validated_fact_claim": "No TI-CPI 'cpi_score' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "us_nexus_corruption_fincen_ofac_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus corruption & kleptocracy exposure (FinCEN Advisories/311, OFAC Global Magnitsky designations, or US State Dept INCSR Vol. II corruption ML assessment)",
+      "validated_fact_claim": "FinCEN is issuing this Alert alongside an Office of Foreign Assets Control sanctions action against two Mexican nationals and nine entities tied to CJNG’s fuel smuggling schemes and in partnership with the South Texas Homeland Security Task Force.",
+      "effective_as_of": "2026-12",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_1047e38ac1aa`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_1047e38ac1aa"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_corruption",
+      "slot_id": "wb_wgi_control_of_corruption",
+      "claim_class": "risk_index",
+      "required_subject": "World Bank Worldwide Governance Indicators (WGI) Control of Corruption estimate (-2.5 to +2.5)",
+      "validated_fact_claim": "Control of Corruption (-2.5 to +2.5) score: -0.94 / 2.5 (2025 vintage, HIGHER_IS_LOWER_RISK); trajectory: -0.86 (2020) -> -0.87 (2021) -> -0.88 (2022) -> -0.92 (2023) -> -0.93 (2024) -> -0.94 (2025).",
+      "effective_as_of": "2025",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-IDX-WB-WGI:MX:2025:control_of_corruption` *(supersedes `EV-IDX-WB-WGI:MX:2024:control_of_corruption`)*",
+      "cited_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2025:control_of_corruption"
+      ],
+      "superseded_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2024:control_of_corruption"
+      ]
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "allied_cyber_sanctions_designations",
+      "claim_class": "sanctions_designation",
+      "required_subject": "Active European Union or UK Cyber Sanctions regime designations targeting ransomware or malicious cyber actors linked to the jurisdiction",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "io3_vasp_and_fi_supervision_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.3 (supervision of FIs, DNFBPs, and VASPs)",
+      "validated_fact_claim": "Rated ME on IO.3 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: ME (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.3`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.3"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "multilateral_vasp_and_travel_rule_posture",
+      "claim_class": "statutory",
+      "required_subject": "Multilateral or domestic primary findings on VASP licensing/registration, Travel Rule enforcement, and cyber-enabled ML risk assessment under R.15",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "ocindex_cyber_dependent_crimes_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Cyber-Dependent Crimes market exposure",
+      "validated_fact_claim": "No GITOC-OCI 'cyber_dependent_crimes' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "r15_new_tech_vasp_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.15 (New technologies, Virtual Assets & VASPs)",
+      "validated_fact_claim": "Rated PC on R.15 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.15`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.15"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "slot_id": "us_nexus_cyber_ransomware_cvc_posture",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus cybercrime, ransomware & convertible virtual currency (CVC) exposure (FinCEN Advisories/311/9714, OFAC Cyber sanctions, or INCSR Vol. II virtual-asset findings)",
+      "validated_fact_claim": "- [Ransomware](/resources/fincen-combats-ransomware)",
+      "effective_as_of": "2026-01",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_7ac60377026b`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_7ac60377026b"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "io1_national_risk_understanding_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.1 (Risk understanding & national AML/CFT coordination)",
+      "validated_fact_claim": "Rated ME on IO.1 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: ME (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.1`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.1"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "multilateral_dto_risk_and_ml_enforcement",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on narcotrafficking predicate risk assessment, precursor diversion, and parallel financial investigations (IO.1 / UNODC / domestic NRA)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "ocindex_cocaine_trade_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Cocaine Trade exposure",
+      "validated_fact_claim": "No GITOC-OCI 'cocaine_trade' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "ocindex_heroin_trade_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Heroin Trade exposure",
+      "validated_fact_claim": "No GITOC-OCI 'heroin_trade' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "ocindex_synthetic_drug_trade_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Synthetic Drug Trade exposure",
+      "validated_fact_claim": "No GITOC-OCI 'synthetic_drug_trade' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "r1_risk_assessment_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.1 (Assessing risks & applying a risk-based approach)",
+      "validated_fact_claim": "Rated PC on R.1 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.1`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.1"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "slot_id": "us_nexus_dto_fentanyl_kingpin_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus DTO, fentanyl/precursor & narcotrafficking ML exposure (FinCEN Fentanyl Advisories / 2313a orders, OFAC Kingpin / EO 14059 designations, or INCSR Vol. I & II findings)",
+      "validated_fact_claim": "FinCEN is issuing: (1) an [**Advisory**](/system/files/2025-08/FinCEN-Advisory-CMLN-508.pdf) to urge financial institutions to be vigilant in detecting the use of CMLNs by Mexico-based drug cartels, including several designated as Foreign Terrorist Organizations; and (2) a [**Financial Trend Analysis**](/system/files/2025-08/4000-10-INV-144549-S3F6L-FTA-CMLN-508.pdf) **(FTA)** highlighting the scope and breadth of CMLN activity in the United States.",
+      "effective_as_of": "2026-01",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_a88455c81c38`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_a88455c81c38"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "io7_ml_prosecution_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.7 (Money laundering investigation and prosecution across major predicates)",
+      "validated_fact_claim": "Rated LE on IO.7 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.7`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.7"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "multilateral_fraud_predicate_ml_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on fraud/tax predicate ML investigations, typology prevalence, and conviction alignment under IO.7 / R.3",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "ocindex_counterfeit_goods_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Trade in Counterfeit Goods",
+      "validated_fact_claim": "No GITOC-OCI 'trade_in_counterfeit_goods' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "ocindex_financial_crimes_market_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Financial Crimes (fraud, embezzlement, tax evasion & scam schemes)",
+      "validated_fact_claim": "No GITOC-OCI 'financial_crimes' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "r10_cdd_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.10 (Customer due diligence)",
+      "validated_fact_claim": "Rated LC on R.10 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.10`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.10"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "r3_ml_offense_predicates_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.3 (Money laundering offense & predicate crime coverage)",
+      "validated_fact_claim": "Rated C on R.3 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: C (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.3`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.3"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "us_nexus_fraud_fincen_ofac_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus fraud & scam exposure (FinCEN BEC, Check, Identity, Elder, or Pig-Butchering Fraud Advisories, OFAC scam-compound sanctions, or INCSR Vol. II fraud findings)",
+      "validated_fact_claim": "| [FIN-2026-Alert003](/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf) | 06/30/2026 | FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels |",
+      "effective_as_of": "2025-11",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_00420dd307ac`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_00420dd307ac"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_fraud",
+      "slot_id": "wb_wgi_rule_of_law",
+      "claim_class": "risk_index",
+      "required_subject": "World Bank Worldwide Governance Indicators (WGI) Rule of Law estimate (-2.5 to +2.5)",
+      "validated_fact_claim": "Rule of Law (-2.5 to +2.5) score: -1.17 / 2.5 (2025 vintage, HIGHER_IS_LOWER_RISK); trajectory: -0.95 (2020) -> -0.99 (2021) -> -1.06 (2022) -> -1.07 (2023) -> -1.11 (2024) -> -1.17 (2025).",
+      "effective_as_of": "2025",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-IDX-WB-WGI:MX:2025:rule_of_law` *(supersedes `EV-IDX-WB-WGI:MX:2024:rule_of_law`)*",
+      "cited_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2025:rule_of_law"
+      ],
+      "superseded_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2024:rule_of_law"
+      ]
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "io4_preventive_measures_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.4 (Preventive measures & STR reporting across FIs, MSBs, and DNFBPs)",
+      "validated_fact_claim": "Rated LE on IO.4 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.4`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.4"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "multilateral_trafficking_msb_and_str_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on FI/MSB preventive controls, remittance-corridor STR reporting, and human trafficking/smuggling financial investigations (IO.4 / R.20)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "ocindex_human_smuggling_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Human Smuggling market exposure",
+      "validated_fact_claim": "No GITOC-OCI 'human_smuggling' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "ocindex_human_trafficking_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Human Trafficking market exposure",
+      "validated_fact_claim": "No GITOC-OCI 'human_trafficking' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "ocindex_victim_witness_support_resilience",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for Victim and Witness Support",
+      "validated_fact_claim": "No GITOC-OCI 'victim_and_witness_support' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "r20_str_reporting_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.20 (Reporting of suspicious transactions)",
+      "validated_fact_claim": "Rated PC on R.20 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.20`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.20"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "slot_id": "us_nexus_human_trafficking_smuggling_fincen_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus human trafficking, forced labor & migrant smuggling financial advisories (FinCEN Human Trafficking/Smuggling Advisories, OFAC designations, or INCSR Vol. II findings)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "io11_pf_effectiveness_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.11 (Preventing WMD proliferation financing & UNSCR implementation without delay)",
+      "validated_fact_claim": "Rated ME on IO.11 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: ME (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.11`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.11"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "multilateral_allied_pf_sanctions_designations",
+      "claim_class": "sanctions_designation",
+      "required_subject": "Active UN Security Council (1718/2231), European Union, or UK Sanctions List proliferation & country restrictive-measures designations",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "multilateral_cpf_unscr_and_export_control_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on UNSCR PF asset freezing without delay, dual-use/maritime evasion oversight, and FI/DNFBP CPF awareness (R.7 / IO.11 / UN-SANCTIONS)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "ocindex_economic_regulatory_capacity_resilience",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for Economic Regulatory Capacity",
+      "validated_fact_claim": "No GITOC-OCI 'economic_regulatory_capacity' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "ocindex_intl_cooperation_resilience",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for International Cooperation",
+      "validated_fact_claim": "No GITOC-OCI 'international_cooperation' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "r2_national_cpf_coordination_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.2 (National AML/CFT/CPF cooperation and coordination)",
+      "validated_fact_claim": "Rated PC on R.2 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.2`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.2"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "r7_pf_sanctions_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.7 (Targeted financial sanctions related to proliferation)",
+      "validated_fact_claim": "Rated C on R.7 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: C (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.7`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.7"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "slot_id": "us_nexus_pf_fincen_ofac_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus WMD proliferation & export-evasion exposure (FinCEN Dual-Use/Maritime/DPRK Advisories, OFAC NPWMD/DPRK/Iran sanctions, or INCSR Vol. II PF commentary)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "io10_tf_prevention_npo_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.10 (TF preventive measures, TFS asset freezing & NPO protection)",
+      "validated_fact_claim": "Rated ME on IO.10 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: ME (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.10`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.10"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "io9_tf_investigation_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.9 (Terrorist financing investigation and prosecution)",
+      "validated_fact_claim": "Rated SE on IO.9 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: SE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.9`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.9"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "multilateral_allied_cft_sanctions_designations",
+      "claim_class": "sanctions_designation",
+      "required_subject": "Active UN Security Council (ISIL/Al-Qaida/Taliban/country), European Union, or UK Counter-Terrorism financial sanctions designations",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "multilateral_cft_tfs_and_npo_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Multilateral or domestic primary findings on TF prosecutions (IO.9), implementation without delay of UNSCR 1267/1373 asset freezes (R.6/IO.10), and NPO risk posture",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "ocindex_arms_trafficking_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Arms Trafficking market exposure",
+      "validated_fact_claim": "No GITOC-OCI 'arms_trafficking' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "ocindex_territorial_integrity_resilience",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for Territorial Integrity and border control",
+      "validated_fact_claim": "No GITOC-OCI 'territorial_integrity' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "r5_tf_offense_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.5 (Terrorist financing offense)",
+      "validated_fact_claim": "Rated LC on R.5 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.5`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.5"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "r6_tf_sanctions_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.6 (Targeted financial sanctions related to terrorism & TF)",
+      "validated_fact_claim": "Rated C on R.6 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: C (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.6`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.6"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "r8_npo_abuse_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.8 (Non-profit organizations)",
+      "validated_fact_claim": "Rated PC on R.8 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.8`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.8"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "us_nexus_tf_fincen_ofac_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus terrorist financing & sanctions exposure (FinCEN CFT Advisories/Alerts, OFAC SDGT/FTO designations, or US State Dept INCSR Vol. II CFT commentary)",
+      "validated_fact_claim": "FinCEN is issuing: (1) an [**Advisory**](/system/files/2025-08/FinCEN-Advisory-CMLN-508.pdf) to urge financial institutions to be vigilant in detecting the use of CMLNs by Mexico-based drug cartels, including several designated as Foreign Terrorist Organizations; and (2) a [**Financial Trend Analysis**](/system/files/2025-08/4000-10-INV-144549-S3F6L-FTA-CMLN-508.pdf) **(FTA)** highlighting the scope and breadth of CMLN activity in the United States.",
+      "effective_as_of": "2026-01",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_a88455c81c38`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_a88455c81c38"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "slot_id": "wb_wgi_political_stability",
+      "claim_class": "risk_index",
+      "required_subject": "World Bank Worldwide Governance Indicators (WGI) Political Stability and Absence of Violence/Terrorism estimate (-2.5 to +2.5)",
+      "validated_fact_claim": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5) score: -0.61 / 2.5 (2025 vintage, HIGHER_IS_LOWER_RISK); trajectory: -0.79 (2020) -> -0.76 (2021) -> -0.60 (2022) -> -0.63 (2023) -> -0.58 (2024) -> -0.61 (2025).",
+      "effective_as_of": "2025",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-IDX-WB-WGI:MX:2025:political_stability_no_violence` *(supersedes `EV-IDX-WB-WGI:MX:2024:political_stability_no_violence`)*",
+      "cited_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2025:political_stability_no_violence"
+      ],
+      "superseded_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2024:political_stability_no_violence"
+      ]
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "io2_international_cooperation_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.2 (International cooperation, MLA & extradition against TCOs)",
+      "validated_fact_claim": "Rated SE on IO.2 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: SE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.2`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.2"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "multilateral_tco_tbml_and_cash_smuggling_findings",
+      "claim_class": "typology",
+      "required_subject": "Multilateral, investigative, or domestic primary findings on cross-border bulk cash, TBML, resource/environmental TCO laundering, and MLA cooperation (R.32 / IO.2 / GFI / GI-TOC)",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T3+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "ocindex_criminal_networks_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Criminal Networks",
+      "validated_fact_claim": "No GITOC-OCI 'criminal_networks' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "ocindex_foreign_actors_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Foreign Criminal Actors",
+      "validated_fact_claim": "No GITOC-OCI 'foreign_actors' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "ocindex_mafia_style_groups_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index score for Mafia-Style Groups",
+      "validated_fact_claim": "No GITOC-OCI 'mafia_style_groups' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "ocindex_overall_criminality_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index composite Criminality score",
+      "validated_fact_claim": "No GITOC-OCI 'criminality_avg' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "r32_cash_couriers_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.32 (Cash couriers & cross-border physical currency/BNI)",
+      "validated_fact_claim": "Rated PC on R.32 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: PC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.32`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.32"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "slot_id": "us_nexus_tco_fincen_ofac_incsr",
+      "claim_class": "typology",
+      "required_subject": "U.S.-nexus TCO & professional money-laundering network exposure (FinCEN TCO/CMLN/TBML Advisories, OFAC TCO sanctions, or INCSR Vol. II organized-crime ML assessment)",
+      "validated_fact_claim": "“These networks launder proceeds for Mexico-based drug cartels and are involved in other significant, underground money movement schemes within the United States and around the world.",
+      "effective_as_of": "2026-01",
+      "tier_and_lens": "T1 · US_CENTRIC",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-US-FINCEN-ADV_58aba6673cb2`",
+      "cited_evidence_ids": [
+        "EV-WEB-US-FINCEN-ADV_58aba6673cb2"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "fatf_monitoring_status",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Plenary High-Risk ('Black List' Call for Action) and Jurisdictions under Increased Monitoring ('Grey List') status and exit history",
+      "validated_fact_claim": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary.",
+      "effective_as_of": "2026-10",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-FATF-MER-FUR_f74e88bcbcb0`",
+      "cited_evidence_ids": [
+        "EV-WEB-FATF-MER-FUR_f74e88bcbcb0"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "imf_article_iv_surveillance_posture",
+      "claim_class": "macro_context",
+      "required_subject": "Active IMF Article IV Consultation Staff Report bilateral surveillance cycle and macro-financial consultation record",
+      "validated_fact_claim": "Economic growth has gained some strength, supported by less restrictive domestic policies and surging IT-related exports, although uncertainties on the USMCA review and domestic reforms continue to weigh on activity.",
+      "effective_as_of": "2026-11",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-IMF-A4_ba50260d2bdc`",
+      "cited_evidence_ids": [
+        "EV-WEB-IMF-A4_ba50260d2bdc"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "imf_fsap_bcp_supervisory_posture",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "IMF Financial Sector Assessment Program (FSAP) active FSSA, Basel Core Principles (BCP) DAR/ROSC, and AML/CFT Technical Note evaluation posture",
+      "validated_fact_claim": "This report evaluates the observance of standards and codes on Financial Action Task Force recommendations for anti-money laundering and combating the financing of terrorism (AML/CFT) in Mexico.",
+      "effective_as_of": "2018-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-WEB-IMF-FSAP-BCP_b1b34b97e996`",
+      "cited_evidence_ids": [
+        "EV-WEB-IMF-FSAP-BCP_b1b34b97e996"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "io6_financial_intelligence_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Effectiveness rating and trajectory for IO.6 (use of financial intelligence & STRs)",
+      "validated_fact_claim": "Rated SE on IO.6 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: SE (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-IO.6`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-IO.6"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "io6_str_and_intelligence_findings",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "Key assessor findings on STR reporting quality, operational independence, and FIU dissemination under IO.6",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T1+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "ocindex_aml_resilience_score",
+      "claim_class": "risk_index",
+      "required_subject": "GI-TOC Global Organized Crime Index resilience score for Anti-Money Laundering framework",
+      "validated_fact_claim": "No GITOC-OCI 'anti_money_laundering' score meeting cutoff in Indices Vault.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "r26_supervision_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.26 (regulation and supervision of FIs)",
+      "validated_fact_claim": "Rated LC on R.26 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: LC (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.26`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.26"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "r29_fiu_tc_rating",
+      "claim_class": "compliance_rating",
+      "required_subject": "Current FATF Technical Compliance rating and trajectory for R.29 (Financial Intelligence Units)",
+      "validated_fact_claim": "Rated C on R.29 under 2022 Methodology (FATF, MER 2026-12-01); trajectory: C (MER 2026-12).",
+      "effective_as_of": "2026-12-01",
+      "tier_and_lens": "T1 · GLOBAL",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-FATF-TRUTH-MEX-2022-R.29`",
+      "cited_evidence_ids": [
+        "EV-FATF-TRUTH-MEX-2022-R.29"
+      ],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "wb_fsap_financial_integrity_diagnostics",
+      "claim_class": "supervisory_effectiveness",
+      "required_subject": "World Bank FSAP or Financial Integrity / AML-CFT Technical Note findings on supervisory and reform posture",
+      "validated_fact_claim": "No candidate claim passed all 4 validation gates across vetted leads.",
+      "effective_as_of": "N/A",
+      "tier_and_lens": "T2+ REQUIRED",
+      "verdict": "UNPUBLISHED_GAP",
+      "evidence_ids_display": "—",
+      "cited_evidence_ids": [],
+      "superseded_evidence_ids": []
+    },
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "wb_wgi_regulatory_quality",
+      "claim_class": "risk_index",
+      "required_subject": "World Bank Worldwide Governance Indicators (WGI) Regulatory Quality estimate (-2.5 to +2.5)",
+      "validated_fact_claim": "Regulatory Quality (-2.5 to +2.5) score: -0.23 / 2.5 (2025 vintage, HIGHER_IS_LOWER_RISK); trajectory: -0.03 (2020) -> -0.11 (2021) -> -0.07 (2022) -> -0.15 (2023) -> -0.16 (2024) -> -0.23 (2025).",
+      "effective_as_of": "2025",
+      "tier_and_lens": "T2 · NGO_CIVIL_SOCIETY",
+      "verdict": "RESOLVED",
+      "evidence_ids_display": "`EV-IDX-WB-WGI:MX:2025:regulatory_quality` *(supersedes `EV-IDX-WB-WGI:MX:2024:regulatory_quality`)*",
+      "cited_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2025:regulatory_quality"
+      ],
+      "superseded_evidence_ids": [
+        "EV-IDX-WB-WGI:MX:2024:regulatory_quality"
+      ]
+    }
+  ],
+  "master_evidence_rows": [
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.1",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.1",
+      "verbatim_span": "IO.1: ME (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.10",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.10",
+      "verbatim_span": "IO.10: ME (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.11",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.11",
+      "verbatim_span": "IO.11: ME (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.2",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.2",
+      "verbatim_span": "IO.2: SE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.3",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.3",
+      "verbatim_span": "IO.3: ME (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.4",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.4",
+      "verbatim_span": "IO.4: LE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.5",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.5",
+      "verbatim_span": "IO.5: LE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.6",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.6",
+      "verbatim_span": "IO.6: SE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.7",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.7",
+      "verbatim_span": "IO.7: LE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.8",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.8",
+      "verbatim_span": "IO.8: LE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-IO.9",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX IO.9",
+      "verbatim_span": "IO.9: SE (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.1",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.1",
+      "verbatim_span": "R.1: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.10",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.10",
+      "verbatim_span": "R.10: LC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.12",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.12",
+      "verbatim_span": "R.12: LC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.15",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.15",
+      "verbatim_span": "R.15: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.2",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.2",
+      "verbatim_span": "R.2: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.20",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.20",
+      "verbatim_span": "R.20: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.24",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.24",
+      "verbatim_span": "R.24: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.26",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.26",
+      "verbatim_span": "R.26: LC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.29",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.29",
+      "verbatim_span": "R.29: C (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.3",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.3",
+      "verbatim_span": "R.3: C (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.32",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.32",
+      "verbatim_span": "R.32: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.36",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.36",
+      "verbatim_span": "R.36: LC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.5",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.5",
+      "verbatim_span": "R.5: LC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.6",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.6",
+      "verbatim_span": "R.6: C (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.7",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.7",
+      "verbatim_span": "R.7: C (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-FATF-TRUTH-MEX-2022-R.8",
+      "source_and_tier": "FATF Consolidated Ratings (FATF) · T1",
+      "doc_date": "2026-12-01",
+      "location_anchor": "ratings_truth :: MEX R.8",
+      "verbatim_span": "R.8: PC (MER, 2026-12-01)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-IDX-WB-WGI:MX:2025:control_of_corruption",
+      "source_and_tier": "WB-WGI (`indices_vault.db`) · T2",
+      "doc_date": "2025",
+      "location_anchor": "GOV_WGI_CC.EST[768] (2025)",
+      "verbatim_span": "Mexico | Control of Corruption (-2.5 to +2.5): -0.94",
+      "gate_verdicts": "A:T2 · B:CELL_ANCHOR · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-IDX-WB-WGI:MX:2025:political_stability_no_violence",
+      "source_and_tier": "WB-WGI (`indices_vault.db`) · T2",
+      "doc_date": "2025",
+      "location_anchor": "GOV_WGI_PV.EST[768] (2025)",
+      "verbatim_span": "Mexico | Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5): -0.61",
+      "gate_verdicts": "A:T2 · B:CELL_ANCHOR · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-IDX-WB-WGI:MX:2025:regulatory_quality",
+      "source_and_tier": "WB-WGI (`indices_vault.db`) · T2",
+      "doc_date": "2025",
+      "location_anchor": "GOV_WGI_RQ.EST[768] (2025)",
+      "verbatim_span": "Mexico | Regulatory Quality (-2.5 to +2.5): -0.23",
+      "gate_verdicts": "A:T2 · B:CELL_ANCHOR · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-IDX-WB-WGI:MX:2025:rule_of_law",
+      "source_and_tier": "WB-WGI (`indices_vault.db`) · T2",
+      "doc_date": "2025",
+      "location_anchor": "GOV_WGI_RL.EST[768] (2025)",
+      "verbatim_span": "Mexico | Rule of Law (-2.5 to +2.5): -1.17",
+      "gate_verdicts": "A:T2 · B:CELL_ANCHOR · C:ACTIVE · D:ZERO_LLM_TRUTH"
+    },
+    {
+      "evidence_id": "EV-WEB-FATF-MER-FUR_f74e88bcbcb0",
+      "source_and_tier": "FATF-MER-FUR (`live_evidence.db`) · T1",
+      "doc_date": "2026-10-30",
+      "location_anchor": "[FATF-MER-FUR | FATF Plenary Monitoring Status — Mexico (MX)] (L1–5)",
+      "verbatim_span": "Not listed on FATF High-Risk Jurisdictions ('Black List') or Jurisdictions under Increased Monitoring ('Grey List') as of the 2026-10-30 FATF Plenary.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-IMF-A4_ba50260d2bdc",
+      "source_and_tier": "IMF-A4 (`live_evidence.db`) · T1",
+      "doc_date": "2026-11-01",
+      "location_anchor": "[IMF-A4 | Mexico: 2026 Article IV Consultation, Review Under the Flexible Credit Line Arrangement, and Request for Reduction of Access-Press Release; and Staff Report (IMF Country Report 2026/272)] (L1–5)",
+      "verbatim_span": "Economic growth has gained some strength, supported by less restrictive domestic policies and surging IT-related exports, although uncertainties on the USMCA review and domestic reforms continue to weigh on activity.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-IMF-FSAP-BCP_b1b34b97e996",
+      "source_and_tier": "IMF-FSAP-BCP (`live_evidence.db`) · T1",
+      "doc_date": "2018-01-01",
+      "location_anchor": "[IMF-FSAP-BCP | Mexico: Report on the Observance of Standards and Codes-FATF Recommendations for Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) — FSAP AML/CFT & Financial Integrity Technical Note (IMF Country Report 2017/406)] (L1–5)",
+      "verbatim_span": "This report evaluates the observance of standards and codes on Financial Action Task Force recommendations for anti-money laundering and combating the financing of terrorism (AML/CFT) in Mexico.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-OECD-WGB_adde90e28fa7",
+      "source_and_tier": "OECD-WGB (`live_evidence.db`) · T1",
+      "doc_date": "2021-03-24",
+      "location_anchor": "[OECD-WGB | OECD Working Group on Bribery Country Monitoring Profile — Mexico (MX)] (L1–14)",
+      "verbatim_span": "Mexico (MX) is a Party to the OECD Anti-Bribery Convention evaluated by the OECD Working Group on Bribery at Phase 4 (superseding earlier Phase 1, Phase 2, Phase 3 monitoring cycles), anchored by 'Implementing the OECD Anti-Bribery Convention Phase 4 Report: Mexico' (published 2018-10-10, DOI 10.1787/1f003c23-en) with 1 active follow-up/addendum evaluation(s) through 2021-03-24.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-US-FINCEN-ADV_00420dd307ac",
+      "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
+      "doc_date": "2025-11-03",
+      "location_anchor": "[US-FINCEN-ADV | Alerts/Advisories/Notices/Bulletins/Fact Sheets] (L16–61)",
+      "verbatim_span": "| [FIN-2026-Alert003](/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf) | 06/30/2026 | FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels |",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-US-FINCEN-ADV_1047e38ac1aa",
+      "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
+      "doc_date": "2026-12-11",
+      "location_anchor": "[US-FINCEN-ADV | FinCEN Issues Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels] (L16–27)",
+      "verbatim_span": "FinCEN is issuing this Alert alongside an Office of Foreign Assets Control sanctions action against two Mexican nationals and nine entities tied to CJNG’s fuel smuggling schemes and in partnership with the South Texas Homeland Security Task Force.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-US-FINCEN-ADV_58aba6673cb2",
+      "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
+      "doc_date": "2026-01-13",
+      "location_anchor": "[US-FINCEN-ADV | FinCEN Issues Advisory and Financial Trend Analysis on Chinese Money Laundering Networks] (L26–33)",
+      "verbatim_span": "“These networks launder proceeds for Mexico-based drug cartels and are involved in other significant, underground money movement schemes within the United States and around the world.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-US-FINCEN-ADV_7ac60377026b",
+      "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
+      "doc_date": "2026-01-13",
+      "location_anchor": "[US-FINCEN-ADV | Aviso de FinCEN FIN-2025-A003] (L16–57)",
+      "verbatim_span": "- [Ransomware](/resources/fincen-combats-ransomware)",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    },
+    {
+      "evidence_id": "EV-WEB-US-FINCEN-ADV_a88455c81c38",
+      "source_and_tier": "US-FINCEN-ADV (`live_evidence.db`) · T1",
+      "doc_date": "2026-01-13",
+      "location_anchor": "[US-FINCEN-ADV | FinCEN Issues Advisory and Financial Trend Analysis on Chinese Money Laundering Networks] (L16–25)",
+      "verbatim_span": "FinCEN is issuing: (1) an [**Advisory**](/system/files/2025-08/FinCEN-Advisory-CMLN-508.pdf) to urge financial institutions to be vigilant in detecting the use of CMLNs by Mexico-based drug cartels, including several designated as Foreign Terrorist Organizations; and (2) a [**Financial Trend Analysis**](/system/files/2025-08/4000-10-INV-144549-S3F6L-FTA-CMLN-508.pdf) **(FTA)** highlighting the scope and breadth of CMLN activity in the United States.",
+      "gate_verdicts": "A:T1 · B:VERBATIM · C:ACTIVE · D:ENTAILS"
+    }
+  ],
+  "master_rejection_rows": [],
+  "master_provenance_edges": [
+    {
+      "slot_refs": [
+        "fiu_and_aml_supervision::wb_wgi_regulatory_quality"
+      ],
+      "from_evidence_id": "EV-IDX-WB-WGI:MX:2025:regulatory_quality",
+      "relation": "supersedes",
+      "to_evidence_id": "EV-IDX-WB-WGI:MX:2024:regulatory_quality",
+      "detail": "WB-WGI 2025 vintage supersedes prior vintage score"
+    },
+    {
+      "slot_refs": [
+        "fincen_corruption::wb_wgi_control_of_corruption"
+      ],
+      "from_evidence_id": "EV-IDX-WB-WGI:MX:2025:control_of_corruption",
+      "relation": "supersedes",
+      "to_evidence_id": "EV-IDX-WB-WGI:MX:2024:control_of_corruption",
+      "detail": "WB-WGI 2025 vintage supersedes prior vintage score"
+    },
+    {
+      "slot_refs": [
+        "fincen_terrorist_financing::wb_wgi_political_stability"
+      ],
+      "from_evidence_id": "EV-IDX-WB-WGI:MX:2025:political_stability_no_violence",
+      "relation": "supersedes",
+      "to_evidence_id": "EV-IDX-WB-WGI:MX:2024:political_stability_no_violence",
+      "detail": "WB-WGI 2025 vintage supersedes prior vintage score"
+    },
+    {
+      "slot_refs": [
+        "fincen_fraud::wb_wgi_rule_of_law"
+      ],
+      "from_evidence_id": "EV-IDX-WB-WGI:MX:2025:rule_of_law",
+      "relation": "supersedes",
+      "to_evidence_id": "EV-IDX-WB-WGI:MX:2024:rule_of_law",
+      "detail": "WB-WGI 2025 vintage supersedes prior vintage score"
+    }
+  ],
+  "master_inference_nodes": [],
+  "payload_sha256": "dfb292defa8435cc67b502826b8e060b62bcccba700117890870123f6bc340e7"
+}

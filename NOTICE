@@ -3,3 +3,20 @@ Copyright 2027 NaRil3
 
 This product includes software and architectural specifications developed by
 NaRil3 (https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research).
+
+Third-Party Public-Domain & Open-Data Attributions (`data/seeders/` and `examples/`):
+- U.S. Department of the Treasury (FinCEN Advisories/Alerts/Section 311 & OFAC Sanctions
+  Programs): U.S. Government Public Domain (17 U.S.C. § 105).
+- Crossref Bibliographic Metadata & Abstracts (`DOI 10.5089` IMF Staff Country Reports and
+  `DOI 10.1787` OECD Anti-Bribery Country Evaluations) and Wikidata (`IOSCO` regulator directory):
+  Creative Commons Zero v1.0 Universal (`CC0-1.0` Public Domain Dedication).
+- World Bank Worldwide Governance Indicators (`WB-WGI`) and World Bank Documents & Reports API
+  (`WB-CORE`): Creative Commons Attribution 4.0 International (`CC BY 4.0`, © The World Bank).
+- European Union Sanctions Map (`EU-SANCTIONS`): Creative Commons Attribution 4.0 International
+  (`CC BY 4.0`, © European Union).
+- UK FCDO Single Sanctions List (`UK-OFSI`) and HM Treasury FATF High-Risk Third Countries
+  Advisory Notices: Open Government Licence v3.0 (`OGL-UK-3.0`, Crown Copyright).
+- United Nations Security Council Consolidated Sanctions List (`UN-SANCTIONS`) and factual
+  FATF/FSRB Consolidated Assessment Ratings (`R.1–R.40`, `IO.1–IO.11`): Official public records.
+  Non-commercial third-party datasets (`BASEL-AML` CC BY-NC-ND 4.0, `GITOC-OCI` CC BY-NC-SA 4.0,
+  `TI-CPI` CC BY-ND 4.0, and `TJN-FSI`) are intentionally excluded from repository commits.

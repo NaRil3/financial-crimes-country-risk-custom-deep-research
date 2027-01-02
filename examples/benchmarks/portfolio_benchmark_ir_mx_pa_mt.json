@@ -1,0 +1,743 @@
+{
+  "schema_version": "fincrime_portfolio_benchmark.v1",
+  "benchmark_title": "Cross-Jurisdiction Financial Crimes Risk Benchmark (`IR`, `MX`, `PA`, `MT`)",
+  "generated_at": "2027-01-02T16:55:26Z",
+  "jurisdiction_count": 4,
+  "indicator_catalog": [
+    {
+      "indicator_key": "WB-WGI::Control of Corruption (-2.5 to +2.5)",
+      "index_id": "WB-WGI",
+      "indicator_label": "Control of Corruption (-2.5 to +2.5)"
+    },
+    {
+      "indicator_key": "WB-WGI::Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+      "index_id": "WB-WGI",
+      "indicator_label": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)"
+    },
+    {
+      "indicator_key": "WB-WGI::Regulatory Quality (-2.5 to +2.5)",
+      "index_id": "WB-WGI",
+      "indicator_label": "Regulatory Quality (-2.5 to +2.5)"
+    },
+    {
+      "indicator_key": "WB-WGI::Rule of Law (-2.5 to +2.5)",
+      "index_id": "WB-WGI",
+      "indicator_label": "Rule of Law (-2.5 to +2.5)"
+    }
+  ],
+  "section_catalog": [
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "section_title": "Financial Intelligence Unit & AML/CFT Supervisory Posture"
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "section_title": "Beneficial Ownership Transparency & Corporate Misuse Risk"
+    },
+    {
+      "section_id": "fincen_corruption",
+      "section_title": "FinCEN Priority: Corruption, Bribery & Kleptocracy Proceeds"
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "section_title": "FinCEN Priority: Cybercrime, Ransomware & Virtual Asset (VASP) Risk"
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "section_title": "FinCEN Priority: Foreign and Domestic Terrorist Financing (CFT)"
+    },
+    {
+      "section_id": "fincen_fraud",
+      "section_title": "FinCEN Priority: Fraud, Scam Syndicates & Economic Crime Proceeds"
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "section_title": "FinCEN Priority: Transnational Criminal Organization (TCO) & Professional ML Networks"
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "section_title": "FinCEN Priority: Drug Trafficking Organizations (DTOs), Synthetic Opioids & Precursors"
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "section_title": "FinCEN Priority: Human Trafficking, Forced Labor & Migrant Smuggling Proceeds"
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "section_title": "FinCEN Priority: WMD Proliferation Financing (CPF) & Dual-Use Export Evasion"
+    }
+  ],
+  "profiles": [
+    {
+      "rank": 1,
+      "jurisdiction_iso": "IR",
+      "jurisdiction_label": "Iran (IR)",
+      "run_id": "RUN-20270102-3f4e21c4cb-5b540a",
+      "min_pub_date": "2023-01-01",
+      "deliverable_sha256": "3f4e21c4cbe6032c3a79a43caadd1cac233190806074272a513dc4f245236157",
+      "fatf_monitoring_status": "HIGH_RISK_CALL_FOR_ACTION",
+      "fatf_monitoring_severity": 3,
+      "fatf_monitoring_display": "BLACK_LIST (Countermeasures)",
+      "fatf_monitoring_evidence_id": "EV-WEB-FATF-MER-FUR_d482cbc4baf7",
+      "fatf_technical_total": 0,
+      "fatf_nc_metrics": [],
+      "fatf_pc_metrics": [],
+      "fatf_effectiveness_total": 0,
+      "fatf_le_metrics": [],
+      "fatf_me_metrics": [],
+      "mean_normalized_index_risk": 77.9,
+      "active_sanctions_authority_count": 4,
+      "sanctions_by_authority": {
+        "UN-SANCTIONS": {
+          "status": "ACTIVE",
+          "detail_badge": "ACTIVE",
+          "evidence_id": "EV-WEB-UN-SANCTIONS_19935754e01a"
+        },
+        "US-OFAC": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "US-FINCEN-ADV": {
+          "status": "ACTIVE",
+          "detail_badge": "ADVISORY_CITED",
+          "evidence_id": "EV-WEB-US-FINCEN-ADV_479a0c03de52"
+        },
+        "EU-SANCTIONS": {
+          "status": "ACTIVE",
+          "detail_badge": "ACTIVE",
+          "evidence_id": "EV-WEB-EU-SANCTIONS_faa54ed421da"
+        },
+        "UK-OFSI": {
+          "status": "ACTIVE",
+          "detail_badge": "ACTIVE",
+          "evidence_id": "EV-WEB-UK-OFSI_70c4d66e4ee3"
+        }
+      },
+      "normalized_indices": [
+        {
+          "indicator_key": "WB-WGI::Control of Corruption (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Control of Corruption (-2.5 to +2.5)",
+          "raw_value": -1.14,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 72.8,
+          "evidence_id": "EV-IDX-WB-WGI:IR:2025:control_of_corruption"
+        },
+        {
+          "indicator_key": "WB-WGI::Rule of Law (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Rule of Law (-2.5 to +2.5)",
+          "raw_value": -1.22,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 74.4,
+          "evidence_id": "EV-IDX-WB-WGI:IR:2025:rule_of_law"
+        },
+        {
+          "indicator_key": "WB-WGI::Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "raw_value": -1.69,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 83.8,
+          "evidence_id": "EV-IDX-WB-WGI:IR:2025:political_stability_no_violence"
+        },
+        {
+          "indicator_key": "WB-WGI::Regulatory Quality (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Regulatory Quality (-2.5 to +2.5)",
+          "raw_value": -1.53,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 80.6,
+          "evidence_id": "EV-IDX-WB-WGI:IR:2025:regulatory_quality"
+        }
+      ],
+      "slot_counts": {
+        "active": 80,
+        "resolved": 16,
+        "proven_absence": 0,
+        "contested": 0,
+        "unpublished_gap": 64
+      },
+      "unique_evidence_count": 16,
+      "section_coverage": {
+        "fiu_and_aml_supervision": {
+          "resolved_or_absence": 3,
+          "active_slots": 10,
+          "contested_slots": 0
+        },
+        "beneficial_ownership_and_transparency": {
+          "resolved_or_absence": 0,
+          "active_slots": 5,
+          "contested_slots": 0
+        },
+        "fincen_corruption": {
+          "resolved_or_absence": 3,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_cybercrime_and_virtual_assets": {
+          "resolved_or_absence": 2,
+          "active_slots": 6,
+          "contested_slots": 0
+        },
+        "fincen_terrorist_financing": {
+          "resolved_or_absence": 3,
+          "active_slots": 10,
+          "contested_slots": 0
+        },
+        "fincen_fraud": {
+          "resolved_or_absence": 2,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_transnational_criminal_organizations": {
+          "resolved_or_absence": 0,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_drug_trafficking_organizations": {
+          "resolved_or_absence": 0,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_human_trafficking_and_smuggling": {
+          "resolved_or_absence": 1,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_proliferation_financing": {
+          "resolved_or_absence": 2,
+          "active_slots": 8,
+          "contested_slots": 0
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "jurisdiction_iso": "PA",
+      "jurisdiction_label": "Panama (PA)",
+      "run_id": "RUN-20270102-dcb71439b2-a0cf38",
+      "min_pub_date": "2023-01-01",
+      "deliverable_sha256": "dcb71439b26a291add733c1a02ccd6150b22c30fd7ec454397e17c9c03325e6c",
+      "fatf_monitoring_status": "NOT_LISTED",
+      "fatf_monitoring_severity": 0,
+      "fatf_monitoring_display": "NOT_LISTED (exited 2023-10-27)",
+      "fatf_monitoring_evidence_id": "EV-WEB-FATF-MER-FUR_644df7358894",
+      "fatf_technical_total": 16,
+      "fatf_nc_metrics": [],
+      "fatf_pc_metrics": [
+        "R.24"
+      ],
+      "fatf_effectiveness_total": 11,
+      "fatf_le_metrics": [
+        "IO.1",
+        "IO.5",
+        "IO.6"
+      ],
+      "fatf_me_metrics": [
+        "IO.2",
+        "IO.3",
+        "IO.4",
+        "IO.7",
+        "IO.8",
+        "IO.9"
+      ],
+      "mean_normalized_index_risk": 53.7,
+      "active_sanctions_authority_count": 2,
+      "sanctions_by_authority": {
+        "UN-SANCTIONS": {
+          "status": "ACTIVE",
+          "detail_badge": "ACTIVE",
+          "evidence_id": "EV-WEB-UN-SANCTIONS_5965ffc51367"
+        },
+        "US-OFAC": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "US-FINCEN-ADV": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "EU-SANCTIONS": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "UK-OFSI": {
+          "status": "ACTIVE",
+          "detail_badge": "ACTIVE",
+          "evidence_id": "EV-WEB-UK-OFSI_103b1aa3f621"
+        }
+      },
+      "normalized_indices": [
+        {
+          "indicator_key": "WB-WGI::Control of Corruption (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Control of Corruption (-2.5 to +2.5)",
+          "raw_value": -0.56,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 61.2,
+          "evidence_id": "EV-IDX-WB-WGI:PA:2025:control_of_corruption"
+        },
+        {
+          "indicator_key": "WB-WGI::Rule of Law (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Rule of Law (-2.5 to +2.5)",
+          "raw_value": -0.3,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 56.0,
+          "evidence_id": "EV-IDX-WB-WGI:PA:2025:rule_of_law"
+        },
+        {
+          "indicator_key": "WB-WGI::Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "raw_value": 0.24,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 45.2,
+          "evidence_id": "EV-IDX-WB-WGI:PA:2025:political_stability_no_violence"
+        },
+        {
+          "indicator_key": "WB-WGI::Regulatory Quality (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Regulatory Quality (-2.5 to +2.5)",
+          "raw_value": -0.12,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 52.4,
+          "evidence_id": "EV-IDX-WB-WGI:PA:2025:regulatory_quality"
+        }
+      ],
+      "slot_counts": {
+        "active": 82,
+        "resolved": 39,
+        "proven_absence": 0,
+        "contested": 0,
+        "unpublished_gap": 43
+      },
+      "unique_evidence_count": 37,
+      "section_coverage": {
+        "fiu_and_aml_supervision": {
+          "resolved_or_absence": 8,
+          "active_slots": 10,
+          "contested_slots": 0
+        },
+        "beneficial_ownership_and_transparency": {
+          "resolved_or_absence": 2,
+          "active_slots": 5,
+          "contested_slots": 0
+        },
+        "fincen_corruption": {
+          "resolved_or_absence": 4,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_cybercrime_and_virtual_assets": {
+          "resolved_or_absence": 4,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_terrorist_financing": {
+          "resolved_or_absence": 6,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_fraud": {
+          "resolved_or_absence": 5,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_transnational_criminal_organizations": {
+          "resolved_or_absence": 2,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_drug_trafficking_organizations": {
+          "resolved_or_absence": 2,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_human_trafficking_and_smuggling": {
+          "resolved_or_absence": 2,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_proliferation_financing": {
+          "resolved_or_absence": 4,
+          "active_slots": 8,
+          "contested_slots": 0
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "jurisdiction_iso": "MX",
+      "jurisdiction_label": "Mexico (MX)",
+      "run_id": "RUN-20270102-8febecfb96-8cc53b",
+      "min_pub_date": "2023-01-01",
+      "deliverable_sha256": "8febecfb9699dfcd97a76e6989c938058058d3df6b6269ec4d7d07cce6d581f3",
+      "fatf_monitoring_status": "NOT_LISTED",
+      "fatf_monitoring_severity": 0,
+      "fatf_monitoring_display": "NOT_LISTED",
+      "fatf_monitoring_evidence_id": "EV-WEB-FATF-MER-FUR_f74e88bcbcb0",
+      "fatf_technical_total": 16,
+      "fatf_nc_metrics": [],
+      "fatf_pc_metrics": [
+        "R.1",
+        "R.2",
+        "R.8",
+        "R.15",
+        "R.20",
+        "R.24",
+        "R.32"
+      ],
+      "fatf_effectiveness_total": 11,
+      "fatf_le_metrics": [
+        "IO.4",
+        "IO.5",
+        "IO.7",
+        "IO.8"
+      ],
+      "fatf_me_metrics": [
+        "IO.1",
+        "IO.3",
+        "IO.10",
+        "IO.11"
+      ],
+      "mean_normalized_index_risk": 64.75,
+      "active_sanctions_authority_count": 1,
+      "sanctions_by_authority": {
+        "UN-SANCTIONS": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "US-OFAC": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "US-FINCEN-ADV": {
+          "status": "ACTIVE",
+          "detail_badge": "ADVISORY_CITED",
+          "evidence_id": "EV-WEB-US-FINCEN-ADV_1047e38ac1aa"
+        },
+        "EU-SANCTIONS": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "UK-OFSI": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        }
+      },
+      "normalized_indices": [
+        {
+          "indicator_key": "WB-WGI::Control of Corruption (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Control of Corruption (-2.5 to +2.5)",
+          "raw_value": -0.94,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 68.8,
+          "evidence_id": "EV-IDX-WB-WGI:MX:2025:control_of_corruption"
+        },
+        {
+          "indicator_key": "WB-WGI::Rule of Law (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Rule of Law (-2.5 to +2.5)",
+          "raw_value": -1.17,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 73.4,
+          "evidence_id": "EV-IDX-WB-WGI:MX:2025:rule_of_law"
+        },
+        {
+          "indicator_key": "WB-WGI::Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "raw_value": -0.61,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 62.2,
+          "evidence_id": "EV-IDX-WB-WGI:MX:2025:political_stability_no_violence"
+        },
+        {
+          "indicator_key": "WB-WGI::Regulatory Quality (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Regulatory Quality (-2.5 to +2.5)",
+          "raw_value": -0.23,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 54.6,
+          "evidence_id": "EV-IDX-WB-WGI:MX:2025:regulatory_quality"
+        }
+      ],
+      "slot_counts": {
+        "active": 81,
+        "resolved": 41,
+        "proven_absence": 0,
+        "contested": 0,
+        "unpublished_gap": 40
+      },
+      "unique_evidence_count": 40,
+      "section_coverage": {
+        "fiu_and_aml_supervision": {
+          "resolved_or_absence": 7,
+          "active_slots": 10,
+          "contested_slots": 0
+        },
+        "beneficial_ownership_and_transparency": {
+          "resolved_or_absence": 2,
+          "active_slots": 5,
+          "contested_slots": 0
+        },
+        "fincen_corruption": {
+          "resolved_or_absence": 6,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_cybercrime_and_virtual_assets": {
+          "resolved_or_absence": 3,
+          "active_slots": 6,
+          "contested_slots": 0
+        },
+        "fincen_terrorist_financing": {
+          "resolved_or_absence": 7,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_fraud": {
+          "resolved_or_absence": 5,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_transnational_criminal_organizations": {
+          "resolved_or_absence": 3,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_drug_trafficking_organizations": {
+          "resolved_or_absence": 3,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_human_trafficking_and_smuggling": {
+          "resolved_or_absence": 2,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_proliferation_financing": {
+          "resolved_or_absence": 3,
+          "active_slots": 8,
+          "contested_slots": 0
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "jurisdiction_iso": "MT",
+      "jurisdiction_label": "Malta (MT)",
+      "run_id": "RUN-20270102-e30c8334b3-407a19",
+      "min_pub_date": "2023-01-01",
+      "deliverable_sha256": "e30c8334b3e351ca4e77964aa00c3d5a35eedf45d0c99b804c58d9c40ce1f702",
+      "fatf_monitoring_status": "NOT_LISTED",
+      "fatf_monitoring_severity": 0,
+      "fatf_monitoring_display": "NOT_LISTED (exited 2022-06-17)",
+      "fatf_monitoring_evidence_id": "EV-WEB-FATF-MER-FUR_823818ee55bd",
+      "fatf_technical_total": 16,
+      "fatf_nc_metrics": [],
+      "fatf_pc_metrics": [],
+      "fatf_effectiveness_total": 11,
+      "fatf_le_metrics": [
+        "IO.3",
+        "IO.7",
+        "IO.8"
+      ],
+      "fatf_me_metrics": [
+        "IO.1",
+        "IO.4",
+        "IO.5",
+        "IO.6",
+        "IO.9",
+        "IO.10"
+      ],
+      "mean_normalized_index_risk": 38.5,
+      "active_sanctions_authority_count": 1,
+      "sanctions_by_authority": {
+        "UN-SANCTIONS": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "US-OFAC": {
+          "status": "ACTIVE",
+          "detail_badge": "NEXUS_CITED",
+          "evidence_id": "EV-WEB-US-OFAC_f010e34deac8"
+        },
+        "US-FINCEN-ADV": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "EU-SANCTIONS": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        },
+        "UK-OFSI": {
+          "status": "NONE_RESOLVED",
+          "detail_badge": "NONE_RESOLVED",
+          "evidence_id": null
+        }
+      },
+      "normalized_indices": [
+        {
+          "indicator_key": "WB-WGI::Control of Corruption (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Control of Corruption (-2.5 to +2.5)",
+          "raw_value": 0.18,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 46.4,
+          "evidence_id": "EV-IDX-WB-WGI:MT:2025:control_of_corruption"
+        },
+        {
+          "indicator_key": "WB-WGI::Rule of Law (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Rule of Law (-2.5 to +2.5)",
+          "raw_value": 0.67,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 36.6,
+          "evidence_id": "EV-IDX-WB-WGI:MT:2025:rule_of_law"
+        },
+        {
+          "indicator_key": "WB-WGI::Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+          "raw_value": 1.04,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 29.2,
+          "evidence_id": "EV-IDX-WB-WGI:MT:2025:political_stability_no_violence"
+        },
+        {
+          "indicator_key": "WB-WGI::Regulatory Quality (-2.5 to +2.5)",
+          "index_id": "WB-WGI",
+          "indicator_label": "Regulatory Quality (-2.5 to +2.5)",
+          "raw_value": 0.41,
+          "scale_min": -2.5,
+          "scale_max": 2.5,
+          "vintage_year": 2025,
+          "polarity": "HIGHER_IS_LOWER_RISK",
+          "normalized_risk_0_100": 41.8,
+          "evidence_id": "EV-IDX-WB-WGI:MT:2025:regulatory_quality"
+        }
+      ],
+      "slot_counts": {
+        "active": 81,
+        "resolved": 39,
+        "proven_absence": 0,
+        "contested": 0,
+        "unpublished_gap": 42
+      },
+      "unique_evidence_count": 35,
+      "section_coverage": {
+        "fiu_and_aml_supervision": {
+          "resolved_or_absence": 8,
+          "active_slots": 10,
+          "contested_slots": 0
+        },
+        "beneficial_ownership_and_transparency": {
+          "resolved_or_absence": 2,
+          "active_slots": 5,
+          "contested_slots": 0
+        },
+        "fincen_corruption": {
+          "resolved_or_absence": 5,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_cybercrime_and_virtual_assets": {
+          "resolved_or_absence": 2,
+          "active_slots": 6,
+          "contested_slots": 0
+        },
+        "fincen_terrorist_financing": {
+          "resolved_or_absence": 7,
+          "active_slots": 11,
+          "contested_slots": 0
+        },
+        "fincen_fraud": {
+          "resolved_or_absence": 5,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_transnational_criminal_organizations": {
+          "resolved_or_absence": 2,
+          "active_slots": 8,
+          "contested_slots": 0
+        },
+        "fincen_drug_trafficking_organizations": {
+          "resolved_or_absence": 2,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_human_trafficking_and_smuggling": {
+          "resolved_or_absence": 2,
+          "active_slots": 7,
+          "contested_slots": 0
+        },
+        "fincen_proliferation_financing": {
+          "resolved_or_absence": 4,
+          "active_slots": 8,
+          "contested_slots": 0
+        }
+      }
+    }
+  ],
+  "payload_sha256": "d7caaaf80ea7823fe3dba81f4a4bea44ed4ce65deb0b59b8bc5da937717597d2"
+}

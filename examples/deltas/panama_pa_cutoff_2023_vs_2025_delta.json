@@ -1,0 +1,173 @@
+{
+  "schema_version": "fincrime_dossier_diff.v1",
+  "jurisdiction_label": "Panama (PA)",
+  "identical_deliverable_sha256": false,
+  "total_compared_slots": 82,
+  "changed_slot_count": 1,
+  "unchanged_slot_count": 81,
+  "base_run": {
+    "run_id": "RUN-20270102-dcb71439b2-a0cf38",
+    "created_at": "2027-01-02T16:55:24Z",
+    "min_pub_date": "2023-01-01",
+    "llm_mode": "offline",
+    "deliverable_sha256": "dcb71439b26a291add733c1a02ccd6150b22c30fd7ec454397e17c9c03325e6c"
+  },
+  "target_run": {
+    "run_id": "RUN-20270102-58a567d6c8-a90bc0",
+    "created_at": "2027-01-02T16:55:26Z",
+    "min_pub_date": "2025-01-01",
+    "llm_mode": "offline",
+    "deliverable_sha256": "58a567d6c89ab3f367d247841980ba3046b871522b66bc97d57248bd72a04f2c"
+  },
+  "section_summaries": [
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "section_title": "Financial Intelligence Unit & AML/CFT Supervisory Posture",
+      "compared_slots": 10,
+      "changed_slots": 1,
+      "unchanged_slots": 9,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 1,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "beneficial_ownership_and_transparency",
+      "section_title": "Beneficial Ownership Transparency & Corporate Misuse Risk",
+      "compared_slots": 5,
+      "changed_slots": 0,
+      "unchanged_slots": 5,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_corruption",
+      "section_title": "FinCEN Priority: Corruption, Bribery & Kleptocracy Proceeds",
+      "compared_slots": 11,
+      "changed_slots": 0,
+      "unchanged_slots": 11,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_cybercrime_and_virtual_assets",
+      "section_title": "FinCEN Priority: Cybercrime, Ransomware & Virtual Asset (VASP) Risk",
+      "compared_slots": 7,
+      "changed_slots": 0,
+      "unchanged_slots": 7,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_terrorist_financing",
+      "section_title": "FinCEN Priority: Foreign and Domestic Terrorist Financing (CFT)",
+      "compared_slots": 11,
+      "changed_slots": 0,
+      "unchanged_slots": 11,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_fraud",
+      "section_title": "FinCEN Priority: Fraud, Scam Syndicates & Economic Crime Proceeds",
+      "compared_slots": 8,
+      "changed_slots": 0,
+      "unchanged_slots": 8,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_transnational_criminal_organizations",
+      "section_title": "FinCEN Priority: Transnational Criminal Organization (TCO) & Professional ML Networks",
+      "compared_slots": 8,
+      "changed_slots": 0,
+      "unchanged_slots": 8,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_drug_trafficking_organizations",
+      "section_title": "FinCEN Priority: Drug Trafficking Organizations (DTOs), Synthetic Opioids & Precursors",
+      "compared_slots": 7,
+      "changed_slots": 0,
+      "unchanged_slots": 7,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_human_trafficking_and_smuggling",
+      "section_title": "FinCEN Priority: Human Trafficking, Forced Labor & Migrant Smuggling Proceeds",
+      "compared_slots": 7,
+      "changed_slots": 0,
+      "unchanged_slots": 7,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    },
+    {
+      "section_id": "fincen_proliferation_financing",
+      "section_title": "FinCEN Priority: WMD Proliferation Financing (CPF) & Dual-Use Export Evasion",
+      "compared_slots": 8,
+      "changed_slots": 0,
+      "unchanged_slots": 8,
+      "risk_increased_count": 0,
+      "risk_decreased_count": 0,
+      "coverage_expanded_count": 0,
+      "coverage_regressed_count": 0,
+      "neutral_refresh_count": 0
+    }
+  ],
+  "slot_deltas": [
+    {
+      "section_id": "fiu_and_aml_supervision",
+      "slot_id": "wb_fsap_financial_integrity_diagnostics",
+      "required_subject": "World Bank FSAP or Financial Integrity / AML-CFT Technical Note findings on supervisory and reform posture",
+      "change_kind": "COVERAGE_REGRESSED",
+      "risk_direction": "COVERAGE_REGRESSED",
+      "base_verdict": "RESOLVED",
+      "target_verdict": "UNPUBLISHED_GAP",
+      "metric_or_status_delta": "Coverage regressed (RESOLVED -> UNPUBLISHED_GAP)",
+      "added_evidence_ids": [],
+      "removed_evidence_ids": [
+        "EV-WEB-WB-CORE_fcb532a5d9ac"
+      ],
+      "superseded_evidence_ids": [],
+      "base_claim": "In light of Panama’s exposure to foreign money laundering (ML) risks, its recent inclusion in the Financial Action Task Force (FATF) “grey list”, and reforms adopted by the government, this Technical Note focuses on financial integrity issues.",
+      "target_claim": "No candidate claim passed all 4 validation gates across vetted leads."
+    }
+  ],
+  "evidence_deltas": [
+    {
+      "delta_status": "REMOVED",
+      "evidence_id": "EV-WEB-WB-CORE_fcb532a5d9ac",
+      "replaced_by_evidence_id": null,
+      "source_and_tier": "WB-CORE (`live_evidence.db`) · T2",
+      "doc_date": "2023-11-01",
+      "location_anchor": "[WB-CORE | World Bank Diagnostic Report (34296398): Panama - Financial Sector Assessment Program : Technical Note - Anti-money Laundering and Combating the Financing of Terrorism (AML/CFT)] (L1–5)"
+    }
+  ]
+}

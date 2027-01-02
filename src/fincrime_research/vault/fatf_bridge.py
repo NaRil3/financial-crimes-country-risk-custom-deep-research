@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from fincrime_research.ledger.iso_matcher import resolve_jurisdiction_codes
+from fincrime_research.ledger.iso_matcher import SLUG_TO_ISO, resolve_jurisdiction_codes
 from fincrime_research.ledger.store import AuthorityLedgerStore
 from fincrime_research.models import (
     CatalogUrlEntry,
@@ -31,6 +31,12 @@ from fincrime_research.models import (
     CountryAuthorityRole,
 )
 from fincrime_research.vault.indices_store import IndexObservationRecord, IndicesVaultStore
+
+
+_ISO_FALLBACK_DISPLAY_NAMES: dict[str, str] = {}
+for _slug, _iso in sorted(SLUG_TO_ISO.items(), key=lambda kv: len(kv[0])):
+    if _iso not in _ISO_FALLBACK_DISPLAY_NAMES and len(_slug) >= 4:
+        _ISO_FALLBACK_DISPLAY_NAMES[_iso] = _slug.replace("-", " ").title()
 
 
 def _metric_sort_key(metric_id: str) -> tuple[int, int]:
@@ -584,6 +590,11 @@ class PreflightTruthResolver:
                     parent_iso2,
                     min_year=min_year,
                 )
+            )
+
+        if jur_name is None:
+            jur_name = _ISO_FALLBACK_DISPLAY_NAMES.get(canonical_iso2) or (
+                index_obs[0].country_label_raw if index_obs else None
             )
 
         return CountryPreflightDossier(
