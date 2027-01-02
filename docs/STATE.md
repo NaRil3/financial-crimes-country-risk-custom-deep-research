@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v1.9)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..024` active; `LD-001..017` `RATIFIED`, `LD-018..019` `PROVISIONAL` (`2` items pending user review). |
+| **Governance & Decision Segregation** | `COMPLETE (v2.0)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..025` active; `LD-001..019` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 27+ profiled domains (including `sanctionslist.fcdo.gov.uk` & `oecd-ilibrary.org`). |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **59 portable unit tests passing**, including SSRF/XML/archive guards ([`security.py`](../src/fincrime_research/security.py)), FinCEN 10-section lens isolation, on-demand country lead fetching ([`lead_fetcher.py`](../src/fincrime_research/ingestion/lead_fetcher.py)), local 14B–32B JSON-schema LLM harness, `PROVEN_ABSENCE` / `CONTESTED` / `ProvenanceEdge` graph, and official feed parsers. |
@@ -36,6 +36,6 @@
 
 ## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **Provisional Implementation Defaults Pending User Ratification**: `LD-018` (`OnDemandLeadFetcher` cache-first bounded country lead loop & whole-snapshot FSM reuse) and `LD-019` (3-mode local 14B–32B `--llm-mode` harness & multi-source `supports` vs `CONTESTED` `ProvenanceEdge` graph). `LD-001` through `LD-017` are all `RATIFIED`.
+* **v0.5.0 Provisional Queue Cleared**: `LD-001` through `LD-019` are all `RATIFIED` (`UD-016`, `UD-019`, `UD-021`, `UD-023`, `UD-025`).
 * **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
