@@ -72,6 +72,17 @@ may_cover:
       - "competent authorities"
       - "obliged entities"
 
+  - id: tjn_fsi_secrecy_score
+    depends_on: ocindex_financial_crimes_score
+    activate_on_verdicts: [RESOLVED]
+    description: Tax Justice Network Financial Secrecy Index (FSI) secrecy score when a licensed dataset is loaded
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: TJN-FSI
+    indicator_id: secrecy_score
+
 must_not_cover:
   - id: legal_arrangements_trusts
     belongs_to: beneficial_ownership_legal_arrangements

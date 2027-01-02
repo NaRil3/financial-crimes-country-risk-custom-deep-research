@@ -41,6 +41,15 @@ must_cover:
     index_id: GITOC-OCI
     indicator_id: anti_money_laundering
 
+  - id: wb_wgi_regulatory_quality
+    description: World Bank Worldwide Governance Indicators (WGI) Regulatory Quality estimate (-2.5 to +2.5)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: WB-WGI
+    indicator_id: regulatory_quality
+
   - id: io6_str_and_intelligence_findings
     description: Key assessor findings on STR reporting quality, operational independence, and FIU dissemination under IO.6
     slot_class: supervisory_effectiveness

@@ -463,3 +463,88 @@ def resolve_jurisdiction_codes(code_or_label: str) -> tuple[str, str, str | None
         return resolved, parent_iso2, ISO2_TO_ISO3.get(parent_iso2)
 
     raise ValueError(f"Unrecognized jurisdiction code or label: '{code_or_label}'")
+
+
+# High-precision prose country & FinCrime demonym patterns for multi-country advisories (UD-018 / LD-015).
+# Excludes <=3-char lowercase tokens to prevent English-word false positives; matches uppercase acronyms strictly.
+_TEXT_DEMONYM_TO_ISO: dict[str, str] = {
+    "afghan": "AF",
+    "belarusian": "BY",
+    "burmese": "MM",
+    "chinese": "CN",
+    "colombian": "CO",
+    "cuban": "CU",
+    "cypriot": "CY",
+    "emirati": "AE",
+    "iranian": "IR",
+    "iraqi": "IQ",
+    "lebanese": "LB",
+    "libyan": "LY",
+    "maltese": "MT",
+    "mexican": "MX",
+    "nicaraguan": "NI",
+    "north korean": "KP",
+    "panamanian": "PA",
+    "russian": "RU",
+    "somali": "SO",
+    "sudanese": "SD",
+    "syrian": "SY",
+    "venezuelan": "VE",
+    "yemeni": "YE",
+}
+
+_UPPER_ACRONYM_TO_ISO: dict[str, str] = {
+    "DPRK": "KP",
+    "PRC": "CN",
+    "UAE": "AE",
+    "BVI": "VG",
+    "DRC": "CD",
+}
+
+_PROSE_PHRASE_TO_ISO: dict[str, str] = {
+    **{
+        slug.replace("-", " "): iso
+        for slug, iso in SLUG_TO_ISO.items()
+        if len(slug) >= 4
+    },
+    **_TEXT_DEMONYM_TO_ISO,
+}
+
+_SORTED_PROSE_PHRASES = sorted(_PROSE_PHRASE_TO_ISO.keys(), key=len, reverse=True)
+_PROSE_COUNTRY_RE = re.compile(
+    r"\b(" + "|".join(re.escape(p) for p in _SORTED_PROSE_PHRASES) + r")\b",
+    re.IGNORECASE,
+)
+_UPPER_ACRONYM_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in _UPPER_ACRONYM_TO_ISO) + r")\b"
+)
+
+
+def extract_iso_codes_from_text(text: str) -> tuple[str, ...]:
+    """
+    Deterministically extract ordered unique ISO 3166-1 / 3166-2 codes mentioned in prose
+    or Markdown slices (e.g., thematic FinCEN Advisories and OFAC Sanctions Program pages)
+    without 2/3-letter common-word false positives.
+    """
+    if not text:
+        return ()
+
+    import unicodedata
+
+    decomposed = unicodedata.normalize("NFKD", text)
+    ascii_text = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    ascii_text = re.sub(r"['’`]", "", ascii_text)
+
+    found: list[str] = []
+    for m in _UPPER_ACRONYM_RE.finditer(ascii_text):
+        iso = _UPPER_ACRONYM_TO_ISO[m.group(1)]
+        if iso not in found:
+            found.append(iso)
+
+    normalized_ws = re.sub(r"[-/\s]+", " ", ascii_text)
+    for m in _PROSE_COUNTRY_RE.finditer(normalized_ws):
+        iso = _PROSE_PHRASE_TO_ISO[m.group(1).lower()]
+        if iso not in found:
+            found.append(iso)
+
+    return tuple(found)

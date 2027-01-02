@@ -53,6 +53,24 @@ must_cover:
     index_id: GITOC-OCI
     indicator_id: government_transparency_and_accountability
 
+  - id: ti_cpi_corruption_index
+    description: Transparency International Corruption Perceptions Index (CPI) score, rank, and multi-year trajectory
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: TI-CPI
+    indicator_id: cpi_score
+
+  - id: wb_wgi_control_of_corruption
+    description: World Bank Worldwide Governance Indicators (WGI) Control of Corruption estimate (-2.5 to +2.5)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: WB-WGI
+    indicator_id: control_of_corruption
+
   - id: multilateral_pep_and_corruption_ml_findings
     description: Multilateral or domestic primary findings on PEP controls (R.12), foreign/domestic bribery enforcement (OECD WGB / StAR), and corruption ML prosecutions
     slot_class: supervisory_effectiveness
@@ -82,20 +100,10 @@ must_cover:
       - "kleptocracy"
       - "bribery"
       - "public officials"
-      - "Global Magnitsky"
+      - "Magnitsky"
       - "senior foreign political"
-
-may_cover:
-  - id: ti_cpi_corruption_index
-    depends_on: ocindex_state_embedded_actors_score
-    activate_on_verdicts: [RESOLVED]
-    description: Transparency International Corruption Perceptions Index (CPI) score and rank when ingested into Indices Vault
-    slot_class: risk_index
-    minimum_tier: T2
-    temporal_mode: STRICT_RECENCY
-    resolution: deterministic_index_vault
-    index_id: TI-CPI
-    indicator_id: cpi_score
+      - "human rights"
+      - "sanctions"
 
 must_not_cover:
   - id: proliferation_wmd_sanctions

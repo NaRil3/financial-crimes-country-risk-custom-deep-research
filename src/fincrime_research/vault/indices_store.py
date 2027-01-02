@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 import sqlite3
 import xml.etree.ElementTree as ET
@@ -25,13 +26,53 @@ from enum import Enum
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
-from fincrime_research.ledger.iso_matcher import resolve_jurisdiction_codes
+from fincrime_research.ledger.harvester import SinglePassFetcher, urllib_single_pass_fetch
+from fincrime_research.ledger.iso_matcher import ISO3_TO_ISO2, resolve_jurisdiction_codes
 from fincrime_research.ledger.ocindex import OCINDEX_BULK_XLSX_URL
 from fincrime_research.security import (
     normalize_ooxml_member_path,
     safe_xml_fromstring,
     safe_zip_read,
 )
+
+TI_CPI_DEFAULT_XLSX_URL = "https://images.transparencycdn.org/images/CPI2025_Results.xlsx"
+
+WB_WGI_INDICATORS: dict[str, tuple[str, str, str]] = {
+    "GOV_WGI_CC.EST": (
+        "control_of_corruption",
+        "Control of Corruption (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+    "GOV_WGI_RL.EST": (
+        "rule_of_law",
+        "Rule of Law (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+    "GOV_WGI_RQ.EST": (
+        "regulatory_quality",
+        "Regulatory Quality (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+    "GOV_WGI_GE.EST": (
+        "government_effectiveness",
+        "Government Effectiveness (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+    "GOV_WGI_PV.EST": (
+        "political_stability_no_violence",
+        "Political Stability & Absence of Violence/Terrorism (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+    "GOV_WGI_VA.EST": (
+        "voice_and_accountability",
+        "Voice and Accountability (-2.5 to +2.5)",
+        "GOVERNANCE_ESTIMATE",
+    ),
+}
+
+
+def _xml_local_tag(elem: ET.Element) -> str:
+    return elem.tag.split("}", 1)[-1] if "}" in elem.tag else elem.tag
 
 
 class RiskPolarity(str, Enum):
@@ -525,6 +566,304 @@ class IndicesVaultStore:
                         )
 
         return self.upsert_observations("GITOC-OCI", batch)
+
+    def ingest_ti_cpi_workbook(
+        self,
+        xlsx_path: Path | str,
+        source_url: str = TI_CPI_DEFAULT_XLSX_URL,
+    ) -> int:
+        """
+        Parse Transparency International's official CPI `.xlsx` workbook (e.g. `CPI2025_Results.xlsx`)
+        using namespace-agnostic stdlib XML/ZIP (supporting both Strict `purl.oclc.org` and
+        Transitional `schemas.openxmlformats.org` OOXML namespaces).
+
+        Prefers the multi-vintage `CPI Timeseries*` worksheet (`2012..2025`) when present,
+        falling back to single-vintage `CPI*` worksheets.
+        """
+        path = Path(xlsx_path)
+        raw_bytes = path.read_bytes()
+        sha256 = hashlib.sha256(raw_bytes).hexdigest()
+
+        with zipfile.ZipFile(path, "r") as zf:
+            shared_strings: list[str] = []
+            if "xl/sharedStrings.xml" in zf.namelist():
+                sst_root = safe_xml_fromstring(safe_zip_read(zf, "xl/sharedStrings.xml"))
+                for si in sst_root:
+                    if _xml_local_tag(si) == "si":
+                        shared_strings.append(
+                            "".join(
+                                el.text or "" for el in si.iter() if _xml_local_tag(el) == "t"
+                            )
+                        )
+
+            wb_root = safe_xml_fromstring(safe_zip_read(zf, "xl/workbook.xml"))
+            rels_root = safe_xml_fromstring(safe_zip_read(zf, "xl/_rels/workbook.xml.rels"))
+            rid_to_target = {
+                rel.attrib["Id"]: normalize_ooxml_member_path(rel.attrib["Target"])
+                for rel in rels_root
+                if "Id" in rel.attrib and "Target" in rel.attrib
+            }
+
+            sheets: list[tuple[str, str]] = []
+            for el in wb_root.iter():
+                if _xml_local_tag(el) != "sheet":
+                    continue
+                sh_name = el.attrib.get("name", "")
+                rid = next(
+                    (v for k, v in el.attrib.items() if k.endswith("}id") or k == "id"),
+                    "",
+                )
+                target = rid_to_target.get(rid, "")
+                if sh_name and target and target in zf.namelist():
+                    sheets.append((sh_name, target))
+
+            timeseries_sheets = [s for s in sheets if "timeseries" in s[0].lower()]
+            chosen_sheets = timeseries_sheets[:1] if timeseries_sheets else sheets[:1]
+            if not chosen_sheets:
+                raise ValueError(f"No readable CPI worksheets found in {path}")
+
+            raw_records: list[tuple[str, str, str | None, str, int, float, int | None, str]] = []
+
+            for sheet_name, sheet_xml_path in chosen_sheets:
+                sheet_root = safe_xml_fromstring(safe_zip_read(zf, sheet_xml_path))
+                all_rows = [el for el in sheet_root.iter() if _xml_local_tag(el) == "row"]
+
+                header_col_country: int | None = None
+                header_col_iso3: int | None = None
+                score_cols_by_year: dict[int, int] = {}
+                rank_cols_by_year: dict[int, int] = {}
+
+                for row_el in all_rows:
+                    row_cells: dict[int, tuple[str, str]] = {}
+                    for cell in row_el:
+                        if _xml_local_tag(cell) != "c":
+                            continue
+                        ref = cell.attrib.get("r", "")
+                        col_letters = "".join(ch for ch in ref if ch.isalpha())
+                        if not col_letters:
+                            continue
+                        col_idx = _col_letters_to_index(col_letters)
+                        c_type = cell.attrib.get("t", "")
+                        v_el = next((x for x in cell if _xml_local_tag(x) == "v"), None)
+                        if c_type == "s" and v_el is not None and v_el.text is not None:
+                            val = shared_strings[int(v_el.text)].strip()
+                        elif c_type == "inlineStr":
+                            val = "".join(
+                                x.text or "" for x in cell.iter() if _xml_local_tag(x) == "t"
+                            ).strip()
+                        elif v_el is not None and v_el.text is not None:
+                            val = v_el.text.strip()
+                        else:
+                            val = ""
+                        row_cells[col_idx] = (ref, val)
+
+                    if header_col_country is None:
+                        vals_low = {idx: v.lower() for idx, (_, v) in row_cells.items() if v}
+                        if any("country" in v for v in vals_low.values()) and any(
+                            "cpi" in v and "score" in v for v in vals_low.values()
+                        ):
+                            for idx, raw_hdr in ((i, row_cells[i][1]) for i in row_cells):
+                                hl = raw_hdr.lower().strip()
+                                if "country" in hl:
+                                    header_col_country = idx
+                                elif hl == "iso3":
+                                    header_col_iso3 = idx
+                                else:
+                                    m_sc = re.search(
+                                        r"cpi\s*(?:(\d{4})\s*score|score\s*(\d{4}))", hl
+                                    )
+                                    if m_sc:
+                                        yr = int(m_sc.group(1) or m_sc.group(2))
+                                        score_cols_by_year[yr] = idx
+                                        continue
+                                    m_rk = re.fullmatch(r"rank(?:\s*(\d{4}))?", hl)
+                                    if m_rk:
+                                        if m_rk.group(1):
+                                            rank_cols_by_year[int(m_rk.group(1))] = idx
+                                        elif len(score_cols_by_year) == 1:
+                                            only_yr = next(iter(score_cols_by_year))
+                                            rank_cols_by_year[only_yr] = idx
+                        continue
+
+                    raw_country = row_cells.get(header_col_country, ("", ""))[1]
+                    raw_iso3 = (
+                        row_cells.get(header_col_iso3, ("", ""))[1].upper()
+                        if header_col_iso3 is not None
+                        else ""
+                    )
+                    if not raw_country and not raw_iso3:
+                        continue
+
+                    resolved: tuple[str, str, str | None] | None = None
+                    for token in (raw_iso3, raw_country):
+                        if not token:
+                            continue
+                        try:
+                            resolved = resolve_jurisdiction_codes(token)
+                            break
+                        except ValueError:
+                            continue
+                    if resolved is None:
+                        continue
+                    _, iso2, iso3 = resolved
+
+                    for yr, sc_col in sorted(score_cols_by_year.items()):
+                        cell_ref, raw_sc = row_cells.get(sc_col, ("", ""))
+                        if not raw_sc:
+                            continue
+                        try:
+                            num_val = round(float(raw_sc), 4)
+                        except ValueError:
+                            continue
+
+                        rk_val: int | None = None
+                        rk_col = rank_cols_by_year.get(yr)
+                        if rk_col is not None:
+                            raw_rk = row_cells.get(rk_col, ("", ""))[1]
+                            try:
+                                rk_val = int(float(raw_rk))
+                            except ValueError:
+                                rk_val = None
+
+                        raw_records.append(
+                            (
+                                iso2,
+                                iso3,
+                                raw_country or iso2,
+                                yr,
+                                num_val,
+                                rk_val,
+                                f"{sheet_name}!{cell_ref}",
+                            )
+                        )
+
+        totals_by_year: dict[int, int] = {}
+        for _, _, _, yr, _, _, _ in raw_records:
+            totals_by_year[yr] = totals_by_year.get(yr, 0) + 1
+
+        batch: list[tuple] = []
+        for iso2, iso3, label, yr, num_val, rk_val, anchor in raw_records:
+            obs_id = f"TI-CPI:{iso2}:{yr}:cpi_score"
+            batch.append(
+                (
+                    obs_id,
+                    "TI-CPI",
+                    iso2,
+                    iso3,
+                    label,
+                    yr,
+                    "cpi_score",
+                    "Corruption Perceptions Index Score (0-100)",
+                    "COMPOSITE_CORRUPTION",
+                    RiskPolarity.HIGHER_IS_LOWER_RISK.value,
+                    num_val,
+                    rk_val,
+                    totals_by_year.get(yr),
+                    source_url,
+                    sha256,
+                    anchor,
+                )
+            )
+        return self.upsert_observations("TI-CPI", batch)
+
+    def ingest_worldbank_wgi_json(
+        self,
+        raw_json_bytes: bytes,
+        wb_indicator_code: str,
+        source_url: str,
+    ) -> int:
+        """
+        Parse a single World Bank REST v2 indicator JSON payload (`[metadata, records]`)
+        for Source `3` (*Worldwide Governance Indicators*) into `WB-WGI` observations.
+        """
+        if wb_indicator_code not in WB_WGI_INDICATORS:
+            raise ValueError(f"Unsupported World Bank WGI indicator code: {wb_indicator_code!r}")
+        ind_id, ind_label, ind_cat = WB_WGI_INDICATORS[wb_indicator_code]
+        sha256 = hashlib.sha256(raw_json_bytes).hexdigest()
+
+        parsed = json.loads(raw_json_bytes.decode("utf-8"))
+        if not isinstance(parsed, list) or len(parsed) < 2 or not isinstance(parsed[1], list):
+            raise ValueError("Unexpected World Bank v2 JSON payload structure.")
+
+        per_year_entries: dict[int, list[tuple[str, str, str, float, int]]] = {}
+        for idx, rec in enumerate(parsed[1]):
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            iso3 = str(rec.get("countryiso3code") or "").strip().upper()
+            if iso3 not in ISO3_TO_ISO2:
+                continue  # Skip World Bank regional/income aggregates (WLD, AFE, ECS, etc.)
+            date_str = str(rec.get("date") or "").strip()
+            if not date_str.isdigit():
+                continue
+            yr = int(date_str)
+            val = round(float(rec["value"]), 4)
+            country_name = str((rec.get("country") or {}).get("value") or iso3).strip()
+            iso2 = ISO3_TO_ISO2[iso3]
+            per_year_entries.setdefault(yr, []).append((iso2, iso3, country_name, val, idx))
+
+        batch: list[tuple] = []
+        for yr, items in sorted(per_year_entries.items()):
+            # Higher WGI governance estimate (+2.5) = stronger governance / lower risk (Rank 1)
+            ranked = sorted(items, key=lambda x: (-x[3], x[0]))
+            total_c = len(ranked)
+            for rank_pos, (iso2, iso3, country_name, val, rec_idx) in enumerate(ranked, start=1):
+                obs_id = f"WB-WGI:{iso2}:{yr}:{ind_id}"
+                batch.append(
+                    (
+                        obs_id,
+                        "WB-WGI",
+                        iso2,
+                        iso3,
+                        country_name,
+                        yr,
+                        ind_id,
+                        ind_label,
+                        ind_cat,
+                        RiskPolarity.HIGHER_IS_LOWER_RISK.value,
+                        val,
+                        rank_pos,
+                        total_c,
+                        source_url,
+                        sha256,
+                        f"{wb_indicator_code}[{rec_idx}] ({yr})",
+                    )
+                )
+
+        return self.upsert_observations("WB-WGI", batch)
+
+    def ingest_worldbank_wgi_api(
+        self,
+        *,
+        start_year: int = 2020,
+        end_year: int = 2025,
+        indicator_codes: Sequence[str] | None = None,
+        fetcher: SinglePassFetcher | None = None,
+    ) -> int:
+        """
+        Fetch all 6 Worldwide Governance Indicators (`GOV_WGI_{CC,RL,RQ,GE,PV,VA}.EST`)
+        single-pass from World Bank Open Data REST v2 (`source=3`) and reconcile vintages.
+        """
+        active_fetcher: SinglePassFetcher = fetcher or (
+            lambda u: urllib_single_pass_fetch(u, timeout_sec=40)
+        )
+        codes = tuple(indicator_codes or WB_WGI_INDICATORS.keys())
+        total_upserted = 0
+        for code in codes:
+            url = (
+                f"https://api.worldbank.org/v2/country/all/indicator/{code}"
+                f"?source=3&format=json&per_page=2500&date={start_year}:{end_year}"
+            )
+            res = active_fetcher(url)
+            if res.status != 200 or not res.body:
+                raise RuntimeError(
+                    f"World Bank WGI API fetch failed for {code} ({url}): {res.error or res.status}"
+                )
+            total_upserted += self.ingest_worldbank_wgi_json(
+                res.body,
+                wb_indicator_code=code,
+                source_url=url,
+            )
+        return total_upserted
 
     def ingest_generic_tabular_index_csv(
         self,

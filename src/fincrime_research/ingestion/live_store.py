@@ -16,6 +16,10 @@ from typing import Sequence
 
 from fincrime_research.ingestion.extractor import FrozenMarkdownSnapshot
 from fincrime_research.ingestion.markdown_fsm import MarkdownSliceCandidate
+from fincrime_research.ledger.iso_matcher import (
+    extract_iso_codes_from_text,
+    extract_jurisdictions_from_url,
+)
 from fincrime_research.models import AuthorityTier
 
 LIVE_EVIDENCE_DDL = """
@@ -54,6 +58,15 @@ CREATE TABLE IF NOT EXISTS live_slices (
 
 CREATE INDEX IF NOT EXISTS idx_live_slices_lookup
     ON live_slices (jurisdiction_iso, slot_hint, source_id);
+
+CREATE TABLE IF NOT EXISTS live_slice_jurisdictions (
+    slice_id TEXT NOT NULL REFERENCES live_slices(slice_id) ON DELETE CASCADE,
+    jurisdiction_iso TEXT NOT NULL,
+    PRIMARY KEY (slice_id, jurisdiction_iso)
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_slice_jur_iso
+    ON live_slice_jurisdictions (jurisdiction_iso, slice_id);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS live_slices_fts USING fts5(
     slice_id UNINDEXED,
@@ -124,9 +137,12 @@ class LiveEvidenceStore:
         self,
         snapshot: FrozenMarkdownSnapshot,
         candidates: Sequence[MarkdownSliceCandidate],
+        *,
+        auto_tag_text_jurisdictions: bool = True,
     ) -> list[LiveEvidenceSlice]:
-        """Persist `snapshot` (including `ROBOTS_DISALLOWED` audit logs) and its FSM slices."""
+        """Persist `snapshot`, its FSM slices, and multi-jurisdiction ISO mention tags."""
         persisted: list[LiveEvidenceSlice] = []
+        url_isos = extract_jurisdictions_from_url(snapshot.source_url)
         with self._conn:
             self._conn.execute(
                 """
@@ -162,6 +178,24 @@ class LiveEvidenceStore:
                     )
                 ).hexdigest()[:12]
                 slice_id = f"{snapshot.source_id}_{digest}"
+
+                slice_isos: list[str] = []
+                if snapshot.jurisdiction_iso:
+                    slice_isos.append(snapshot.jurisdiction_iso.upper())
+                for u_iso in url_isos:
+                    if u_iso not in slice_isos:
+                        slice_isos.append(u_iso)
+                if auto_tag_text_jurisdictions:
+                    for t_iso in extract_iso_codes_from_text(
+                        f"{cand.micro_header}\n{cand.raw_body}"
+                    ):
+                        if t_iso not in slice_isos:
+                            slice_isos.append(t_iso)
+
+                primary_slice_iso = snapshot.jurisdiction_iso or (
+                    slice_isos[0] if len(slice_isos) == 1 else None
+                )
+
                 self._conn.execute(
                     """
                     INSERT OR REPLACE INTO live_slices (
@@ -175,7 +209,7 @@ class LiveEvidenceStore:
                         snapshot.snapshot_sha256,
                         snapshot.source_id,
                         snapshot.source_url,
-                        snapshot.jurisdiction_iso,
+                        primary_slice_iso,
                         int(snapshot.authority_tier),
                         snapshot.pub_date,
                         cand.slice_kind,
@@ -186,13 +220,22 @@ class LiveEvidenceStore:
                         cand.raw_body,
                     ),
                 )
+                for iso_code in slice_isos:
+                    self._conn.execute(
+                        """
+                        INSERT OR IGNORE INTO live_slice_jurisdictions (slice_id, jurisdiction_iso)
+                        VALUES (?, ?)
+                        """,
+                        (slice_id, iso_code.upper()),
+                    )
+
                 persisted.append(
                     LiveEvidenceSlice(
                         slice_id=slice_id,
                         snapshot_sha256=snapshot.snapshot_sha256,
                         source_id=snapshot.source_id,
                         source_url=snapshot.source_url,
-                        jurisdiction_iso=snapshot.jurisdiction_iso,
+                        jurisdiction_iso=primary_slice_iso,
                         authority_tier=snapshot.authority_tier,
                         pub_date=snapshot.pub_date,
                         slice_kind=cand.slice_kind,
@@ -209,6 +252,7 @@ class LiveEvidenceStore:
         self,
         jurisdiction_iso: str | None = None,
         slot_hint: str | None = None,
+        source_ids: Sequence[str] | None = None,
         fts_query: str | None = None,
         limit: int = 10,
     ) -> list[LiveEvidenceSlice]:
@@ -217,18 +261,32 @@ class LiveEvidenceStore:
         join_sql = ""
 
         if jurisdiction_iso is not None:
-            clauses.append("s.jurisdiction_iso = ?")
-            params.append(jurisdiction_iso.upper())
+            iso_up = jurisdiction_iso.upper()
+            clauses.append(
+                "(s.jurisdiction_iso = ? OR EXISTS ("
+                "SELECT 1 FROM live_slice_jurisdictions j "
+                "WHERE j.slice_id = s.slice_id AND j.jurisdiction_iso = ?"
+                "))"
+            )
+            params.extend([iso_up, iso_up])
         if slot_hint is not None:
             clauses.append("s.slot_hint = ?")
             params.append(slot_hint)
+        if source_ids:
+            ph = ",".join("?" for _ in source_ids)
+            clauses.append(f"s.source_id IN ({ph})")
+            params.extend(s.upper() for s in source_ids)
         if fts_query:
             join_sql = "JOIN live_slices_fts f ON f.rowid = s.rowid"
             clauses.append("live_slices_fts MATCH ?")
             params.append(fts_query)
 
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-        order_sql = "ORDER BY bm25(live_slices_fts) ASC" if fts_query else "ORDER BY s.md_line_start ASC"
+        order_sql = (
+            "ORDER BY bm25(live_slices_fts) ASC"
+            if fts_query
+            else "ORDER BY s.rowid ASC, s.md_line_start ASC"
+        )
         params.append(limit)
 
         sql = f"""

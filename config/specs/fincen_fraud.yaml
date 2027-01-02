@@ -53,6 +53,15 @@ must_cover:
     index_id: GITOC-OCI
     indicator_id: trade_in_counterfeit_goods
 
+  - id: wb_wgi_rule_of_law
+    description: World Bank Worldwide Governance Indicators (WGI) Rule of Law estimate (-2.5 to +2.5)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: WB-WGI
+    indicator_id: rule_of_law
+
   - id: multilateral_fraud_predicate_ml_findings
     description: Multilateral or domestic primary findings on fraud/tax predicate ML investigations, typology prevalence, and conviction alignment under IO.7 / R.3
     slot_class: supervisory_effectiveness
@@ -80,9 +89,10 @@ must_cover:
       - "fraud"
       - "scam"
       - "business email compromise"
-      - "lottery"
-      - "cyber-enabled financial"
-      - "ponzi"
+      - "tax evasion"
+      - "smuggling"
+      - "cyber-enabled"
+      - "deceptive"
 
 must_not_cover:
   - id: beneficial_ownership_registry_design

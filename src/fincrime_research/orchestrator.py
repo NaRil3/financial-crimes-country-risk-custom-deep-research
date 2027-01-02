@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Protocol, Sequence
 
 from fincrime_research.ingestion.live_store import LiveEvidenceStore
+from fincrime_research.ledger.iso_matcher import extract_iso_codes_from_text
 from fincrime_research.models import AuthorityTier, JurisdictionLens
 from fincrime_research.security import safe_urlopen, validate_http_url
 from fincrime_research.specs.subject_map import (
@@ -64,6 +65,8 @@ class EvidenceWindow:
     pre_verified_lens: JurisdictionLens | None = None
     is_superseded_doc: bool = False
     post_cutoff_verified: bool = False
+    target_jurisdiction_isos: tuple[str, ...] = ()
+    is_multi_jurisdiction_window: bool = False
 
 
 class ClaimExtractor(Protocol):
@@ -109,12 +112,30 @@ class DeterministicVerbatimClaimExtractor:
             segments = [text]
 
         scored: list[tuple[int, int, str]] = []
+        target_isos = set(window.target_jurisdiction_isos)
+        header_isos = (
+            set(extract_iso_codes_from_text(window.location_anchor))
+            if window.is_multi_jurisdiction_window
+            else set()
+        )
+        header_hits = sum(1 for tr in trigger_res if tr.search(window.location_anchor))
+
         for idx, seg in enumerate(segments):
             if seg.startswith("#") or re.fullmatch(r"\|[\s:-]+\|", seg):
                 continue
             if any(fr.search(seg) for fr in forbidden_res):
                 continue
+            if window.is_multi_jurisdiction_window and target_isos:
+                seg_isos = set(extract_iso_codes_from_text(seg))
+                if seg_isos:
+                    if not (seg_isos & target_isos):
+                        continue  # Row/sentence explicitly addresses another country
+                elif not (header_isos & target_isos):
+                    continue  # Neither sentence nor enclosing heading names target jurisdiction
+
             hits = sum(1 for tr in trigger_res if tr.search(seg))
+            if slot.allowed_source_ids and trigger_res and (hits + header_hits) == 0:
+                continue
             scored.append((hits, -idx, seg))
 
         if not scored:
@@ -278,21 +299,47 @@ class SectionResearchOrchestrator:
     ) -> list[EvidenceWindow]:
         windows: list[EvidenceWindow] = []
 
-        # 1. Tier-1 Live Evidence slices (most recent domestic/web captures checked first for STRICT_RECENCY)
+        # 1. Tier-1 Live Evidence slices (most recent domestic/web/US-nexus captures checked first)
         if self.live_store is not None:
+            src_filter = tuple(sorted(slot.allowed_source_ids)) if slot.allowed_source_ids else None
             slices = self.live_store.query_slices(
                 jurisdiction_iso=dossier.canonical_iso2,
                 slot_hint=slot.slot_id,
-                limit=6,
+                source_ids=src_filter,
+                limit=16,
             )
             if not slices:
                 slices = self.live_store.query_slices(
                     jurisdiction_iso=dossier.canonical_iso2,
-                    limit=6,
+                    source_ids=src_filter,
+                    limit=24,
                 )
-            for sl in slices:
-                if slot.allowed_source_ids and sl.source_id.upper() not in slot.allowed_source_ids:
-                    continue
+            if not slices and dossier.parent_iso2 != dossier.canonical_iso2:
+                slices = self.live_store.query_slices(
+                    jurisdiction_iso=dossier.parent_iso2,
+                    source_ids=src_filter,
+                    limit=24,
+                )
+
+            if slot.allowed_source_ids and slot.trigger_patterns and slices:
+                trig_res = [re.compile(re.escape(t), re.IGNORECASE) for t in slot.trigger_patterns]
+
+                def _score_slice(sl_item) -> tuple[int, str]:
+                    hay = f"{sl_item.micro_header}\n{sl_item.raw_body}"
+                    hits = sum(1 for rx in trig_res if rx.search(hay))
+                    return (hits, sl_item.pub_date or "")
+
+                slices = [
+                    s for s in sorted(slices, key=_score_slice, reverse=True) if _score_slice(s)[0] > 0
+                ]
+
+            target_isos_tuple = tuple(
+                dict.fromkeys([dossier.canonical_iso2.upper(), dossier.parent_iso2.upper()])
+            )
+            for sl in slices[:6]:
+                is_multi = sl.jurisdiction_iso is None or (
+                    sl.jurisdiction_iso.upper() not in target_isos_tuple
+                )
                 windows.append(
                     EvidenceWindow(
                         evidence_id=sl.evidence_id,
@@ -303,6 +350,8 @@ class SectionResearchOrchestrator:
                         raw_body=sl.raw_body,
                         source_url=sl.source_url,
                         pre_verified_source_id=sl.source_id,
+                        target_jurisdiction_isos=target_isos_tuple,
+                        is_multi_jurisdiction_window=is_multi,
                     )
                 )
 

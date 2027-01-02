@@ -61,6 +61,15 @@ must_cover:
     index_id: GITOC-OCI
     indicator_id: territorial_integrity
 
+  - id: wb_wgi_political_stability
+    description: World Bank Worldwide Governance Indicators (WGI) Political Stability and Absence of Violence/Terrorism estimate (-2.5 to +2.5)
+    slot_class: risk_index
+    minimum_tier: T2
+    temporal_mode: STRICT_RECENCY
+    resolution: deterministic_index_vault
+    index_id: WB-WGI
+    indicator_id: political_stability_no_violence
+
   - id: multilateral_cft_tfs_and_npo_findings
     description: Multilateral or domestic primary findings on TF prosecutions (IO.9), implementation without delay of UNSCR 1267/1373 asset freezes (R.6/IO.10), and NPO risk posture
     slot_class: supervisory_effectiveness
@@ -85,13 +94,15 @@ must_cover:
     allowed_lenses: [US_CENTRIC]
     allowed_source_ids: [US-FINCEN-ADV, US-OFAC, US-INCSR]
     trigger_patterns:
-      - "terrorist financing"
+      - "terrorist"
       - "terrorism"
       - "SDGT"
-      - "Foreign Terrorist Organization"
+      - "Foreign Terrorist"
+      - "Revolutionary Guard"
+      - "IRGC"
       - "Hamas"
       - "Hizballah"
-      - "ISIS"
+      - "sanctions"
 
 may_cover:
   - id: r8_npo_abuse_tc_rating
