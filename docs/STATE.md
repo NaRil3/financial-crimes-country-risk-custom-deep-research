@@ -1,6 +1,6 @@
 # Project State (`STATE.md`)
 
-* **Last Updated**: `2027-01-01`
+* **Last Updated**: `2027-01-02`
 * **Active Integration Branch**: `develop`
 * **License**: `Apache-2.0` (`LICENSE` + `NOTICE`)
 * **Project Mandate (`UD-009`)**: Public Engineering Portfolio Piece + Clean-Room Enterprise/Workplace-Viable FinCrime Deep Research Platform
@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v2.1)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..026` active; `LD-001..019` `RATIFIED`; `LD-020` & `LD-021` (`M12`–`M13`) `PROVISIONAL` pending user review. |
+| **Governance & Decision Segregation** | `COMPLETE (v2.2)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..027` active; `LD-001..021` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 27+ profiled domains (including `sanctionslist.fcdo.gov.uk` & `oecd-ilibrary.org`). |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **62 portable unit tests passing**, including SSRF/XML/archive guards ([`security.py`](../src/fincrime_research/security.py)), FinCEN 10-section lens isolation, unified multi-section dossier rollup & deduplicated Master Evidence Ledger, Crossref `10.5089` IMF Article IV & FSAP/BCP cataloger, on-demand country lead fetching ([`lead_fetcher.py`](../src/fincrime_research/ingestion/lead_fetcher.py)), local 14B–32B JSON-schema LLM harness, and official feed parsers. |
@@ -36,6 +36,6 @@
 
 ## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **Provisional Review Queue (`M12` & `M13`)**: `LD-020` (Unified Multi-Section Country Dossier Rollup & Deduplicated Master Evidence Ledger) and `LD-021` (Crossref `ISSN 1934-7685` / `DOI 10.5089` `CC0-1.0` IMF Article IV & FSAP/BCP Cataloger) are queued for User review (`LD-001`..`LD-019` all `RATIFIED`).
+* **v0.6.0 Provisional Queue Cleared**: `LD-001` through `LD-021` are all `RATIFIED` (`UD-016`, `UD-019`, `UD-021`, `UD-023`, `UD-025`, `UD-027`).
 * **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
