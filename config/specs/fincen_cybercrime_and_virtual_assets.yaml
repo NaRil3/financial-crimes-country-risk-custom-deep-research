@@ -84,7 +84,7 @@ must_cover:
 may_cover:
   - id: domestic_vasp_enforcement_actions
     depends_on: multilateral_vasp_and_travel_rule_posture
-    activate_on_verdicts: [RESOLVED]
+    activate_on_verdicts: [RESOLVED, CONTESTED]
     description: Domestic securities/VASP supervisor unlicensed crypto-exchange warning lists or supervisory penalties
     slot_class: supervisory_effectiveness
     minimum_tier: T1

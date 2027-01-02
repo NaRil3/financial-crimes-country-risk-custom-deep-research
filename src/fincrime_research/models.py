@@ -66,6 +66,34 @@ class SlotVerdict(str, Enum):
     UNPUBLISHED_GAP = "UNPUBLISHED_GAP"
 
 
+class ProvenanceRelation(str, Enum):
+    """Typed directed edges in the Audit Spine provenance graph (`docs/architecture.md` §2.4)."""
+
+    SUPPORTS = "supports"
+    CONTRADICTS = "contradicts"
+    SUPERSEDES = "supersedes"
+    VOUCHES_AUTHORITY = "vouches_authority"
+
+
+class LlmExecutionMode(str, Enum):
+    """Local small-LLM execution mode (`UD-006`, `UD-024`, Milestone M11)."""
+
+    OFFLINE = "offline"
+    JUDGE_ONLY = "judge-only"
+    EXTRACT_AND_JUDGE = "extract-and-judge"
+
+
+@dataclass(frozen=True)
+class ProvenanceEdge:
+    """Audit Spine directed edge linking corroborating, contradicting, or superseding evidence."""
+
+    slot_id: str
+    from_evidence_id: str
+    relation: ProvenanceRelation
+    to_evidence_id: str
+    detail: str
+
+
 class GateAFailureCode(str, Enum):
     UNRANKED_DOMAIN = "TIER_VIOLATION_UNRANKED_DOMAIN"
     TIER_INSUFFICIENT = "TIER_VIOLATION_INSUFFICIENT_RANK"

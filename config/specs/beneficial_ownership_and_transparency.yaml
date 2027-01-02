@@ -60,7 +60,7 @@ must_cover:
 may_cover:
   - id: bo_public_access_tier
     depends_on: r24_principal_deficiencies
-    activate_on_verdicts: [RESOLVED]
+    activate_on_verdicts: [RESOLVED, CONTESTED, PROVEN_ABSENCE]
     description: Central UBO registry access tier (competent authorities/obliged entities vs. general public)
     slot_class: statutory
     minimum_tier: T1

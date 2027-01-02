@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.request
 from dataclasses import dataclass
 from enum import Enum
@@ -38,10 +39,14 @@ _DRAFT_PROPOSAL_RE = re.compile(
     r"\b(?:draft\s+bill|proposed\s+bill|bill\s+before\s+parliament|consultation\s+paper|exposure\s+draft)\b",
     re.IGNORECASE,
 )
-_EXPLICIT_ABSENCE_RE = re.compile(
-    r"\b(?:no\s+standalone|does\s+not\s+exist|not\s+established|has\s+not\s+enacted|no\s+central|prohibited|lacks\s+any|not\s+publicly\s+accessible|not\s+accessible\s+to\s+the\s+general\s+public)\b",
+EXPLICIT_ABSENCE_RE = re.compile(
+    r"\b(?:no\s+standalone|does\s+not\s+exist|not\s+established|has\s+not\s+been\s+established|"
+    r"has\s+not\s+enacted|no\s+central|prohibited|banned|lacks\s+any|not\s+publicly\s+accessible|"
+    r"not\s+accessible\s+to\s+the\s+general\s+public|no\s+legal\s+framework|not\s+criminali[sz]ed|"
+    r"no\s+clear\s+procedure)\b",
     re.IGNORECASE,
 )
+_EXPLICIT_ABSENCE_RE = EXPLICIT_ABSENCE_RE
 
 
 class ValidationFailureCode(str, Enum):
@@ -165,6 +170,8 @@ class LocalOpenAIGrammarJudge:
         self.model = model
         self.timeout_sec = timeout_sec
         self._pre_guard = RuleBasedEntailmentGuard()
+        self.call_count = 0
+        self.total_latency_ms = 0.0
 
     def evaluate(self, slot: SubjectSlotSpec, candidate: CandidateClaim) -> GateDResult:
         pre = self._pre_guard.evaluate(slot, candidate)
@@ -203,6 +210,8 @@ class LocalOpenAIGrammarJudge:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
+        t0 = time.monotonic()
+        self.call_count += 1
         with safe_urlopen(
             req,
             timeout=self.timeout_sec,
@@ -210,6 +219,7 @@ class LocalOpenAIGrammarJudge:
             resolve_dns=False,
         ) as resp:
             body = json.loads(resp.read().decode("utf-8"))
+        self.total_latency_ms += (time.monotonic() - t0) * 1000.0
 
         verdict = json.loads(body["choices"][0]["message"]["content"])
         if not verdict["enacted_or_disclosed"]:
@@ -256,8 +266,38 @@ class FourGateValidator:
     ) -> None:
         self.ledger_store = ledger_store
         self.gate_d_judge = gate_d_judge or RuleBasedEntailmentGuard()
+        self._validation_cache: dict[tuple[object, ...], FourGateValidationResult] = {}
 
     def validate(
+        self,
+        slot: SubjectSlotSpec,
+        candidate: CandidateClaim,
+        jurisdiction_iso: str,
+        min_pub_date: str | None = None,
+        must_not_cover: Sequence[MustNotCoverFence] = (),
+    ) -> FourGateValidationResult:
+        cache_key = (
+            slot,
+            candidate,
+            jurisdiction_iso.upper(),
+            min_pub_date or "",
+            tuple(must_not_cover),
+        )
+        cached = self._validation_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        result = self._validate_uncached(
+            slot=slot,
+            candidate=candidate,
+            jurisdiction_iso=jurisdiction_iso,
+            min_pub_date=min_pub_date,
+            must_not_cover=must_not_cover,
+        )
+        self._validation_cache[cache_key] = result
+        return result
+
+    def _validate_uncached(
         self,
         slot: SubjectSlotSpec,
         candidate: CandidateClaim,

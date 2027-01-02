@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.request
 from dataclasses import dataclass
 from typing import Protocol, Sequence
@@ -23,7 +24,8 @@ from typing import Protocol, Sequence
 from fincrime_research.ingestion.lead_fetcher import OnDemandLeadFetcher
 from fincrime_research.ingestion.live_store import LiveEvidenceStore
 from fincrime_research.ledger.iso_matcher import extract_iso_codes_from_text
-from fincrime_research.models import AuthorityTier, JurisdictionLens
+from fincrime_research.ledger.store import AuthorityLedgerStore
+from fincrime_research.models import AuthorityTier, JurisdictionLens, LlmExecutionMode
 from fincrime_research.security import safe_urlopen, validate_http_url
 from fincrime_research.specs.subject_map import (
     MustNotCoverFence,
@@ -36,8 +38,11 @@ from fincrime_research.validation.compiler import (
     SectionDeliverableCompiler,
 )
 from fincrime_research.validation.gates import (
+    EXPLICIT_ABSENCE_RE,
     CandidateClaim,
     FourGateValidator,
+    LocalOpenAIGrammarJudge,
+    RuleBasedEntailmentGuard,
 )
 from fincrime_research.vault import (
     CountryPreflightDossier,
@@ -161,7 +166,9 @@ class DeterministicVerbatimClaimExtractor:
             pre_verified_lens=window.pre_verified_lens,
             is_superseded_doc=window.is_superseded_doc,
             post_cutoff_verified=window.post_cutoff_verified,
-            claim_polarity="AFFIRMATIVE",
+            claim_polarity=(
+                "PROVEN_ABSENCE" if EXPLICIT_ABSENCE_RE.search(best_span) else "AFFIRMATIVE"
+            ),
         )
 
 
@@ -195,6 +202,8 @@ class LocalOpenAIGrammarExtractor:
         )
         self.model = model
         self.timeout_sec = timeout_sec
+        self.call_count = 0
+        self.total_latency_ms = 0.0
 
     def extract(
         self,
@@ -236,6 +245,8 @@ class LocalOpenAIGrammarExtractor:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
+        t0 = time.monotonic()
+        self.call_count += 1
         with safe_urlopen(
             req,
             timeout=self.timeout_sec,
@@ -243,6 +254,7 @@ class LocalOpenAIGrammarExtractor:
             resolve_dns=False,
         ) as resp:
             body = json.loads(resp.read().decode("utf-8"))
+        self.total_latency_ms += (time.monotonic() - t0) * 1000.0
         parsed = json.loads(body["choices"][0]["message"]["content"])
         if not parsed.get("has_answer"):
             return None
@@ -281,6 +293,7 @@ class SectionResearchOrchestrator:
         incsr_store: IncsrVintageStore | None = None,
         lead_fetcher: OnDemandLeadFetcher | None = None,
         max_retries_per_slot: int = 3,
+        max_corroborating_sources: int = 2,
     ) -> None:
         self.preflight_resolver = preflight_resolver
         self.validator = validator
@@ -289,6 +302,7 @@ class SectionResearchOrchestrator:
         self.incsr_store = incsr_store
         self.lead_fetcher = lead_fetcher
         self.max_retries_per_slot = max_retries_per_slot
+        self.max_corroborating_sources = max(1, max_corroborating_sources)
         self.compiler = SectionDeliverableCompiler(
             validator=validator,
             fatf_vault=preflight_resolver.fatf_vault,
@@ -501,33 +515,77 @@ class SectionResearchOrchestrator:
 
             windows = self._gather_windows_for_slot(slot, dossier, min_pub_date=min_pub_date)
             attempted_candidates: list[CandidateClaim] = []
+            passing_source_keys: set[str] = set()
+            probed_secondary_sources: set[str] = set()
             feedback: str | None = None
-            attempts = 0
+            failed_attempts = 0
 
             for win in windows:
-                if attempts >= self.max_retries_per_slot:
-                    break
-                attempts += 1
-                cand = self.extractor.extract(
-                    slot=slot,
-                    window=win,
-                    must_not_cover=spec.must_not_cover,
-                    prior_feedback=feedback,
+                src_key = (
+                    win.pre_verified_source_id
+                    or (win.source_url or "").split("/", 3)[:3][-1]
+                    or win.source_label
                 )
-                if cand is None:
+                if src_key in passing_source_keys:
                     continue
 
-                attempted_candidates.append(cand)
-                val_res = self.validator.validate(
-                    slot=slot,
-                    candidate=cand,
-                    jurisdiction_iso=dossier.canonical_iso2,
-                    min_pub_date=min_pub_date,
-                    must_not_cover=spec.must_not_cover,
-                )
-                if val_res.passed:
-                    break  # Resolved cleanly—stop retry loop early
-                feedback = f"{val_res.failure_code.value if val_res.failure_code else 'REJECTED'}: {val_res.failure_detail}"
+                if not passing_source_keys:
+                    if failed_attempts >= self.max_retries_per_slot:
+                        break
+                    cand = self.extractor.extract(
+                        slot=slot,
+                        window=win,
+                        must_not_cover=spec.must_not_cover,
+                        prior_feedback=feedback,
+                    )
+                    if cand is None:
+                        failed_attempts += 1
+                        continue
+
+                    attempted_candidates.append(cand)
+                    val_res = self.validator.validate(
+                        slot=slot,
+                        candidate=cand,
+                        jurisdiction_iso=dossier.canonical_iso2,
+                        min_pub_date=min_pub_date,
+                        must_not_cover=spec.must_not_cover,
+                    )
+                    if val_res.passed:
+                        passing_source_keys.add(src_key)
+                        if len(passing_source_keys) >= self.max_corroborating_sources:
+                            break
+                    else:
+                        failed_attempts += 1
+                        feedback = (
+                            f"{val_res.failure_code.value if val_res.failure_code else 'REJECTED'}: "
+                            f"{val_res.failure_detail}"
+                        )
+                else:
+                    if len(passing_source_keys) >= self.max_corroborating_sources:
+                        break
+                    if src_key in probed_secondary_sources:
+                        continue
+                    probed_secondary_sources.add(src_key)
+                    cand = self.extractor.extract(
+                        slot=slot,
+                        window=win,
+                        must_not_cover=spec.must_not_cover,
+                        prior_feedback=None,
+                    )
+                    if cand is None:
+                        continue
+                    val_res = self.validator.validate(
+                        slot=slot,
+                        candidate=cand,
+                        jurisdiction_iso=dossier.canonical_iso2,
+                        min_pub_date=min_pub_date,
+                        must_not_cover=spec.must_not_cover,
+                    )
+                    if val_res.passed:
+                        attempted_candidates.append(cand)
+                        passing_source_keys.add(src_key)
+                        if len(passing_source_keys) >= self.max_corroborating_sources:
+                            break
 
             candidates_by_slot[slot.slot_id] = attempted_candidates
 
@@ -571,3 +629,48 @@ class SectionResearchOrchestrator:
             self._run_section_with_dossier(dossier, spec, min_pub_date=min_pub_date)
             for spec in specs
         )
+
+
+def build_llm_components(
+    mode: LlmExecutionMode | str,
+    ledger_store: AuthorityLedgerStore,
+    *,
+    base_url: str,
+    model: str,
+    timeout_sec: int = 30,
+) -> tuple[ClaimExtractor, FourGateValidator]:
+    """
+    Construct the `(ClaimExtractor, FourGateValidator)` pair for the chosen local-LLM mode:
+      - `offline`: `DeterministicVerbatimClaimExtractor` + `RuleBasedEntailmentGuard` (0 LLM calls)
+      - `judge-only`: `DeterministicVerbatimClaimExtractor` + `LocalOpenAIGrammarJudge` (Gate D)
+      - `extract-and-judge`: `LocalOpenAIGrammarExtractor` + `LocalOpenAIGrammarJudge` (14B–32B JSON schema)
+    """
+    resolved_mode = mode if isinstance(mode, LlmExecutionMode) else LlmExecutionMode(mode)
+    if resolved_mode == LlmExecutionMode.OFFLINE:
+        return (
+            DeterministicVerbatimClaimExtractor(),
+            FourGateValidator(ledger_store=ledger_store, gate_d_judge=RuleBasedEntailmentGuard()),
+        )
+    if resolved_mode == LlmExecutionMode.JUDGE_ONLY:
+        return (
+            DeterministicVerbatimClaimExtractor(),
+            FourGateValidator(
+                ledger_store=ledger_store,
+                gate_d_judge=LocalOpenAIGrammarJudge(
+                    base_url=base_url,
+                    model=model,
+                    timeout_sec=timeout_sec,
+                ),
+            ),
+        )
+    return (
+        LocalOpenAIGrammarExtractor(base_url=base_url, model=model, timeout_sec=timeout_sec),
+        FourGateValidator(
+            ledger_store=ledger_store,
+            gate_d_judge=LocalOpenAIGrammarJudge(
+                base_url=base_url,
+                model=model,
+                timeout_sec=timeout_sec,
+            ),
+        ),
+    )

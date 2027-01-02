@@ -51,7 +51,7 @@ Instead of spending compute drafting long-form essays that smooth over contradic
 │   ├── specs/                          # Subject Map YAML DAG loader & 10-section FinCEN National Priorities taxonomy
 │   ├── validation/                     # 4-Gate Validator (Gates A–D) & Markdown Evidence Table compiler
 │   └── vault/                          # Read-only fatf_rag.db bridge, IndicesVault (OCIndex/CPI/WGI/Basel/TJN) & INCSR
-├── tests/                              # Deterministic pytest unit & security suite (56 tests)
+├── tests/                              # Deterministic pytest unit & security suite (59 tests)
 ├── scripts/
 │   ├── run_section_research.py         # End-to-end section runner (<country_iso> <section|FINCEN_PRIORITIES|ALL>)
 │   ├── inspect_country_preflight.py    # Zero-LLM Step-0 Country Ground-Truth Markdown Dossier CLI
@@ -77,7 +77,7 @@ This project strictly separates **Human Architect Decisions (`UD-xxx`)** from **
 
 ## Quick Start: Tests & End-to-End Section Research
 
-Run the portable unit and security hardening test suite (`56 tests`):
+Run the portable unit and security hardening test suite (`59 tests`):
 
 ```bash
 python3 -m pytest
@@ -88,8 +88,8 @@ List or run the clean-room **10-Section FinCEN AML/CFT National Priorities** tax
 ```bash
 python3 scripts/run_section_research.py --list-sections
 python3 scripts/run_section_research.py PA fincen_corruption 2023-01-01
-python3 scripts/run_section_research.py PA FINCEN_PRIORITIES 2023-01-01
-python3 scripts/run_section_research.py USA ALL 2024-01-01
+python3 scripts/run_section_research.py MX FINCEN_PRIORITIES 2023-01-01 --fetch-live-leads
+python3 scripts/run_section_research.py MT ALL 2024-01-01 --llm-mode extract-and-judge
 ```
 
 Run the pre-flight reconnaissance tool to verify `robots.txt` compliance, unroll nested `<sitemapindex>` trees, and measure `<lastmod>` coverage across all 24 Universal Authority Ledger v0.3 domains:

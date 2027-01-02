@@ -13,9 +13,16 @@ Executes a `SubjectMapSpec` DAG in topological order:
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Mapping, Sequence
 
-from fincrime_research.models import AuthorityTier, JurisdictionLens, SlotVerdict
+from fincrime_research.models import (
+    AuthorityTier,
+    JurisdictionLens,
+    ProvenanceEdge,
+    ProvenanceRelation,
+    SlotVerdict,
+)
 from fincrime_research.specs.subject_map import (
     ResolutionMechanism,
     SubjectMapSpec,
@@ -31,6 +38,50 @@ from fincrime_research.vault import (
     FatfVaultClient,
     IndicesVaultStore,
 )
+
+
+_AFFIRMATIVE_REGIME_STATUS_RE = re.compile(
+    r"\b(?:publicly\s+accessible|open\s+to\s+the\s+general\s+public|licensed\s+and\s+permitted|"
+    r"fully\s+operational|enacted\s+and\s+in\s+force|freely\s+accessible|mandatory\s+public\s+register)\b",
+    re.IGNORECASE,
+)
+_OPPOSING_RESTRICTION_STATUS_RE = re.compile(
+    r"\b(?:restricted\s+to\s+competent\s+authorities|suspended|repealed|unconstitutional|"
+    r"prohibited|banned|not\s+operational|not\s+publicly\s+accessible|"
+    r"not\s+accessible\s+to\s+the\s+general\s+public|closed\s+to\s+the\s+public)\b",
+    re.IGNORECASE,
+)
+
+
+def are_claims_contradictory(
+    claim_a: CandidateClaim,
+    claim_b: CandidateClaim,
+) -> tuple[bool, str]:
+    """
+    Determine whether two passing authoritative claims on the same slot genuinely contradict
+    each other (`CONTESTED` / `contradicts`) vs. independently corroborate (`supports`).
+    """
+    pol_a = claim_a.claim_polarity.strip().upper()
+    pol_b = claim_b.claim_polarity.strip().upper()
+    if pol_a != pol_b:
+        return (
+            True,
+            f"Polarity conflict ({claim_a.evidence_id}={pol_a} vs {claim_b.evidence_id}={pol_b})",
+        )
+
+    txt_a = f"{claim_a.fact_claim} {claim_a.verbatim_span}"
+    txt_b = f"{claim_b.fact_claim} {claim_b.verbatim_span}"
+    a_aff = bool(_AFFIRMATIVE_REGIME_STATUS_RE.search(txt_a))
+    b_aff = bool(_AFFIRMATIVE_REGIME_STATUS_RE.search(txt_b))
+    a_opp = bool(_OPPOSING_RESTRICTION_STATUS_RE.search(txt_a))
+    b_opp = bool(_OPPOSING_RESTRICTION_STATUS_RE.search(txt_b))
+    if (a_aff and b_opp and not a_opp) or (b_aff and a_opp and not b_opp):
+        return (
+            True,
+            f"Opposing statutory/operational status markers between {claim_a.evidence_id} and {claim_b.evidence_id}",
+        )
+
+    return (False, "Independent authoritative corroboration")
 
 
 @dataclass(frozen=True)
@@ -69,6 +120,7 @@ class ResolvedSectionDeliverable:
     matrix_rows: tuple[SectionMatrixRow, ...]
     evidence_rows: tuple[EvidenceLedgerRow, ...]
     rejection_rows: tuple[RejectionAuditRow, ...]
+    provenance_edges: tuple[ProvenanceEdge, ...] = ()
 
     def to_markdown(self) -> str:
         """Render interlocked prose-free Markdown tables (`UD-002`)."""
@@ -119,6 +171,22 @@ class ResolvedSectionDeliverable:
                     f"| `{rej.slot_id}` | `{rej.evidence_id}` | `{rej.failure_code.value}` | {det_esc} |"
                 )
 
+        if self.provenance_edges:
+            lines.extend(
+                [
+                    "",
+                    "## Table D: Provenance & Contradiction Graph",
+                    "| Slot ID | From Evidence ID | Relation | To Evidence ID | Audit Detail |",
+                    "| :--- | :--- | :--- | :--- | :--- |",
+                ]
+            )
+            for edge in self.provenance_edges:
+                ed_esc = edge.detail.replace("|", "\\|")
+                lines.append(
+                    f"| `{edge.slot_id}` | `{edge.from_evidence_id}` | `{edge.relation.value}` | "
+                    f"`{edge.to_evidence_id}` | {ed_esc} |"
+                )
+
         return "\n".join(lines) + "\n"
 
 
@@ -146,6 +214,7 @@ class SectionDeliverableCompiler:
         slot: SubjectSlotSpec,
         dossier: CountryPreflightDossier,
         evidence_out: dict[str, EvidenceLedgerRow],
+        provenance_out: list[ProvenanceEdge],
     ) -> SectionMatrixRow:
         if slot.fatf_metric is None:
             raise ValueError(f"Slot {slot.slot_id!r} missing required fatf_metric.")
@@ -178,10 +247,16 @@ class SectionDeliverableCompiler:
         traj_str = " -> ".join(
             f"{s.rating} ({s.report_type} {s.report_date[:7]})" for s in pkt.trajectory
         )
+        delta_note = (
+            f" [WEB_DELTA_REQUIRED: sync_status={t.sync_status} post-{t.last_updated_date}]"
+            if (slot.fatf_metric in dossier.metrics_requiring_web_delta or t.sync_status != "IN_SYNC")
+            else ""
+        )
         claim = (
             f"Rated {t.current_rating} on {t.metric_id} under {t.methodology_year} Methodology "
             f"({t.assessing_body}, {t.last_updated_report_type} {t.last_updated_date})"
             + (f"; trajectory: {traj_str}." if traj_str else ".")
+            + delta_note
         )
 
         # Prefer conclusion chunk as primary citation anchor if available
@@ -193,6 +268,16 @@ class SectionDeliverableCompiler:
             if ch.superseded_lineage_ids:
                 sup = ", ".join(f"`EV-FATF-{s}`" for s in ch.superseded_lineage_ids[:2])
                 ev_displays.append(f"`{ch.evidence_id}` *(supersedes {sup})*")
+                for sup_raw in ch.superseded_lineage_ids[:2]:
+                    provenance_out.append(
+                        ProvenanceEdge(
+                            slot_id=slot.slot_id,
+                            from_evidence_id=ch.evidence_id,
+                            relation=ProvenanceRelation.SUPERSEDES,
+                            to_evidence_id=f"EV-FATF-{sup_raw}",
+                            detail=f"{ch.report_type} ({ch.publication_date}) supersedes prior evaluation chunk",
+                        )
+                    )
             else:
                 ev_displays.append(f"`{ch.evidence_id}`")
 
@@ -233,6 +318,7 @@ class SectionDeliverableCompiler:
         dossier: CountryPreflightDossier,
         min_pub_date: str | None,
         evidence_out: dict[str, EvidenceLedgerRow],
+        provenance_out: list[ProvenanceEdge],
     ) -> SectionMatrixRow:
         if slot.index_id is None or slot.indicator_id is None:
             raise ValueError(f"Slot {slot.slot_id!r} missing required index_id/indicator_id.")
@@ -281,11 +367,19 @@ class SectionDeliverableCompiler:
             f"{obs.indicator_label} score: {obs.numeric_value:.2f} / {obs.scale_max:g} "
             f"({obs.vintage_year} vintage, {obs.polarity.value}){traj_str}."
         )
-        ev_disp = (
-            f"`{obs.evidence_id}` *(supersedes `EV-IDX-{obs.supersedes_observation_id}`)*"
-            if obs.supersedes_observation_id
-            else f"`{obs.evidence_id}`"
-        )
+        if obs.supersedes_observation_id:
+            ev_disp = f"`{obs.evidence_id}` *(supersedes `EV-IDX-{obs.supersedes_observation_id}`)*"
+            provenance_out.append(
+                ProvenanceEdge(
+                    slot_id=slot.slot_id,
+                    from_evidence_id=obs.evidence_id,
+                    relation=ProvenanceRelation.SUPERSEDES,
+                    to_evidence_id=f"EV-IDX-{obs.supersedes_observation_id}",
+                    detail=f"{obs.index_id} {obs.vintage_year} vintage supersedes prior vintage score",
+                )
+            )
+        else:
+            ev_disp = f"`{obs.evidence_id}`"
         evidence_out[obs.evidence_id] = EvidenceLedgerRow(
             evidence_id=obs.evidence_id,
             source_and_tier=f"{obs.index_id} (`indices_vault.db`) · T2",
@@ -316,6 +410,7 @@ class SectionDeliverableCompiler:
         matrix_rows: list[SectionMatrixRow] = []
         evidence_out: dict[str, EvidenceLedgerRow] = {}
         rejections: list[RejectionAuditRow] = []
+        provenance_out: list[ProvenanceEdge] = []
         verdict_by_slot: dict[str, SlotVerdict] = {}
 
         for slot in spec.topological_slots():
@@ -325,13 +420,15 @@ class SectionDeliverableCompiler:
                     continue  # Conditional child branch inactive
 
             if slot.resolution == ResolutionMechanism.DETERMINISTIC_FATF_TRUTH:
-                row = self._resolve_fatf_truth_slot(slot, dossier, evidence_out)
+                row = self._resolve_fatf_truth_slot(slot, dossier, evidence_out, provenance_out)
                 verdict_by_slot[slot.slot_id] = row.verdict
                 matrix_rows.append(row)
                 continue
 
             if slot.resolution == ResolutionMechanism.DETERMINISTIC_INDEX_VAULT:
-                row = self._resolve_index_vault_slot(slot, dossier, min_pub_date, evidence_out)
+                row = self._resolve_index_vault_slot(
+                    slot, dossier, min_pub_date, evidence_out, provenance_out
+                )
                 verdict_by_slot[slot.slot_id] = row.verdict
                 matrix_rows.append(row)
                 continue
@@ -377,9 +474,43 @@ class SectionDeliverableCompiler:
                 )
                 continue
 
-            distinct_claims = {c.fact_claim.strip() for c, _, _ in passing}
+            # Deduplicate identical evidence_ids while preserving order
+            unique_passing: list[tuple[CandidateClaim, str, str]] = []
+            seen_ev_ids: set[str] = set()
+            for item in passing:
+                if item[0].evidence_id not in seen_ev_ids:
+                    seen_ev_ids.add(item[0].evidence_id)
+                    unique_passing.append(item)
+            passing = unique_passing
+
             primary_cand, primary_tl, _ = passing[0]
-            if len(distinct_claims) > 1:
+            has_contradiction = False
+
+            for sec_cand, _, _ in passing[1:]:
+                is_contra, reason = are_claims_contradictory(primary_cand, sec_cand)
+                if is_contra:
+                    has_contradiction = True
+                    provenance_out.append(
+                        ProvenanceEdge(
+                            slot_id=slot.slot_id,
+                            from_evidence_id=sec_cand.evidence_id,
+                            relation=ProvenanceRelation.CONTRADICTS,
+                            to_evidence_id=primary_cand.evidence_id,
+                            detail=reason,
+                        )
+                    )
+                else:
+                    provenance_out.append(
+                        ProvenanceEdge(
+                            slot_id=slot.slot_id,
+                            from_evidence_id=sec_cand.evidence_id,
+                            relation=ProvenanceRelation.SUPPORTS,
+                            to_evidence_id=primary_cand.evidence_id,
+                            detail=reason,
+                        )
+                    )
+
+            if has_contradiction:
                 verdict = SlotVerdict.CONTESTED
                 merged_claim = " | VS | ".join(
                     f"[{c.evidence_id}] {c.fact_claim.strip()}" for c, _, _ in passing
@@ -421,4 +552,5 @@ class SectionDeliverableCompiler:
             matrix_rows=tuple(matrix_rows),
             evidence_rows=tuple(evidence_out.values()),
             rejection_rows=tuple(rejections),
+            provenance_edges=tuple(provenance_out),
         )

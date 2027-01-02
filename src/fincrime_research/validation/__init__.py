@@ -6,8 +6,10 @@ from fincrime_research.validation.compiler import (
     ResolvedSectionDeliverable,
     SectionDeliverableCompiler,
     SectionMatrixRow,
+    are_claims_contradictory,
 )
 from fincrime_research.validation.gates import (
+    EXPLICIT_ABSENCE_RE,
     CandidateClaim,
     FourGateValidationResult,
     FourGateValidator,
@@ -21,6 +23,7 @@ from fincrime_research.validation.gates import (
 
 __all__ = [
     "CandidateClaim",
+    "EXPLICIT_ABSENCE_RE",
     "EvidenceLedgerRow",
     "FourGateValidationResult",
     "FourGateValidator",
@@ -33,5 +36,6 @@ __all__ = [
     "SectionDeliverableCompiler",
     "SectionMatrixRow",
     "ValidationFailureCode",
+    "are_claims_contradictory",
     "normalize_whitespace",
 ]

@@ -29,13 +29,13 @@ from fincrime_research.ledger import (
     seed_oecd_wgb_snapshot,
     seed_v03_ledger,
 )
-from fincrime_research.orchestrator import SectionResearchOrchestrator
+from fincrime_research.models import LlmExecutionMode
+from fincrime_research.orchestrator import SectionResearchOrchestrator, build_llm_components
 from fincrime_research.specs import (
     load_subject_map_yaml,
     load_taxonomy_specs,
     resolve_section_spec_path,
 )
-from fincrime_research.validation import FourGateValidator
 from fincrime_research.vault import (
     FatfVaultClient,
     IncsrVintageStore,
@@ -142,6 +142,28 @@ def main() -> None:
         default=12,
         help="Maximum total live HTTP fetches per CLI run when --fetch-live-leads is active (default: 12)",
     )
+    parser.add_argument(
+        "--llm-mode",
+        choices=[m.value for m in LlmExecutionMode],
+        default=LlmExecutionMode.OFFLINE.value,
+        help="Local 14B-32B small-LLM execution mode: offline (default), judge-only, or extract-and-judge",
+    )
+    parser.add_argument(
+        "--llm-base-url",
+        default=settings.local_llm_base_url,
+        help=f"OpenAI-compatible local LLM endpoint (default: {settings.local_llm_base_url})",
+    )
+    parser.add_argument(
+        "--llm-model",
+        default=settings.local_llm_model,
+        help=f"Local 14B-32B model identifier (default: {settings.local_llm_model})",
+    )
+    parser.add_argument(
+        "--max-corroborating-sources",
+        type=int,
+        default=2,
+        help="Maximum independent authorities evaluated per slot to surface supports/CONTESTED edges (default: 2)",
+    )
     parser.add_argument("--out", default="", help="Optional output Markdown file path")
     args = parser.parse_args()
     specs_dir = REPO_ROOT / "config" / "specs"
@@ -206,13 +228,20 @@ def main() -> None:
                 fatf_vault=fatf_vault,
                 indices_vault=idx_vault,
             )
-            validator = FourGateValidator(ledger_store=ledger)
+            extractor, validator = build_llm_components(
+                mode=args.llm_mode,
+                ledger_store=ledger,
+                base_url=args.llm_base_url,
+                model=args.llm_model,
+            )
             orchestrator = SectionResearchOrchestrator(
                 preflight_resolver=resolver,
                 validator=validator,
+                extractor=extractor,
                 live_store=live_store,
                 incsr_store=incsr_store,
                 lead_fetcher=lead_fetcher,
+                max_corroborating_sources=args.max_corroborating_sources,
             )
             deliverables = orchestrator.run_sections(
                 args.jurisdiction,
