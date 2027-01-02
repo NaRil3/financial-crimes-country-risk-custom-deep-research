@@ -107,18 +107,18 @@ Ordered engineering roadmap synchronized with GitHub Issues on `NaRil3/financial
 ## Milestone M14: Course-Correction — Substantive IMF/OECD Retrieval & FATF `chunks_fts` BM25 Routing — `DONE` ([Issue #20](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/20))
 - [x] `[USER]` (`UD-028`) Decouple synthetic `#catalog-profile` posture summaries from canonical report URLs in `OECD-WGB`, `IMF-A4`, and `IMF-FSAP-BCP`, harvest `352` `CC0-1.0` Crossref `abstract` executive summaries (`#crossref-abstract`), keep `--fetch-live-leads` unblocked for full-report retrieval, and enforce `full-report > #crossref-abstract > #catalog-profile` precedence.
 - [x] `[USER]` (`UD-028`) Wire sanitized FTS5 `fts_query` (`bm25(chunks_fts)`) from `slot.trigger_patterns` into `FatfVaultClient.fetch_stitched_evidence_packet()` inside `SectionResearchOrchestrator` (with non-FTS fallback), add `\b...\b` acronym word-boundary guards (`STR` != `infrastructure`), and filter flattened PDF rating/digit-grid noise in `DeterministicVerbatimClaimExtractor`.
-- [x] `[LLM-DERIVED]` (`LD-022`) Add portable unit tests verifying FTS5 routing, flattened table-cell filtering, and substantive slice precedence (`66/66` passing).
+- [x] `[USER-RATIFIED]` (`LD-022`, `UD-029`) Add portable unit tests verifying FTS5 routing, flattened table-cell filtering, and substantive slice precedence (`66/66` passing).
 
 ---
 
 ## Milestone M15: Course-Correction — FATF Monitoring Status (`S2.01`), IOSCO Seeder & Escalation Queue Resolution — `DONE` ([Issue #21](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/21))
 - [x] `[USER]` (`UD-028`) Build deterministic FATF High-Risk ("Black List" — Call for Action: `IR`, `KP`, `MM`) & Jurisdictions under Increased Monitoring ("Grey List": 18 jurisdictions + `RU` suspension + Plenary exit dates) tracker/ingester (`fatf_monitoring.py`, `data/seeders/fatf_monitoring_status.json`), fix `"Democratic People's Republic of Korea" -> KP` in `iso_matcher.py`, and wire `fatf_monitoring_status` (`architecture.md` §6 `Slot S2.01`) into `fiu_and_aml_supervision.yaml`.
 - [x] `[USER]` (`UD-028`) Harvest and seed `157` CC0 `IOSCO-DIRECTORY` securities/financial regulators (`iosco_and_feeds.py`, `data/seeders/iosco_securities_regulators.json`) into `country_authorities` (`464` total domestic Tier-1 authorities), harvest `GITOC-REP` RSS 2.0 leads (`data/seeders/investigative_feeds_catalog.json`), and synchronize `manual_inventory_queue.resolved = 1` in SQLite across 8 resolved sources (`scripts/resolve_m15_inventories.py`).
-- [x] `[LLM-DERIVED]` (`LD-023`) Add portable unit tests verifying FATF Grey/Black List verdicts, IOSCO seeding, RSS harvesting, and `manual_inventory_queue` resolution sync (`66/66` passing).
+- [x] `[USER-RATIFIED]` (`LD-023`, `UD-029`) Add portable unit tests verifying FATF Grey/Black List verdicts, IOSCO seeding, RSS harvesting, and `manual_inventory_queue` resolution sync (`66/66` passing).
 
 ---
 
 ## Milestone M16: Course-Correction — Immutable SQLite Audit Spine Persistence & Voucher Provenance Edges — `DONE` ([Issue #22](https://github.com/NaRil3/financial-crimes-country-risk-custom-deep-research/issues/22))
 - [x] `[USER]` (`UD-028`) Implement `AuditSpineStore` (`src/fincrime_research/validation/audit_spine.py`) persisting `architecture.md` §2 immutable run artifacts (`audit_runs`, `audit_evidence_anchors`, `audit_atomic_claims`, `audit_rejection_log`, `audit_provenance_edges`, `audit_inference_nodes`) with `SHA-256` deliverable digests and `--audit-db` / `AUDIT_SPINE_DB_PATH` CLI integration.
 - [x] `[USER]` (`UD-028`) Emit `vouches_authority` provenance edges on domestic regulator claims vouched via `country_authorities` (`EGMONT-ROSTER`, `BIS-DIRECTORY`, `IOSCO-DIRECTORY`, `FATF-MER-FUR`) and `cites_upstream` / `InferenceNode` records on multi-source corroborated or `CONTESTED` slot resolutions.
-- [x] `[LLM-DERIVED]` (`LD-024`) Add portable unit tests verifying SQLite Audit Spine round-trip persistence, run digests, and `vouches_authority` / `InferenceNode` provenance edges (`66/66` passing).
+- [x] `[USER-RATIFIED]` (`LD-024`, `UD-029`) Add portable unit tests verifying SQLite Audit Spine round-trip persistence, run digests, and `vouches_authority` / `InferenceNode` provenance edges (`66/66` passing).

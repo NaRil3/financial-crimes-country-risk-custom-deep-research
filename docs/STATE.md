@@ -12,7 +12,7 @@
 | Component | Status | Location / Tracking | Notes |
 | :--- | :--- | :--- | :--- |
 | **Architecture Specification** | `COMPLETE (v0.1)` | [`docs/architecture.md`](architecture.md) | 2-tier Vault + Delta pipeline, 4-gate validator, Audit Spine primitives. |
-| **Governance & Decision Segregation** | `COMPLETE (v2.3)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..028` active; `LD-001..021` `RATIFIED`; `LD-022`..`LD-024` (`M14`–`M16`) `PROVISIONAL` pending user review. |
+| **Governance & Decision Segregation** | `COMPLETE (v2.4)` | [`docs/DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](../AGENTS.md) | `UD-001..029` active; `LD-001..024` all `RATIFIED` (`0` open provisional items). |
 | **Universal Authority Ledger Spec** | `COMPLETE (v0.3)` | [`docs/universal_authority_ledger.md`](universal_authority_ledger.md) | 23 ratified global/sovereign/index/directory sources across 27+ profiled domains (including `sanctionslist.fcdo.gov.uk` & `oecd-ilibrary.org`). |
 | **`robots.txt` & Sitemap Recon CLIs** | `COMPLETE` | [`scripts/recon_sitemaps.py`](../scripts/recon_sitemaps.py), [`scripts/recon_domestic_authorities.py`](../scripts/recon_domestic_authorities.py) | Single-pass stdlib recon across universal & seeded domestic domains (`UD-012`). |
 | **Python Package & Pytest Suite** | `COMPLETE` | [`pyproject.toml`](../pyproject.toml), [`src/fincrime_research/`](../src/fincrime_research), [`tests/`](../tests) | All **66 portable unit tests passing**, covering SSRF/XML/archive guards, FinCEN 10-section lens isolation, `Table 0` unified dossier rollup, `chunks_fts` BM25 routing, FATF Grey/Black List status (`Slot S2.01`), CC0 `IOSCO-DIRECTORY` & `IMF`/`OECD` catalogs, and SQLite `AuditSpineStore` (`vouches_authority` + `InferenceNode`). |
@@ -36,6 +36,6 @@
 
 ## 3. Open User Review Queue & Hold Items (No Blockers)
 
-* **Provisional Review Queue (`M14`–`M16`)**: `LD-022` (3-tier substantive slice precedence & `chunks_fts` BM25 routing), `LD-023` (FATF Monitoring Status `Slot S2.01`, CC0 `IOSCO-DIRECTORY` seeder & RSS/queue sync), and `LD-024` (SQLite `AuditSpineStore` + `vouches_authority` & `InferenceNode`) are queued for User review (`LD-001`..`LD-021` all `RATIFIED`).
+* **v0.7.0 Provisional Queue Cleared**: `LD-001` through `LD-024` are all `RATIFIED` (`UD-016`, `UD-019`, `UD-021`, `UD-023`, `UD-025`, `UD-027`, `UD-029`).
 * **External Project Hold (`UD-019`)**: `FATF-TYP` distilled MER case-study bridge is intentionally held off while that separate project is actively being built externally.
 * **Local Machine Follow-Up (Optional)**: Run `sonar auth login -o <org-key>` (via `~/.local/share/sonarqube-cli/bin/sonar`) when back at a local terminal to complete SonarQube Cloud onboarding (`sonarqube-cli` `v1.15.0` compatible).
